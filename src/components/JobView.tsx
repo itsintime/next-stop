@@ -1,12 +1,10 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type {
   ExtractedItem,
   FavoriteEntry,
   FitResult,
   Job,
   PracticeRecord,
-  Profile,
-  QuestionId,
 } from '../types';
 import {
   formatSupplement,
@@ -15,8 +13,9 @@ import {
   validateSupplement,
   type SupplementKind,
 } from '../../mode/resume-supplement';
-import type { EvidenceAdvice } from '../../mode/match-session';
-import { recommendForJob } from '../recommend';
+import type { BoundPractice, JobAnalysis } from '../../mode/job-analysis';
+import type { PracticeRef } from '../../mode/practice-basis';
+import { QUESTIONS } from '../data/questions';
 import { getPractice, practiceLabel } from '../utils';
 import {
   IconAlert,
@@ -32,13 +31,12 @@ import {
 } from './Icons';
 
 interface JobViewProps {
-  job: Job;
+  analysis: JobAnalysis;
   jobs: Job[];
-  profile: Profile;
-  evaluation: import('../types').FitEvaluation & { evidenceAdvice?: EvidenceAdvice };
   resumeName?: string;
   favorite?: FavoriteEntry;
   practice: Record<string, PracticeRecord>;
+  isDemo?: boolean;
   onBack: () => void;
   onSwitchJob: (jobId: string) => void;
   onNewJob: () => void;
@@ -49,8 +47,7 @@ interface JobViewProps {
   onFavorite: () => void;
   onUnfavorite: () => void;
   onFavoriteNote: (note: string) => void;
-  onStartPractice: (questionId: QuestionId, itemId: string) => void;
-  onStartScenario: (itemId: string) => void;
+  onStartPractice: (resultId: string, practice: PracticeRef) => void;
   onSupplementSave: (resultId: string, kind: SupplementKind, value: string) => void;
   onSupplementDelete: (resultId: string) => void;
 }
@@ -79,14 +76,33 @@ function practiceTone(record: PracticeRecord | undefined): 'not-started' | 'atte
   return record.status === 'passed' ? 'passed' : 'attempted';
 }
 
+function choiceTitle(choice: BoundPractice): string {
+  if (choice.scenario) return choice.scenario.title;
+  if (choice.basis.practice.kind === 'sql') return QUESTIONS[choice.basis.practice.id].title;
+  return choice.basis.label;
+}
+
+function choiceDifficulty(choice: BoundPractice): string {
+  if (choice.scenario) return choice.scenario.difficulty;
+  if (choice.basis.practice.kind === 'sql') return QUESTIONS[choice.basis.practice.id].difficulty;
+  return '';
+}
+
+function choiceKindLabel(choice: BoundPractice): string {
+  return choice.basis.practice.kind === 'scenario' ? '场景题' : 'SQL 题';
+}
+
+function choiceKey(choice: BoundPractice): string {
+  return `${choice.basis.practice.kind}:${choice.basis.practice.id}`;
+}
+
 export function JobView({
-  job,
+  analysis,
   jobs,
-  profile,
-  evaluation,
   resumeName,
   favorite,
   practice,
+  isDemo = false,
   onBack,
   onSwitchJob,
   onNewJob,
@@ -98,10 +114,10 @@ export function JobView({
   onUnfavorite,
   onFavoriteNote,
   onStartPractice,
-  onStartScenario,
   onSupplementSave,
   onSupplementDelete,
 }: JobViewProps) {
+  const { job, evaluation, recommendation, primaryPractice, practiceByResult } = analysis;
   const activeJobRef = useRef<HTMLButtonElement | null>(null);
   const highlightTimer = useRef<number | null>(null);
   const [highlight, setHighlight] = useState<{ ids: string[] } | null>(null);
@@ -120,13 +136,33 @@ export function JobView({
     },
     [],
   );
-  const recommendation = useMemo(
-    () => recommendForJob(job, profile, evaluation),
-    [evaluation, job, profile],
-  );
-  const record = recommendation.questionId
-    ? getPractice(practice, job.id, recommendation.questionId)
+  const primaryQuestion =
+    primaryPractice?.basis.practice.kind === 'sql'
+      ? QUESTIONS[primaryPractice.basis.practice.id]
+      : null;
+  const primaryRecord = primaryQuestion
+    ? getPractice(practice, job.id, primaryQuestion.id)
     : undefined;
+  const primaryTitle = primaryPractice
+    ? primaryPractice.scenario?.title ??
+      (primaryPractice.basis.practice.kind === 'sql' ? primaryQuestion?.title : primaryPractice.basis.label) ??
+      primaryPractice.basis.label
+    : null;
+  const primaryEvidence = primaryPractice
+    ? [
+        primaryPractice.basis.evidence.resumeText,
+        primaryPractice.basis.evidence.supplement
+          ? formatSupplement(primaryPractice.basis.evidence.supplement)
+          : null,
+      ]
+        .filter(Boolean)
+        .join('；') || '暂无简历证据'
+    : '';
+  const primaryPracticeText = primaryPractice?.scenario
+    ? `开放场景题 · ${primaryPractice.scenario.title}（不自动打分）`
+    : primaryQuestion
+      ? `题 ${primaryQuestion.id} · ${primaryQuestion.typeLabel}（原创练习题，模拟校园活动数据场景）`
+      : '';
   const manualCount = job.items.filter((item) => item.manual).length;
   const sourceLink = job.link && /^https?:\/\//i.test(job.link) ? job.link : null;
   const qualificationRows = evaluation.results.filter(
@@ -206,6 +242,7 @@ export function JobView({
   };
   const renderRow = (result: FitResult) => {
     const item = result.itemId ? job.items.find((entry) => entry.id === result.itemId) : undefined;
+    const choices = practiceByResult.get(result.id) ?? [];
     const isEditing = editing?.id === result.id;
     const hasResumeEvidence = result.profileValue !== '暂无简历证据';
     const supplementAllowed = canSupplement(result, item);
@@ -306,22 +343,39 @@ export function JobView({
               )}
             </div>
           ) : null}
-          {result.exercise && result.exercise.state !== 'not_applicable' ? (
-            <div className={`fit-exercise ${result.exercise.state}`}>
+          {choices.length > 0 ? (
+            <div className="fit-exercise linked">
+              <span>{choices.length > 1 ? '可选练习' : '练习匹配'}</span>
+              {choices.length === 1 ? (
+                <>
+                  <strong>{choiceTitle(choices[0])}</strong>
+                  <em>
+                    {choiceKindLabel(choices[0])} · 难度 {choiceDifficulty(choices[0])}
+                  </em>
+                  <button
+                    className="btn btn-ghost btn-small fit-exercise-link"
+                    onClick={() => onStartPractice(result.id, choices[0].basis.practice)}
+                  >
+                    去练习 <IconArrowRight size={12} />
+                  </button>
+                </>
+              ) : (
+                choices.map((choice) => (
+                  <button
+                    key={choiceKey(choice)}
+                    className="btn btn-ghost btn-small fit-exercise-link"
+                    onClick={() => onStartPractice(result.id, choice.basis.practice)}
+                  >
+                    {choiceKindLabel(choice)} · {choiceTitle(choice)} · 难度 {choiceDifficulty(choice)}
+                  </button>
+                ))
+              )}
+            </div>
+          ) : result.exercise && result.exercise.state !== 'not_applicable' ? (
+            <div className="fit-exercise none">
               <span>练习匹配</span>
-              <strong>{result.exercise.label}</strong>
+              <strong>暂无对应练习</strong>
               {result.exercise.note ? <em>{result.exercise.note}</em> : null}
-              {result.exercise.state === 'linked' && result.itemId ? (
-                <button
-                  className="btn btn-ghost btn-small fit-exercise-link"
-                  onClick={() => {
-                    if (result.questionId) onStartPractice(result.questionId, result.itemId as string);
-                    else onStartScenario(result.itemId as string);
-                  }}
-                >
-                  去练习 <IconArrowRight size={12} />
-                </button>
-              ) : null}
             </div>
           ) : null}
         </div>
@@ -400,12 +454,22 @@ export function JobView({
     <main className="page analysis-page">
       <div className="analysis-topline">
         <button className="text-btn" onClick={onBack}>
-          <IconArrowLeft /> 回到首页
+          <IconArrowLeft /> {isDemo ? '退出示例' : '回到首页'}
         </button>
         <span className="analysis-local">
           <IconLockInline /> 匹配只使用当前标签页确认的简历
         </span>
       </div>
+
+      {isDemo ? (
+        <div className="demo-banner" role="status">
+          <div>
+            <strong>正在体验虚构示例</strong>
+            <span>示例简历、补充和收藏只在本次体验中生效，不会覆盖你的真实数据。</span>
+          </div>
+          <button className="btn btn-ghost btn-small" onClick={onBack}>退出示例</button>
+        </div>
+      ) : null}
 
       <div className="job-switcher">
         <span className="job-switcher-label">切换岗位</span>
@@ -497,9 +561,9 @@ export function JobView({
             <IconAlert size={16} />
           </span>
           <div className="advice-copy">
-            <strong>暂不建议优先选择这个岗位</strong>
+            <strong>建议先核对 {evaluation.evidenceAdvice.gaps.length} 项核心要求</strong>
             <span>
-              {`${evaluation.evidenceAdvice.coreCount} 项核心要求中，有 ${evaluation.evidenceAdvice.gaps.length} 项证据不足。如果你有相关经历或能确认到岗条件，补充后可重新判断。`}
+              这些要求目前证据不足。可以补充相关经历、可用时间或连续实习月数，保存后会按当前岗位重新判断。
             </span>
           </div>
           <button
@@ -615,8 +679,8 @@ export function JobView({
               <h2>
                 <IconSpark size={15} /> 推荐练习
               </h2>
-              {record ? (
-                <span className={`status-pill ${practiceTone(record)}`}>{practiceLabel(record)}</span>
+              {primaryRecord ? (
+                <span className={`status-pill ${practiceTone(primaryRecord)}`}>{practiceLabel(primaryRecord)}</span>
               ) : null}
             </div>
 
@@ -625,58 +689,55 @@ export function JobView({
                 <IconFlag size={15} />
                 <p>收藏后这里会集中展示优先推荐；也可以在明细行直接进入练习。</p>
               </div>
-            ) : recommendation.scenario || recommendation.questionId ? (
+            ) : primaryPractice && primaryTitle ? (
               <div className="recommendation-card">
                 <div className="recommendation-top">
-                  <strong>{recommendation.label}</strong>
-                  <span className="mini-tag">{recommendation.basis?.exerciseType}</span>
+                  <strong>{primaryTitle}</strong>
+                  <span className="mini-tag">
+                    {primaryPractice.scenario
+                      ? '开放场景题 · 不自动打分'
+                      : `题 ${primaryQuestion?.id} · ${primaryQuestion?.typeLabel}`}
+                  </span>
                 </div>
                 {recommendation.note ? <p className="recommendation-warning">{recommendation.note}</p> : null}
                 <p className="recommendation-common">与上方适配分析使用同一条要求与原句。</p>
                 <dl className="recommendation-basis">
                   <div>
                     <dt>JD 要求原句</dt>
-                    <dd>{recommendation.basis?.requirement}</dd>
+                    <dd>{primaryPractice.basis.jdQuote}</dd>
                   </div>
                   <div>
                     <dt>简历证据</dt>
-                    <dd>{recommendation.basis?.answer}</dd>
+                    <dd>{primaryEvidence}</dd>
                   </div>
                   <div>
                     <dt>练的是什么</dt>
-                    <dd>{recommendation.basis?.practice}</dd>
+                    <dd>{primaryPracticeText}</dd>
                   </div>
                   <div>
                     <dt>为什么推荐</dt>
-                    <dd>{recommendation.basis?.why}</dd>
+                    <dd>{primaryPractice.basis.reason}</dd>
                   </div>
                 </dl>
-                {recommendation.scenario ? (
-                  <button
-                    className="btn btn-primary btn-small practice-launch"
-                    onClick={() => onStartScenario(recommendation.itemId ?? '')}
-                  >
-                    打开场景题
-                  </button>
-                ) : (
-                  <button
-                    className="btn btn-primary btn-small practice-launch"
-                    onClick={() =>
-                      onStartPractice(
-                        recommendation.questionId as QuestionId,
-                        recommendation.sqlItem?.id ?? '',
-                      )
-                    }
-                  >
-                    {record?.status === 'passed'
+                <button
+                  className="btn btn-primary btn-small practice-launch"
+                  onClick={() =>
+                    onStartPractice(
+                      primaryPractice.basis.resultId,
+                      primaryPractice.basis.practice,
+                    )
+                  }
+                >
+                  {primaryPractice.scenario
+                    ? '打开场景题'
+                    : primaryRecord?.status === 'passed'
                       ? '再练一次'
-                      : record?.status === 'attempted'
+                      : primaryRecord?.status === 'attempted'
                         ? '继续练习'
                         : '练习这个岗位'}
-                  </button>
-                )}
+                </button>
                 <p className="side-footnote">
-                  {recommendation.scenario
+                  {primaryPractice.scenario
                     ? '开放场景题不自动打分，参考思路只用于自查。'
                     : '练习结果只说明本题覆盖的能力，不代表岗位录用结论。'}
                 </p>

@@ -1,8 +1,6 @@
-import type { Job, Profile, Scenario } from '../../src/types';
-import { extractItems } from '../../src/extract/extract';
-import { evaluateJob } from '../../src/fit';
-import { matchResume } from '../resume-match';
-import { recommendForJob, type Recommendation } from '../../src/recommend';
+import type { FitResult, Scenario } from '../../src/types';
+import type { Recommendation } from '../../src/recommend';
+import { analyzeJob } from '../job-analysis';
 import {
   ALL_TASKS,
   APPROVED_SCENARIOS,
@@ -10,7 +8,6 @@ import {
   BUILT_IN_SCENARIOS,
   BUILT_IN_TASKS,
   SCENARIO_BANK,
-  scenarioForCapability,
   type TaskDefinition,
 } from '../practice-bank';
 
@@ -50,6 +47,10 @@ export interface TrialRecognizedTask {
   label: string;
   quote: string;
   scenarioTitle?: string;
+  evidenceVerdict?: string;
+  evidenceText?: string;
+  evidenceSource?: FitResult['evidenceSource'];
+  evidenceStatus?: FitResult['status'];
 }
 
 export interface TrialResult {
@@ -77,23 +78,70 @@ export interface ExportResult {
 }
 
 export const ADMIN_STORAGE_KEY = 'jd-assistant:practice-admin:v1';
+export const ADMIN_AUTH_STORAGE_KEY = 'jd-assistant:practice-admin-auth:v1';
+export const ADMIN_DEMO_PASSWORD = 'studyhack';
 export const EXPORT_PATH = 'mode/practice-bank/data/approved-bank.json';
 export const EXPORT_BUILD_COMMAND = 'npm run build';
 
-const EMPTY_PROFILE: Profile = {
-  graduation: '',
-  days: '',
-  duration: '',
-  sql: { basic: '', dedupe: '', join: '' },
-};
+function authSession(): Storage | undefined {
+  try {
+    return globalThis.sessionStorage;
+  } catch {
+    return undefined;
+  }
+}
+
+export function isAdminAuthenticated(): boolean {
+  try {
+    return authSession()?.getItem(ADMIN_AUTH_STORAGE_KEY) === 'authenticated';
+  } catch {
+    return false;
+  }
+}
+
+export function signInAdmin(password: string): { ok: boolean; error?: string } {
+  if (!password) return { ok: false, error: '请输入访问密码。' };
+  if (password !== ADMIN_DEMO_PASSWORD) return { ok: false, error: '密码不正确，请重试。' };
+  try {
+    const store = authSession();
+    if (!store) return { ok: false, error: '浏览器无法保存登录状态。' };
+    store.setItem(ADMIN_AUTH_STORAGE_KEY, 'authenticated');
+    return { ok: true };
+  } catch {
+    return { ok: false, error: '浏览器无法保存登录状态。' };
+  }
+}
+
+export function signOutAdmin(): void {
+  try {
+    authSession()?.removeItem(ADMIN_AUTH_STORAGE_KEY);
+  } catch {
+    // Session storage may be unavailable; the workbench still returns to the login screen.
+  }
+}
 
 export const SAMPLE_TASKS: TaskDefinition[] = [
   {
     id: 'task:sensor-debug',
     name: '传感器联调',
     directions: ['电子信息', '物联网'],
-    patterns: ['传感器联调', '传感器调试', '传感器.*联调'],
+    patterns: [
+      '传感器联调',
+      '传感器调试',
+      '传感器.{0,8}(?:联调|调试)',
+      '(?:联调|调试|标定).{0,8}传感器',
+    ],
     source: '原创电子信息样例',
+    evidence: {
+      objects: ['传感器|温湿度|传感头|采集(?:设备|模块|卡)|通信模块|串口设备', '(?:已(?:经)?|完成(?:了)?)(?:进行|实施|了)?(?:标定|校准)'],
+      actions: [
+        '(?:联调|调试|标定|校准|接入|连接)[^，,但不过然而并且后再然后随后接着需要预计计划打算准备尚未有待尚需待到预定拟]{0,14}(?:传感器|温湿度|传感头|采集(?:设备|模块|卡)|通信模块|串口设备)',
+        '(?:传感器|温湿度|传感头|采集(?:设备|模块|卡)|通信模块|串口设备)[^，,但不过然而并且后再然后随后接着需要预计计划打算准备尚未有待尚需待到预定拟]{0,14}(?:联调|调试|标定|校准|接入|连接)',
+        '(?:已(?:经)?|完成(?:了)?)(?:进行|实施|了)?(?:标定|校准)',
+        '定位.{0,10}(?:故障|异常|问题|漂移|掉线|断线)',
+        '排查.{0,10}(?:故障|异常|问题|漂移|掉线|断线)',
+      ],
+    },
   },
   {
     id: 'task:firmware-offline',
@@ -101,6 +149,11 @@ export const SAMPLE_TASKS: TaskDefinition[] = [
     directions: ['电子信息', '嵌入式'],
     patterns: ['固件升级.{0,20}掉线', '设备间歇性掉线'],
     source: '原创电子信息样例',
+    evidence: {
+      patterns: ['固件|掉线|断线|串口|运行日志|设备日志'],
+      objects: ['固件|设备|掉线|断线|网络|供电|串口|日志'],
+      actions: ['排查|定位|复现|收集|分析|查看|升级|回滚|验证'],
+    },
   },
 ];
 
@@ -116,6 +169,15 @@ function text(value: unknown): string {
   return typeof value === 'string' ? value : '';
 }
 
+function isTaskEvidence(value: unknown): boolean {
+  if (value === undefined) return true;
+  if (!value || typeof value !== 'object') return false;
+  const evidence = value as { patterns?: unknown; objects?: unknown; actions?: unknown };
+  const strings = (list: unknown) =>
+    list === undefined || (Array.isArray(list) && list.every((entry) => typeof entry === 'string'));
+  return strings(evidence.patterns) && strings(evidence.objects) && strings(evidence.actions);
+}
+
 function isTaskDefinition(value: unknown): value is TaskDefinition {
   if (!value || typeof value !== 'object') return false;
   const item = value as Partial<TaskDefinition>;
@@ -125,7 +187,8 @@ function isTaskDefinition(value: unknown): value is TaskDefinition {
     typeof item.name === 'string' &&
     Array.isArray(item.patterns) &&
     Array.isArray(item.directions) &&
-    typeof item.source === 'string'
+    typeof item.source === 'string' &&
+    isTaskEvidence(item.evidence)
   );
 }
 
@@ -190,7 +253,15 @@ function normalizeTaskId(value: string): string {
 
 export function createTaskDraft(
   state: AdminState,
-  input: { id: string; name: string; directions: string; patterns: string; source: string },
+  input: {
+    id: string;
+    name: string;
+    directions: string;
+    patterns: string;
+    evidenceObjects: string;
+    evidenceActions: string;
+    source: string;
+  },
 ): { state: AdminState; task?: TaskDefinition; error?: string } {
   const id = normalizeTaskId(input.id);
   if (!/^task:[A-Za-z0-9][A-Za-z0-9_-]*$/.test(id)) {
@@ -203,13 +274,25 @@ export function createTaskDraft(
   if (!name) return { state, error: '请填写任务显示名称。' };
   const directions = input.directions.split(/[，,、|]/).map((value) => value.trim()).filter(Boolean);
   const patterns = input.patterns.split(/\n/).map((value) => value.trim()).filter(Boolean);
+  const evidenceObjects = input.evidenceObjects.split(/\n/).map((value) => value.trim()).filter(Boolean);
+  const evidenceActions = input.evidenceActions.split(/\n/).map((value) => value.trim()).filter(Boolean);
   if (directions.length === 0) return { state, error: '请至少填写一个岗位方向。' };
   if (patterns.length === 0) return { state, error: '请至少填写一种常见 JD 写法。' };
+  if ((evidenceObjects.length > 0) !== (evidenceActions.length > 0)) {
+    return { state, error: '简历证据的对象和动作需同时填写。' };
+  }
   for (const pattern of patterns) {
     try {
       new RegExp(pattern, 'i');
     } catch {
       return { state, error: `匹配式无效：${pattern}` };
+    }
+  }
+  for (const pattern of [...evidenceObjects, ...evidenceActions]) {
+    try {
+      new RegExp(pattern, 'i');
+    } catch {
+      return { state, error: `简历证据式无效：${pattern}` };
     }
   }
   const task: TaskDefinition = {
@@ -218,6 +301,9 @@ export function createTaskDraft(
     directions,
     patterns,
     source: input.source.trim() || '工作台新增',
+    ...(evidenceObjects.length > 0
+      ? { evidence: { objects: evidenceObjects, actions: evidenceActions } }
+      : {}),
   };
   return { state: { ...state, tasks: [...state.tasks, task] }, task };
 }
@@ -493,47 +579,69 @@ export function setAdminQuestionStatus(
   };
 }
 
-function scenarioResolverFor(state: AdminState, scope: 'official' | 'draft') {
-  if (scope === 'official') return scenarioForCapability;
-  const custom = new Map<string, Scenario>();
-  for (const scenario of [...SCENARIO_BANK, ...state.questions.filter((question) => question.status !== 'withdrawn')]) {
-    for (const tag of scenario.taskTags) custom.set(tag, scenario);
-  }
-  return (key: string, label: string) => custom.get(key) ?? scenarioForCapability(key, label);
-}
-
 export function runTrial(
   state: AdminState,
   input: { jd: string; resume: string; scope: 'official' | 'draft' },
 ): TrialResult {
-  const extraTaskPatterns =
+  const bank =
     input.scope === 'draft'
-      ? state.tasks.map((task) => ({
-          key: task.id.replace(/^task:/, ''),
-          label: task.name,
-          patterns: task.patterns,
-        }))
-      : [];
-  const items = extractItems(input.jd, { extraTaskPatterns });
-  const job: Job = { id: 'admin-trial', name: '试跑岗位', rawText: input.jd, extraction: 'ok', items };
-  const base = evaluateJob(job, EMPTY_PROFILE);
-  const evaluation = matchResume(job, base, input.resume, {});
-  const resolver = scenarioResolverFor(state, input.scope);
-  const recommendation = recommendForJob(job, EMPTY_PROFILE, evaluation, { scenarioResolver: resolver });
-  const recognized = evaluation.capabilities
+      ? {
+          scenarios: [
+            ...SCENARIO_BANK,
+            ...state.questions.filter((question) => question.status !== 'withdrawn'),
+          ],
+          extraTaskPatterns: state.tasks.map((task) => ({
+            key: task.id.replace(/^task:/, ''),
+            label: task.name,
+            patterns: task.patterns,
+          })),
+          taskEvidence: state.tasks
+            .filter((task) => {
+              const evidence = task.evidence;
+              return Boolean(
+                evidence &&
+                  ((evidence.patterns?.length ?? 0) > 0 ||
+                    ((evidence.objects?.length ?? 0) > 0 && (evidence.actions?.length ?? 0) > 0)),
+              );
+            })
+            .map((task) => ({
+              key: task.id,
+              patterns: [...(task.evidence?.patterns ?? [])],
+              objects: [...(task.evidence?.objects ?? [])],
+              actions: [...(task.evidence?.actions ?? [])],
+            })),
+        }
+      : {};
+  const analysis = analyzeJob({
+    job: { id: 'admin-trial', name: '试跑岗位', rawText: input.jd, isSample: false },
+    resumeText: input.resume,
+    bank,
+  });
+  const recommendation = analysis.recommendation;
+  const recognized = analysis.evaluation.capabilities
     .filter((capability) => capability.role === 'task' || capability.role === 'sql')
-    .map((capability) => ({
-      id: capability.key,
-      label: capability.label,
-      quote: capability.quote,
-      scenarioTitle: resolver(capability.key, capability.label)?.title,
-    }));
+    .map((capability) => {
+      const resultId = `cap:${capability.key}`;
+      const scenario = analysis.practiceByResult
+        .get(resultId)
+        ?.find((choice) => choice.scenario)?.scenario;
+      const row = analysis.evaluation.results.find((result) => result.id === resultId);
+      return {
+        id: capability.key,
+        label: capability.label,
+        quote: capability.quote,
+        scenarioTitle: scenario?.title,
+        evidenceVerdict: row?.verdict,
+        evidenceText: row?.profileValue,
+        evidenceSource: row?.evidenceSource,
+        evidenceStatus: row?.status,
+      };
+    });
   return {
     scope: input.scope,
     recognized,
     recommendation,
-    recommendationTitle:
-      recommendation.scenario?.title ?? recommendation.label,
+    recommendationTitle: recommendation.scenario?.title ?? recommendation.label,
     requirement: recommendation.basis?.requirement ?? '',
     reason: input.resume.trim()
       ? recommendation.basis?.why ?? recommendation.note ?? ''
@@ -553,19 +661,32 @@ export const OFFICIAL_EXPORT_BASELINE: ExportBaseline = {
 };
 
 function taskContent(task: TaskDefinition): string {
-  return JSON.stringify([task.id, task.name, task.directions, task.patterns, task.source]);
+  return JSON.stringify([
+    task.id,
+    task.name,
+    task.directions,
+    task.patterns,
+    task.source,
+    task.evidence?.patterns ?? null,
+  ]);
 }
 
-const TASK_FIELD_LABELS: [keyof Pick<TaskDefinition, 'name' | 'directions' | 'patterns' | 'source'>, string][] = [
+const TASK_FIELD_LABELS: [
+  keyof Pick<TaskDefinition, 'name' | 'directions' | 'patterns' | 'source' | 'evidence'>,
+  string,
+][] = [
   ['name', '任务名称'],
   ['directions', '岗位方向'],
   ['patterns', 'JD 识别写法'],
+  ['evidence', '简历证据条件'],
   ['source', '来源说明'],
 ];
 
 function taskFieldContent(task: TaskDefinition, key: (typeof TASK_FIELD_LABELS)[number][0]): string {
   const value = task[key];
-  return Array.isArray(value) ? JSON.stringify(value) : String(value);
+  if (Array.isArray(value)) return JSON.stringify(value);
+  if (value && typeof value === 'object') return JSON.stringify(value);
+  return String(value ?? '');
 }
 
 function taskConflictMessage(published: TaskDefinition, local: TaskDefinition): string {
@@ -599,6 +720,15 @@ function exportTask(task: TaskDefinition): TaskDefinition {
     directions: [...task.directions],
     patterns: [...task.patterns],
     source: task.source,
+    ...(task.evidence
+      ? {
+          evidence: {
+            ...(task.evidence.patterns ? { patterns: [...task.evidence.patterns] } : {}),
+            ...(task.evidence.objects ? { objects: [...task.evidence.objects] } : {}),
+            ...(task.evidence.actions ? { actions: [...task.evidence.actions] } : {}),
+          },
+        }
+      : {}),
   };
 }
 

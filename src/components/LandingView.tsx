@@ -1,25 +1,30 @@
 import type { Job } from '../types';
+import type { JobDraft } from '../job-draft';
 import { createSampleJobs } from '../data/samples';
 import { IconArrowRight, IconCheck, IconEdit, IconFlag, IconLock, IconSpark, IconTable } from './Icons';
 
 interface LandingViewProps {
   savedJob: Job | null;
+  draft: JobDraft | null;
   favoritesCount: number;
   resumeName?: string;
   onPaste: () => void;
-  onLoadSample: () => void;
+  onOpenDemo: () => void;
   onContinue: () => void;
+  onContinueDraft: () => void;
   onOpenFavorites: () => void;
   onEditProfile: () => void;
 }
 
 export function LandingView({
   savedJob,
+  draft,
   favoritesCount,
   resumeName,
   onPaste,
-  onLoadSample,
+  onOpenDemo,
   onContinue,
+  onContinueDraft,
   onOpenFavorites,
   onEditProfile,
 }: LandingViewProps) {
@@ -41,8 +46,8 @@ export function LandingView({
             <button className="btn btn-primary btn-large" onClick={onPaste}>
               粘贴一份岗位描述 <IconArrowRight size={16} />
             </button>
-            <button className="btn btn-ghost btn-large" onClick={onLoadSample}>
-              载入示例 JD
+            <button className="btn btn-ghost btn-large" onClick={onOpenDemo}>
+              体验完整示例
             </button>
           </div>
           <div className="hero-meta">
@@ -54,8 +59,19 @@ export function LandingView({
             <span>不做网页抓取</span>
           </div>
 
-          {savedJob || favoritesCount > 0 ? (
+          {savedJob || draft || favoritesCount > 0 ? (
             <div className="home-resume">
+              {draft ? (
+                <div className="saved-banner draft-banner">
+                  <div>
+                    <span className="saved-label">{draft.editing ? '岗位编辑草稿' : '新建岗位草稿'}</span>
+                    <strong>{draft.job.name.trim() || '未命名岗位'}</strong>
+                  </div>
+                  <button className="text-btn" onClick={onContinueDraft}>
+                    继续编辑草稿 <IconArrowRight size={14} />
+                  </button>
+                </div>
+              ) : null}
               {savedJob ? (
                 <div className="saved-banner">
                   <div>

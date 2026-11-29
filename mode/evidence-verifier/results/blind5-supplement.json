@@ -1,0 +1,2887 @@
+{
+  "createdAt": "2026-11-29T06:10:22.016Z",
+  "dataset": "blind5",
+  "datasetFingerprint": "61aa4f55ef77adf19937532091c1af37110bdd049f3271e196e3cbad2543939b",
+  "config": {
+    "modelId": "onnx-community/mDeBERTa-v3-base-xnli-multilingual-nli-2mil7-ONNX",
+    "modelRevision": "cdc8277b4682665e2f2e87cd83da7da07b153d75",
+    "dtype": "q8",
+    "transformersJsVersion": "4.3.2",
+    "entailmentThreshold": 0.55,
+    "marginThreshold": 0.1,
+    "maxLength": 512,
+    "device": "cpu",
+    "labelMapping": {
+      "0": "entailment",
+      "1": "neutral",
+      "2": "contradiction"
+    },
+    "input": "supplement"
+  },
+  "timing": {
+    "modelLoadMs": 473.1912080000001,
+    "ruleMs": 19.28166699999997,
+    "modelMs": 19.683750000000032,
+    "totalMs": 512.1566250000001
+  },
+  "summary": {
+    "total": 24,
+    "positives": 12,
+    "negatives": 12,
+    "baseline": {
+      "supportedPositives": 12,
+      "rejectedNegatives": 10,
+      "falsePositives": 2,
+      "falseNegatives": 0,
+      "pendingCount": 10,
+      "excludedCount": 0,
+      "modelCalls": 0
+    },
+    "ruleFirst": {
+      "supportedPositives": 11,
+      "rejectedNegatives": 12,
+      "falsePositives": 0,
+      "falseNegatives": 1,
+      "pendingCount": 1,
+      "excludedCount": 12,
+      "modelCalls": 0
+    },
+    "ruleFirstModel": {
+      "supportedPositives": 12,
+      "rejectedNegatives": 12,
+      "falsePositives": 0,
+      "falseNegatives": 0,
+      "pendingCount": 0,
+      "excludedCount": 12,
+      "modelCalls": 1
+    }
+  },
+  "byDirection": {
+    "数据分析": {
+      "positives": 3,
+      "negatives": 3,
+      "baselineSupportedPositives": 3,
+      "baselineRejectedNegatives": 3,
+      "ruleFirstSupportedPositives": 2,
+      "ruleFirstRejectedNegatives": 3,
+      "ruleFirstModelSupportedPositives": 3,
+      "ruleFirstModelRejectedNegatives": 3
+    },
+    "产品": {
+      "positives": 3,
+      "negatives": 3,
+      "baselineSupportedPositives": 3,
+      "baselineRejectedNegatives": 3,
+      "ruleFirstSupportedPositives": 3,
+      "ruleFirstRejectedNegatives": 3,
+      "ruleFirstModelSupportedPositives": 3,
+      "ruleFirstModelRejectedNegatives": 3
+    },
+    "视觉设计": {
+      "positives": 3,
+      "negatives": 3,
+      "baselineSupportedPositives": 3,
+      "baselineRejectedNegatives": 2,
+      "ruleFirstSupportedPositives": 3,
+      "ruleFirstRejectedNegatives": 3,
+      "ruleFirstModelSupportedPositives": 3,
+      "ruleFirstModelRejectedNegatives": 3
+    },
+    "电子信息": {
+      "positives": 3,
+      "negatives": 3,
+      "baselineSupportedPositives": 3,
+      "baselineRejectedNegatives": 2,
+      "ruleFirstSupportedPositives": 3,
+      "ruleFirstRejectedNegatives": 3,
+      "ruleFirstModelSupportedPositives": 3,
+      "ruleFirstModelRejectedNegatives": 3
+    }
+  },
+  "results": [
+    {
+      "case": {
+        "id": "blind5-data-1-supplement",
+        "split": "blind5",
+        "direction": "数据分析",
+        "category": "省略主语",
+        "expected": "support",
+        "jd": "负责排查订单量异常。",
+        "resultId": "cap:task:metric-anomaly",
+        "candidate": "分析订单量下降原因，定位到重复下单",
+        "hypothesis": "求职者本人分析订单量下降原因",
+        "quote": "分析订单量下降原因",
+        "resumeText": "实践经历\n分析订单量下降原因，定位到重复下单",
+        "input": "supplement"
+      },
+      "premise": "以下内容摘自求职者简历：\n分析订单量下降原因，定位到重复下单",
+      "baseline": {
+        "supported": true,
+        "status": "meet",
+        "verdict": "有补充经历",
+        "reason": "根据用户补充（分析订单量下降原因，定位到重复下单）：简历原句中有可归属本人且已发生的对应动作。",
+        "profileValue": "暂无简历证据",
+        "evidenceText": "分析订单量下降原因，定位到重复下单"
+      },
+      "ruleFirst": {
+        "supported": true,
+        "verdict": "有经历支持",
+        "reason": "保留 1 条有效候选；1 条被排除或待核对。",
+        "evidenceText": "分析订单量下降原因",
+        "candidates": [
+          {
+            "text": "分析订单量下降原因",
+            "claims": [
+              {
+                "clause": "分析订单量下降原因",
+                "start": 0,
+                "end": 2,
+                "actor": "unspecified",
+                "role": "unspecified",
+                "action": "分析",
+                "object": "订单量",
+                "completion": "actual"
+              }
+            ],
+            "rule": {
+              "supported": true,
+              "status": "meet",
+              "verdict": "有补充经历",
+              "reason": "根据用户补充（分析订单量下降原因）：简历原句中有可归属本人且已发生的对应动作。",
+              "profileValue": "暂无简历证据",
+              "evidenceText": "分析订单量下降原因"
+            },
+            "disposition": "retained",
+            "reasons": [
+              "目标动作、对象和完成状态明确"
+            ],
+            "durationMs": 1.2043749999999136
+          },
+          {
+            "text": "定位到重复下单",
+            "claims": [
+              {
+                "clause": "定位到重复下单",
+                "start": 10,
+                "end": 12,
+                "actor": "unspecified",
+                "role": "unspecified",
+                "action": "定位",
+                "object": "",
+                "completion": "actual"
+              }
+            ],
+            "rule": {
+              "supported": false,
+              "status": "info",
+              "verdict": "证据待核对",
+              "reason": "根据用户补充（定位到重复下单）：还没有形成可核对的具体经历。",
+              "profileValue": "暂无简历证据",
+              "evidenceText": "定位到重复下单"
+            },
+            "disposition": "excluded",
+            "reasons": [
+              "目标动作缺少岗位要求的对象"
+            ],
+            "durationMs": 0.17566599999997834
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 2.3180419999999913
+      },
+      "ruleFirstModel": {
+        "supported": true,
+        "verdict": "有经历支持",
+        "reason": "保留 1 条有效候选；1 条被排除或待核对。",
+        "evidenceText": "分析订单量下降原因",
+        "candidates": [
+          {
+            "text": "分析订单量下降原因",
+            "claims": [
+              {
+                "clause": "分析订单量下降原因",
+                "start": 0,
+                "end": 2,
+                "actor": "unspecified",
+                "role": "unspecified",
+                "action": "分析",
+                "object": "订单量",
+                "completion": "actual"
+              }
+            ],
+            "rule": {
+              "supported": true,
+              "status": "meet",
+              "verdict": "有补充经历",
+              "reason": "根据用户补充（分析订单量下降原因）：简历原句中有可归属本人且已发生的对应动作。",
+              "profileValue": "暂无简历证据",
+              "evidenceText": "分析订单量下降原因"
+            },
+            "disposition": "retained",
+            "reasons": [
+              "目标动作、对象和完成状态明确"
+            ],
+            "durationMs": 0.14170900000010533
+          },
+          {
+            "text": "定位到重复下单",
+            "claims": [
+              {
+                "clause": "定位到重复下单",
+                "start": 10,
+                "end": 12,
+                "actor": "unspecified",
+                "role": "unspecified",
+                "action": "定位",
+                "object": "",
+                "completion": "actual"
+              }
+            ],
+            "rule": {
+              "supported": false,
+              "status": "info",
+              "verdict": "证据待核对",
+              "reason": "根据用户补充（定位到重复下单）：还没有形成可核对的具体经历。",
+              "profileValue": "暂无简历证据",
+              "evidenceText": "定位到重复下单"
+            },
+            "disposition": "excluded",
+            "reasons": [
+              "目标动作缺少岗位要求的对象"
+            ],
+            "durationMs": 0.14224999999999
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 0.4172080000000733
+      },
+      "baselineCorrect": true,
+      "ruleFirstCorrect": true,
+      "ruleFirstModelCorrect": true
+    },
+    {
+      "case": {
+        "id": "blind5-data-2-supplement",
+        "split": "blind5",
+        "direction": "数据分析",
+        "category": "任务转交",
+        "expected": "reject",
+        "jd": "负责排查订单量异常。",
+        "resultId": "cap:task:metric-anomaly",
+        "candidate": "订单量下降原因分析交给数据主管，我只同步报表",
+        "hypothesis": "求职者本人已经分析订单量下降原因",
+        "quote": "订单量下降原因分析",
+        "resumeText": "实践经历\n订单量下降原因分析交给数据主管，我只同步报表",
+        "input": "supplement"
+      },
+      "premise": "以下内容摘自求职者简历：\n订单量下降原因分析交给数据主管，我只同步报表",
+      "baseline": {
+        "supported": false,
+        "status": "info",
+        "verdict": "证据待核对",
+        "reason": "根据用户补充（订单量下降原因分析交给数据主管，我只同步报表）：还没有形成可核对的具体经历。",
+        "profileValue": "暂无简历证据",
+        "evidenceText": "订单量下降原因分析交给数据主管，我只同步报表"
+      },
+      "ruleFirst": {
+        "supported": false,
+        "verdict": "无有效证据",
+        "reason": "所有候选均被规则或模型排除。",
+        "evidenceText": "",
+        "candidates": [
+          {
+            "text": "订单量下降原因分析交给数据主管",
+            "claims": [
+              {
+                "clause": "订单量下降原因分析交给数据主管",
+                "start": 7,
+                "end": 9,
+                "actor": "other",
+                "role": "unspecified",
+                "action": "分析",
+                "object": "订单量",
+                "completion": "actual"
+              }
+            ],
+            "rule": {
+              "supported": false,
+              "status": "info",
+              "verdict": "证据待核对",
+              "reason": "根据用户补充（订单量下降原因分析交给数据主管）：还没有形成可核对的具体经历。",
+              "profileValue": "暂无简历证据",
+              "evidenceText": "订单量下降原因分析交给数据主管"
+            },
+            "disposition": "excluded",
+            "reasons": [
+              "目标动作由他人完成"
+            ],
+            "durationMs": 0.11554200000000492
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 0.19641699999999673
+      },
+      "ruleFirstModel": {
+        "supported": false,
+        "verdict": "无有效证据",
+        "reason": "所有候选均被规则或模型排除。",
+        "evidenceText": "",
+        "candidates": [
+          {
+            "text": "订单量下降原因分析交给数据主管",
+            "claims": [
+              {
+                "clause": "订单量下降原因分析交给数据主管",
+                "start": 7,
+                "end": 9,
+                "actor": "other",
+                "role": "unspecified",
+                "action": "分析",
+                "object": "订单量",
+                "completion": "actual"
+              }
+            ],
+            "rule": {
+              "supported": false,
+              "status": "info",
+              "verdict": "证据待核对",
+              "reason": "根据用户补充（订单量下降原因分析交给数据主管）：还没有形成可核对的具体经历。",
+              "profileValue": "暂无简历证据",
+              "evidenceText": "订单量下降原因分析交给数据主管"
+            },
+            "disposition": "excluded",
+            "reasons": [
+              "目标动作由他人完成"
+            ],
+            "durationMs": 0.093166999999994
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 0.12000000000000455
+      },
+      "baselineCorrect": true,
+      "ruleFirstCorrect": true,
+      "ruleFirstModelCorrect": true
+    },
+    {
+      "case": {
+        "id": "blind5-data-3-supplement",
+        "split": "blind5",
+        "direction": "数据分析",
+        "category": "省略主语",
+        "expected": "support",
+        "jd": "负责搭建业务指标体系。",
+        "resultId": "cap:task:metric-system",
+        "candidate": "建立获客、转化和留存指标体系",
+        "hypothesis": "求职者本人建立获客、转化和留存指标体系",
+        "quote": "建立获客、转化和留存指标体系",
+        "resumeText": "实践经历\n建立获客、转化和留存指标体系",
+        "input": "supplement"
+      },
+      "premise": "以下内容摘自求职者简历：\n建立获客、转化和留存指标体系",
+      "baseline": {
+        "supported": true,
+        "status": "meet",
+        "verdict": "有补充经历",
+        "reason": "根据用户补充（建立获客、转化和留存指标体系）：简历原句中有可归属本人且已发生的对应动作。",
+        "profileValue": "暂无简历证据",
+        "evidenceText": "建立获客、转化和留存指标体系"
+      },
+      "ruleFirst": {
+        "supported": true,
+        "verdict": "有经历支持",
+        "reason": "保留 1 条有效候选；0 条被排除或待核对。",
+        "evidenceText": "建立获客、转化和留存指标体系",
+        "candidates": [
+          {
+            "text": "建立获客、转化和留存指标体系",
+            "claims": [
+              {
+                "clause": "建立获客、转化和留存指标体系",
+                "start": 0,
+                "end": 2,
+                "actor": "unspecified",
+                "role": "unspecified",
+                "action": "建立",
+                "object": "指标体系",
+                "completion": "actual"
+              }
+            ],
+            "rule": {
+              "supported": true,
+              "status": "meet",
+              "verdict": "有补充经历",
+              "reason": "根据用户补充（建立获客、转化和留存指标体系）：简历原句中有可归属本人且已发生的对应动作。",
+              "profileValue": "暂无简历证据",
+              "evidenceText": "建立获客、转化和留存指标体系"
+            },
+            "disposition": "retained",
+            "reasons": [
+              "目标动作、对象和完成状态明确"
+            ],
+            "durationMs": 0.1795839999999771
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 0.22941600000001472
+      },
+      "ruleFirstModel": {
+        "supported": true,
+        "verdict": "有经历支持",
+        "reason": "保留 1 条有效候选；0 条被排除或待核对。",
+        "evidenceText": "建立获客、转化和留存指标体系",
+        "candidates": [
+          {
+            "text": "建立获客、转化和留存指标体系",
+            "claims": [
+              {
+                "clause": "建立获客、转化和留存指标体系",
+                "start": 0,
+                "end": 2,
+                "actor": "unspecified",
+                "role": "unspecified",
+                "action": "建立",
+                "object": "指标体系",
+                "completion": "actual"
+              }
+            ],
+            "rule": {
+              "supported": true,
+              "status": "meet",
+              "verdict": "有补充经历",
+              "reason": "根据用户补充（建立获客、转化和留存指标体系）：简历原句中有可归属本人且已发生的对应动作。",
+              "profileValue": "暂无简历证据",
+              "evidenceText": "建立获客、转化和留存指标体系"
+            },
+            "disposition": "retained",
+            "reasons": [
+              "目标动作、对象和完成状态明确"
+            ],
+            "durationMs": 0.09266700000000583
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 0.11683299999992869
+      },
+      "baselineCorrect": true,
+      "ruleFirstCorrect": true,
+      "ruleFirstModelCorrect": true
+    },
+    {
+      "case": {
+        "id": "blind5-data-4-supplement",
+        "split": "blind5",
+        "direction": "数据分析",
+        "category": "计划与完成",
+        "expected": "reject",
+        "jd": "负责搭建业务指标体系。",
+        "resultId": "cap:task:metric-system",
+        "candidate": "获客、转化和留存指标体系尚未建立",
+        "hypothesis": "求职者本人已经建立获客、转化和留存指标体系",
+        "quote": "获客、转化和留存指标体系",
+        "resumeText": "实践经历\n获客、转化和留存指标体系尚未建立",
+        "input": "supplement"
+      },
+      "premise": "以下内容摘自求职者简历：\n获客、转化和留存指标体系尚未建立",
+      "baseline": {
+        "supported": false,
+        "status": "info",
+        "verdict": "证据待核对",
+        "reason": "根据用户补充（获客、转化和留存指标体系尚未建立）：还没有形成可核对的具体经历。",
+        "profileValue": "暂无简历证据",
+        "evidenceText": "获客、转化和留存指标体系尚未建立"
+      },
+      "ruleFirst": {
+        "supported": false,
+        "verdict": "无有效证据",
+        "reason": "所有候选均被规则或模型排除。",
+        "evidenceText": "",
+        "candidates": [
+          {
+            "text": "获客、转化和留存指标体系尚未建立",
+            "claims": [
+              {
+                "clause": "获客、转化和留存指标体系尚未建立",
+                "start": 14,
+                "end": 16,
+                "actor": "unspecified",
+                "role": "unspecified",
+                "action": "建立",
+                "object": "指标体系",
+                "completion": "negated"
+              }
+            ],
+            "rule": {
+              "supported": false,
+              "status": "info",
+              "verdict": "证据待核对",
+              "reason": "根据用户补充（获客、转化和留存指标体系尚未建立）：还没有形成可核对的具体经历。",
+              "profileValue": "暂无简历证据",
+              "evidenceText": "获客、转化和留存指标体系尚未建立"
+            },
+            "disposition": "excluded",
+            "reasons": [
+              "明确否定目标动作"
+            ],
+            "durationMs": 0.05829099999994014
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 0.09658300000000963
+      },
+      "ruleFirstModel": {
+        "supported": false,
+        "verdict": "无有效证据",
+        "reason": "所有候选均被规则或模型排除。",
+        "evidenceText": "",
+        "candidates": [
+          {
+            "text": "获客、转化和留存指标体系尚未建立",
+            "claims": [
+              {
+                "clause": "获客、转化和留存指标体系尚未建立",
+                "start": 14,
+                "end": 16,
+                "actor": "unspecified",
+                "role": "unspecified",
+                "action": "建立",
+                "object": "指标体系",
+                "completion": "negated"
+              }
+            ],
+            "rule": {
+              "supported": false,
+              "status": "info",
+              "verdict": "证据待核对",
+              "reason": "根据用户补充（获客、转化和留存指标体系尚未建立）：还没有形成可核对的具体经历。",
+              "profileValue": "暂无简历证据",
+              "evidenceText": "获客、转化和留存指标体系尚未建立"
+            },
+            "disposition": "excluded",
+            "reasons": [
+              "明确否定目标动作"
+            ],
+            "durationMs": 0.060416000000032
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 0.08166699999992488
+      },
+      "baselineCorrect": true,
+      "ruleFirstCorrect": true,
+      "ruleFirstModelCorrect": true
+    },
+    {
+      "case": {
+        "id": "blind5-data-5-supplement",
+        "split": "blind5",
+        "direction": "数据分析",
+        "category": "参与程度",
+        "expected": "support",
+        "jd": "负责排查活跃率异常。",
+        "resultId": "cap:task:metric-anomaly",
+        "candidate": "协助排查活跃率异常，负责整理渠道数据",
+        "hypothesis": "求职者协助排查活跃率异常，负责整理渠道数据",
+        "quote": "协助排查活跃率异常",
+        "resumeText": "实践经历\n协助排查活跃率异常，负责整理渠道数据",
+        "input": "supplement"
+      },
+      "premise": "以下内容摘自求职者简历：\n协助排查活跃率异常，负责整理渠道数据",
+      "baseline": {
+        "supported": true,
+        "status": "meet",
+        "verdict": "有补充经历",
+        "reason": "根据用户补充（协助排查活跃率异常，负责整理渠道数据）：简历原句中有可归属本人且已发生的对应动作。",
+        "profileValue": "暂无简历证据",
+        "evidenceText": "协助排查活跃率异常，负责整理渠道数据"
+      },
+      "ruleFirst": {
+        "supported": false,
+        "verdict": "证据待核对",
+        "reason": "1 条候选职责或完成状态仍不清楚。",
+        "evidenceText": "协助排查活跃率异常",
+        "candidates": [
+          {
+            "text": "协助排查活跃率异常",
+            "claims": [
+              {
+                "clause": "协助排查活跃率异常",
+                "start": 2,
+                "end": 4,
+                "actor": "unspecified",
+                "role": "assistant",
+                "action": "排查",
+                "object": "活跃率",
+                "completion": "actual"
+              }
+            ],
+            "rule": {
+              "supported": true,
+              "status": "meet",
+              "verdict": "有补充经历",
+              "reason": "根据用户补充（协助排查活跃率异常）：简历原句中有可归属本人且已发生的对应动作。",
+              "profileValue": "暂无简历证据",
+              "evidenceText": "协助排查活跃率异常"
+            },
+            "disposition": "needs-review",
+            "reasons": [
+              "仅说明协助或负责辅助步骤"
+            ],
+            "durationMs": 0.10541699999998855
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 0.130916999999954
+      },
+      "ruleFirstModel": {
+        "supported": true,
+        "verdict": "有经历支持",
+        "reason": "保留 1 条有效候选；0 条被排除或待核对。",
+        "evidenceText": "协助排查活跃率异常",
+        "candidates": [
+          {
+            "text": "协助排查活跃率异常",
+            "claims": [
+              {
+                "clause": "协助排查活跃率异常",
+                "start": 2,
+                "end": 4,
+                "actor": "unspecified",
+                "role": "assistant",
+                "action": "排查",
+                "object": "活跃率",
+                "completion": "actual"
+              }
+            ],
+            "rule": {
+              "supported": true,
+              "status": "meet",
+              "verdict": "有补充经历",
+              "reason": "根据用户补充（协助排查活跃率异常）：简历原句中有可归属本人且已发生的对应动作。",
+              "profileValue": "暂无简历证据",
+              "evidenceText": "协助排查活跃率异常"
+            },
+            "disposition": "retained-by-model",
+            "reasons": [
+              "仅说明协助或负责辅助步骤"
+            ],
+            "reviewed": {
+              "label": "entailment",
+              "scores": {
+                "entailment": 0.8415808680902268,
+                "neutral": 0.09528045209988112,
+                "contradiction": 0.06313867980989213
+              },
+              "durationMs": 19.683750000000032,
+              "entailmentThreshold": 0.55,
+              "marginThreshold": 0.1,
+              "accepted": true,
+              "reason": "模型支持与原文职责范围一致的陈述。"
+            },
+            "reviewedClaims": [
+              {
+                "claim": {
+                  "clause": "协助排查活跃率异常",
+                  "start": 2,
+                  "end": 4,
+                  "actor": "unspecified",
+                  "role": "assistant",
+                  "action": "排查",
+                  "object": "活跃率",
+                  "completion": "actual"
+                },
+                "decision": {
+                  "label": "entailment",
+                  "scores": {
+                    "entailment": 0.8415808680902268,
+                    "neutral": 0.09528045209988112,
+                    "contradiction": 0.06313867980989213
+                  },
+                  "durationMs": 19.683750000000032,
+                  "entailmentThreshold": 0.55,
+                  "marginThreshold": 0.1,
+                  "accepted": true,
+                  "reason": "模型支持与原文职责范围一致的陈述。"
+                }
+              }
+            ],
+            "durationMs": 25.22758299999998
+          }
+        ],
+        "modelCalls": 1,
+        "durationMs": 25.249709000000053
+      },
+      "baselineCorrect": true,
+      "ruleFirstCorrect": false,
+      "ruleFirstModelCorrect": true
+    },
+    {
+      "case": {
+        "id": "blind5-data-6-supplement",
+        "split": "blind5",
+        "direction": "数据分析",
+        "category": "任务转交",
+        "expected": "reject",
+        "jd": "负责排查活跃率异常。",
+        "resultId": "cap:task:metric-anomaly",
+        "candidate": "活跃率异常排查由同事完成，我只整理渠道数据",
+        "hypothesis": "求职者本人已经排查活跃率异常",
+        "quote": "活跃率异常排查",
+        "resumeText": "实践经历\n活跃率异常排查由同事完成，我只整理渠道数据",
+        "input": "supplement"
+      },
+      "premise": "以下内容摘自求职者简历：\n活跃率异常排查由同事完成，我只整理渠道数据",
+      "baseline": {
+        "supported": false,
+        "status": "info",
+        "verdict": "证据待核对",
+        "reason": "根据用户补充（活跃率异常排查由同事完成，我只整理渠道数据）：还没有形成可核对的具体经历。",
+        "profileValue": "暂无简历证据",
+        "evidenceText": "活跃率异常排查由同事完成，我只整理渠道数据"
+      },
+      "ruleFirst": {
+        "supported": false,
+        "verdict": "无有效证据",
+        "reason": "所有候选均被规则或模型排除。",
+        "evidenceText": "",
+        "candidates": [
+          {
+            "text": "活跃率异常排查由同事完成",
+            "claims": [
+              {
+                "clause": "活跃率异常排查由同事完成",
+                "start": 5,
+                "end": 7,
+                "actor": "other",
+                "role": "owner",
+                "action": "排查",
+                "object": "活跃率",
+                "completion": "completed"
+              }
+            ],
+            "rule": {
+              "supported": false,
+              "status": "info",
+              "verdict": "证据待核对",
+              "reason": "根据用户补充（活跃率异常排查由同事完成）：还没有形成可核对的具体经历。",
+              "profileValue": "暂无简历证据",
+              "evidenceText": "活跃率异常排查由同事完成"
+            },
+            "disposition": "excluded",
+            "reasons": [
+              "目标动作由他人完成"
+            ],
+            "durationMs": 0.041249999999990905
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 0.08249999999998181
+      },
+      "ruleFirstModel": {
+        "supported": false,
+        "verdict": "无有效证据",
+        "reason": "所有候选均被规则或模型排除。",
+        "evidenceText": "",
+        "candidates": [
+          {
+            "text": "活跃率异常排查由同事完成",
+            "claims": [
+              {
+                "clause": "活跃率异常排查由同事完成",
+                "start": 5,
+                "end": 7,
+                "actor": "other",
+                "role": "owner",
+                "action": "排查",
+                "object": "活跃率",
+                "completion": "completed"
+              }
+            ],
+            "rule": {
+              "supported": false,
+              "status": "info",
+              "verdict": "证据待核对",
+              "reason": "根据用户补充（活跃率异常排查由同事完成）：还没有形成可核对的具体经历。",
+              "profileValue": "暂无简历证据",
+              "evidenceText": "活跃率异常排查由同事完成"
+            },
+            "disposition": "excluded",
+            "reasons": [
+              "目标动作由他人完成"
+            ],
+            "durationMs": 0.031082999999966887
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 0.0432500000000573
+      },
+      "baselineCorrect": true,
+      "ruleFirstCorrect": true,
+      "ruleFirstModelCorrect": true
+    },
+    {
+      "case": {
+        "id": "blind5-product-1-supplement",
+        "split": "blind5",
+        "direction": "产品",
+        "category": "省略主语",
+        "expected": "support",
+        "jd": "负责需求优先级排序和排期取舍。",
+        "resultId": "cap:task:requirement-priority",
+        "candidate": "完成需求优先级排序，确定先做报名修复",
+        "hypothesis": "求职者本人完成需求优先级排序",
+        "quote": "完成需求优先级排序",
+        "resumeText": "实践经历\n完成需求优先级排序，确定先做报名修复",
+        "input": "supplement"
+      },
+      "premise": "以下内容摘自求职者简历：\n完成需求优先级排序，确定先做报名修复",
+      "baseline": {
+        "supported": true,
+        "status": "meet",
+        "verdict": "有补充经历",
+        "reason": "根据用户补充（完成需求优先级排序，确定先做报名修复）：简历原句中有可归属本人且已发生的对应动作。",
+        "profileValue": "暂无简历证据",
+        "evidenceText": "完成需求优先级排序，确定先做报名修复"
+      },
+      "ruleFirst": {
+        "supported": true,
+        "verdict": "有经历支持",
+        "reason": "保留 1 条有效候选；0 条被排除或待核对。",
+        "evidenceText": "完成需求优先级排序",
+        "candidates": [
+          {
+            "text": "完成需求优先级排序",
+            "claims": [
+              {
+                "clause": "完成需求优先级排序",
+                "start": 4,
+                "end": 7,
+                "actor": "unspecified",
+                "role": "owner",
+                "action": "优先级",
+                "object": "需求",
+                "completion": "completed"
+              },
+              {
+                "clause": "完成需求优先级排序",
+                "start": 7,
+                "end": 9,
+                "actor": "unspecified",
+                "role": "owner",
+                "action": "排序",
+                "object": "需求",
+                "completion": "completed"
+              }
+            ],
+            "rule": {
+              "supported": true,
+              "status": "meet",
+              "verdict": "有补充经历",
+              "reason": "根据用户补充（完成需求优先级排序）：简历原句中有可归属本人且已发生的对应动作。",
+              "profileValue": "暂无简历证据",
+              "evidenceText": "完成需求优先级排序"
+            },
+            "disposition": "retained",
+            "reasons": [
+              "目标动作、对象和完成状态明确"
+            ],
+            "durationMs": 0.08895800000004783
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 0.15141700000003766
+      },
+      "ruleFirstModel": {
+        "supported": true,
+        "verdict": "有经历支持",
+        "reason": "保留 1 条有效候选；0 条被排除或待核对。",
+        "evidenceText": "完成需求优先级排序",
+        "candidates": [
+          {
+            "text": "完成需求优先级排序",
+            "claims": [
+              {
+                "clause": "完成需求优先级排序",
+                "start": 4,
+                "end": 7,
+                "actor": "unspecified",
+                "role": "owner",
+                "action": "优先级",
+                "object": "需求",
+                "completion": "completed"
+              },
+              {
+                "clause": "完成需求优先级排序",
+                "start": 7,
+                "end": 9,
+                "actor": "unspecified",
+                "role": "owner",
+                "action": "排序",
+                "object": "需求",
+                "completion": "completed"
+              }
+            ],
+            "rule": {
+              "supported": true,
+              "status": "meet",
+              "verdict": "有补充经历",
+              "reason": "根据用户补充（完成需求优先级排序）：简历原句中有可归属本人且已发生的对应动作。",
+              "profileValue": "暂无简历证据",
+              "evidenceText": "完成需求优先级排序"
+            },
+            "disposition": "retained",
+            "reasons": [
+              "目标动作、对象和完成状态明确"
+            ],
+            "durationMs": 0.05562500000007731
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 0.07333400000004531
+      },
+      "baselineCorrect": true,
+      "ruleFirstCorrect": true,
+      "ruleFirstModelCorrect": true
+    },
+    {
+      "case": {
+        "id": "blind5-product-2-supplement",
+        "split": "blind5",
+        "direction": "产品",
+        "category": "任务转交",
+        "expected": "reject",
+        "jd": "负责需求优先级排序和排期取舍。",
+        "resultId": "cap:task:requirement-priority",
+        "candidate": "需求优先级排序由产品经理完成，我只整理结论",
+        "hypothesis": "求职者本人已经完成需求优先级排序",
+        "quote": "需求优先级排序",
+        "resumeText": "实践经历\n需求优先级排序由产品经理完成，我只整理结论",
+        "input": "supplement"
+      },
+      "premise": "以下内容摘自求职者简历：\n需求优先级排序由产品经理完成，我只整理结论",
+      "baseline": {
+        "supported": false,
+        "status": "info",
+        "verdict": "证据待核对",
+        "reason": "根据用户补充（需求优先级排序由产品经理完成，我只整理结论）：原句显示具体动作由他人完成，无法确认你负责哪一步。",
+        "profileValue": "暂无简历证据",
+        "evidenceText": "需求优先级排序由产品经理完成，我只整理结论"
+      },
+      "ruleFirst": {
+        "supported": false,
+        "verdict": "无有效证据",
+        "reason": "所有候选均被规则或模型排除。",
+        "evidenceText": "",
+        "candidates": [
+          {
+            "text": "需求优先级排序由产品经理完成",
+            "claims": [
+              {
+                "clause": "需求优先级排序由产品经理完成",
+                "start": 2,
+                "end": 5,
+                "actor": "other",
+                "role": "owner",
+                "action": "优先级",
+                "object": "需求",
+                "completion": "completed"
+              },
+              {
+                "clause": "需求优先级排序由产品经理完成",
+                "start": 5,
+                "end": 7,
+                "actor": "other",
+                "role": "owner",
+                "action": "排序",
+                "object": "需求",
+                "completion": "completed"
+              }
+            ],
+            "rule": {
+              "supported": false,
+              "status": "info",
+              "verdict": "证据待核对",
+              "reason": "根据用户补充（需求优先级排序由产品经理完成）：原句显示具体动作由他人完成，无法确认你负责哪一步。",
+              "profileValue": "暂无简历证据",
+              "evidenceText": "需求优先级排序由产品经理完成"
+            },
+            "disposition": "excluded",
+            "reasons": [
+              "目标动作由他人完成"
+            ],
+            "durationMs": 0.08008299999994506
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 0.09195799999997689
+      },
+      "ruleFirstModel": {
+        "supported": false,
+        "verdict": "无有效证据",
+        "reason": "所有候选均被规则或模型排除。",
+        "evidenceText": "",
+        "candidates": [
+          {
+            "text": "需求优先级排序由产品经理完成",
+            "claims": [
+              {
+                "clause": "需求优先级排序由产品经理完成",
+                "start": 2,
+                "end": 5,
+                "actor": "other",
+                "role": "owner",
+                "action": "优先级",
+                "object": "需求",
+                "completion": "completed"
+              },
+              {
+                "clause": "需求优先级排序由产品经理完成",
+                "start": 5,
+                "end": 7,
+                "actor": "other",
+                "role": "owner",
+                "action": "排序",
+                "object": "需求",
+                "completion": "completed"
+              }
+            ],
+            "rule": {
+              "supported": false,
+              "status": "info",
+              "verdict": "证据待核对",
+              "reason": "根据用户补充（需求优先级排序由产品经理完成）：原句显示具体动作由他人完成，无法确认你负责哪一步。",
+              "profileValue": "暂无简历证据",
+              "evidenceText": "需求优先级排序由产品经理完成"
+            },
+            "disposition": "excluded",
+            "reasons": [
+              "目标动作由他人完成"
+            ],
+            "durationMs": 0.04912500000000364
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 0.057167000000049484
+      },
+      "baselineCorrect": true,
+      "ruleFirstCorrect": true,
+      "ruleFirstModelCorrect": true
+    },
+    {
+      "case": {
+        "id": "blind5-product-3-supplement",
+        "split": "blind5",
+        "direction": "产品",
+        "category": "省略主语",
+        "expected": "support",
+        "jd": "根据用户反馈迭代原型。",
+        "resultId": "cap:task:prototype-iteration",
+        "candidate": "根据用户反馈调整原型登录提示",
+        "hypothesis": "求职者本人根据用户反馈调整原型登录提示",
+        "quote": "调整原型登录提示",
+        "resumeText": "实践经历\n根据用户反馈调整原型登录提示",
+        "input": "supplement"
+      },
+      "premise": "以下内容摘自求职者简历：\n根据用户反馈调整原型登录提示",
+      "baseline": {
+        "supported": true,
+        "status": "meet",
+        "verdict": "有补充经历",
+        "reason": "根据用户补充（根据用户反馈调整原型登录提示）：简历原句中有可归属本人且已发生的对应动作。",
+        "profileValue": "暂无简历证据",
+        "evidenceText": "根据用户反馈调整原型登录提示"
+      },
+      "ruleFirst": {
+        "supported": true,
+        "verdict": "有经历支持",
+        "reason": "保留 1 条有效候选；0 条被排除或待核对。",
+        "evidenceText": "根据用户反馈调整原型登录提示",
+        "candidates": [
+          {
+            "text": "根据用户反馈调整原型登录提示",
+            "claims": [
+              {
+                "clause": "根据用户反馈调整原型登录提示",
+                "start": 6,
+                "end": 8,
+                "actor": "unspecified",
+                "role": "unspecified",
+                "action": "调整",
+                "object": "原型",
+                "completion": "actual"
+              }
+            ],
+            "rule": {
+              "supported": true,
+              "status": "meet",
+              "verdict": "有补充经历",
+              "reason": "根据用户补充（根据用户反馈调整原型登录提示）：简历原句中有可归属本人且已发生的对应动作。",
+              "profileValue": "暂无简历证据",
+              "evidenceText": "根据用户反馈调整原型登录提示"
+            },
+            "disposition": "retained",
+            "reasons": [
+              "目标动作、对象和完成状态明确"
+            ],
+            "durationMs": 0.054708000000005086
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 0.09154200000000401
+      },
+      "ruleFirstModel": {
+        "supported": true,
+        "verdict": "有经历支持",
+        "reason": "保留 1 条有效候选；0 条被排除或待核对。",
+        "evidenceText": "根据用户反馈调整原型登录提示",
+        "candidates": [
+          {
+            "text": "根据用户反馈调整原型登录提示",
+            "claims": [
+              {
+                "clause": "根据用户反馈调整原型登录提示",
+                "start": 6,
+                "end": 8,
+                "actor": "unspecified",
+                "role": "unspecified",
+                "action": "调整",
+                "object": "原型",
+                "completion": "actual"
+              }
+            ],
+            "rule": {
+              "supported": true,
+              "status": "meet",
+              "verdict": "有补充经历",
+              "reason": "根据用户补充（根据用户反馈调整原型登录提示）：简历原句中有可归属本人且已发生的对应动作。",
+              "profileValue": "暂无简历证据",
+              "evidenceText": "根据用户反馈调整原型登录提示"
+            },
+            "disposition": "retained",
+            "reasons": [
+              "目标动作、对象和完成状态明确"
+            ],
+            "durationMs": 0.03812500000003638
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 0.053875000000061846
+      },
+      "baselineCorrect": true,
+      "ruleFirstCorrect": true,
+      "ruleFirstModelCorrect": true
+    },
+    {
+      "case": {
+        "id": "blind5-product-4-supplement",
+        "split": "blind5",
+        "direction": "产品",
+        "category": "动作对象错配",
+        "expected": "reject",
+        "jd": "根据用户反馈迭代原型。",
+        "resultId": "cap:task:prototype-iteration",
+        "candidate": "根据用户反馈调整登录海报，未修改原型",
+        "hypothesis": "求职者本人根据用户反馈修改原型",
+        "quote": "调整登录海报",
+        "resumeText": "实践经历\n根据用户反馈调整登录海报，未修改原型",
+        "input": "supplement"
+      },
+      "premise": "以下内容摘自求职者简历：\n根据用户反馈调整登录海报，未修改原型",
+      "baseline": {
+        "supported": false,
+        "status": "info",
+        "verdict": "证据待核对",
+        "reason": "根据用户补充（根据用户反馈调整登录海报，未修改原型）：还没有形成可核对的具体经历。",
+        "profileValue": "暂无简历证据",
+        "evidenceText": "根据用户反馈调整登录海报，未修改原型"
+      },
+      "ruleFirst": {
+        "supported": false,
+        "verdict": "无有效证据",
+        "reason": "所有候选均被规则或模型排除。",
+        "evidenceText": "",
+        "candidates": [
+          {
+            "text": "根据用户反馈调整登录海报",
+            "claims": [
+              {
+                "clause": "根据用户反馈调整登录海报",
+                "start": 6,
+                "end": 8,
+                "actor": "unspecified",
+                "role": "unspecified",
+                "action": "调整",
+                "object": "",
+                "completion": "actual"
+              }
+            ],
+            "rule": {
+              "supported": false,
+              "status": "info",
+              "verdict": "证据待核对",
+              "reason": "根据用户补充（根据用户反馈调整登录海报）：还没有形成可核对的具体经历。",
+              "profileValue": "暂无简历证据",
+              "evidenceText": "根据用户反馈调整登录海报"
+            },
+            "disposition": "excluded",
+            "reasons": [
+              "目标动作缺少岗位要求的对象"
+            ],
+            "durationMs": 0.03483300000004874
+          },
+          {
+            "text": "未修改原型",
+            "claims": [
+              {
+                "clause": "未修改原型",
+                "start": 14,
+                "end": 16,
+                "actor": "unspecified",
+                "role": "unspecified",
+                "action": "修改",
+                "object": "原型",
+                "completion": "negated"
+              }
+            ],
+            "rule": {
+              "supported": false,
+              "status": "info",
+              "verdict": "证据待核对",
+              "reason": "根据用户补充（未修改原型）：还没有形成可核对的具体经历。",
+              "profileValue": "暂无简历证据",
+              "evidenceText": "未修改原型"
+            },
+            "disposition": "excluded",
+            "reasons": [
+              "明确否定目标动作"
+            ],
+            "durationMs": 0.032417000000009466
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 0.08145799999999781
+      },
+      "ruleFirstModel": {
+        "supported": false,
+        "verdict": "无有效证据",
+        "reason": "所有候选均被规则或模型排除。",
+        "evidenceText": "",
+        "candidates": [
+          {
+            "text": "根据用户反馈调整登录海报",
+            "claims": [
+              {
+                "clause": "根据用户反馈调整登录海报",
+                "start": 6,
+                "end": 8,
+                "actor": "unspecified",
+                "role": "unspecified",
+                "action": "调整",
+                "object": "",
+                "completion": "actual"
+              }
+            ],
+            "rule": {
+              "supported": false,
+              "status": "info",
+              "verdict": "证据待核对",
+              "reason": "根据用户补充（根据用户反馈调整登录海报）：还没有形成可核对的具体经历。",
+              "profileValue": "暂无简历证据",
+              "evidenceText": "根据用户反馈调整登录海报"
+            },
+            "disposition": "excluded",
+            "reasons": [
+              "目标动作缺少岗位要求的对象"
+            ],
+            "durationMs": 0.03624999999999545
+          },
+          {
+            "text": "未修改原型",
+            "claims": [
+              {
+                "clause": "未修改原型",
+                "start": 14,
+                "end": 16,
+                "actor": "unspecified",
+                "role": "unspecified",
+                "action": "修改",
+                "object": "原型",
+                "completion": "negated"
+              }
+            ],
+            "rule": {
+              "supported": false,
+              "status": "info",
+              "verdict": "证据待核对",
+              "reason": "根据用户补充（未修改原型）：还没有形成可核对的具体经历。",
+              "profileValue": "暂无简历证据",
+              "evidenceText": "未修改原型"
+            },
+            "disposition": "excluded",
+            "reasons": [
+              "明确否定目标动作"
+            ],
+            "durationMs": 0.03566599999999198
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 0.08791599999995015
+      },
+      "baselineCorrect": true,
+      "ruleFirstCorrect": true,
+      "ruleFirstModelCorrect": true
+    },
+    {
+      "case": {
+        "id": "blind5-product-5-supplement",
+        "split": "blind5",
+        "direction": "产品",
+        "category": "省略主语",
+        "expected": "support",
+        "jd": "负责衡量功能上线后的效果。",
+        "resultId": "cap:task:feature-impact",
+        "candidate": "通过功能实验评估新功能对活跃率的影响",
+        "hypothesis": "求职者本人通过功能实验评估新功能对活跃率的影响",
+        "quote": "评估新功能对活跃率的影响",
+        "resumeText": "实践经历\n通过功能实验评估新功能对活跃率的影响",
+        "input": "supplement"
+      },
+      "premise": "以下内容摘自求职者简历：\n通过功能实验评估新功能对活跃率的影响",
+      "baseline": {
+        "supported": true,
+        "status": "meet",
+        "verdict": "有补充经历",
+        "reason": "根据用户补充（通过功能实验评估新功能对活跃率的影响）：简历原句中有可归属本人且已发生的对应动作。",
+        "profileValue": "暂无简历证据",
+        "evidenceText": "通过功能实验评估新功能对活跃率的影响"
+      },
+      "ruleFirst": {
+        "supported": true,
+        "verdict": "有经历支持",
+        "reason": "保留 1 条有效候选；0 条被排除或待核对。",
+        "evidenceText": "通过功能实验评估新功能对活跃率的影响",
+        "candidates": [
+          {
+            "text": "通过功能实验评估新功能对活跃率的影响",
+            "claims": [
+              {
+                "clause": "通过功能实验评估新功能对活跃率的影响",
+                "start": 4,
+                "end": 6,
+                "actor": "unspecified",
+                "role": "unspecified",
+                "action": "实验",
+                "object": "功能",
+                "completion": "actual"
+              },
+              {
+                "clause": "通过功能实验评估新功能对活跃率的影响",
+                "start": 6,
+                "end": 8,
+                "actor": "unspecified",
+                "role": "unspecified",
+                "action": "评估",
+                "object": "功能",
+                "completion": "actual"
+              }
+            ],
+            "rule": {
+              "supported": true,
+              "status": "meet",
+              "verdict": "有补充经历",
+              "reason": "根据用户补充（通过功能实验评估新功能对活跃率的影响）：简历原句中有可归属本人且已发生的对应动作。",
+              "profileValue": "暂无简历证据",
+              "evidenceText": "通过功能实验评估新功能对活跃率的影响"
+            },
+            "disposition": "retained",
+            "reasons": [
+              "目标动作、对象和完成状态明确"
+            ],
+            "durationMs": 0.06174999999996089
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 0.09570799999994506
+      },
+      "ruleFirstModel": {
+        "supported": true,
+        "verdict": "有经历支持",
+        "reason": "保留 1 条有效候选；0 条被排除或待核对。",
+        "evidenceText": "通过功能实验评估新功能对活跃率的影响",
+        "candidates": [
+          {
+            "text": "通过功能实验评估新功能对活跃率的影响",
+            "claims": [
+              {
+                "clause": "通过功能实验评估新功能对活跃率的影响",
+                "start": 4,
+                "end": 6,
+                "actor": "unspecified",
+                "role": "unspecified",
+                "action": "实验",
+                "object": "功能",
+                "completion": "actual"
+              },
+              {
+                "clause": "通过功能实验评估新功能对活跃率的影响",
+                "start": 6,
+                "end": 8,
+                "actor": "unspecified",
+                "role": "unspecified",
+                "action": "评估",
+                "object": "功能",
+                "completion": "actual"
+              }
+            ],
+            "rule": {
+              "supported": true,
+              "status": "meet",
+              "verdict": "有补充经历",
+              "reason": "根据用户补充（通过功能实验评估新功能对活跃率的影响）：简历原句中有可归属本人且已发生的对应动作。",
+              "profileValue": "暂无简历证据",
+              "evidenceText": "通过功能实验评估新功能对活跃率的影响"
+            },
+            "disposition": "retained",
+            "reasons": [
+              "目标动作、对象和完成状态明确"
+            ],
+            "durationMs": 0.037249999999971806
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 0.04504199999996672
+      },
+      "baselineCorrect": true,
+      "ruleFirstCorrect": true,
+      "ruleFirstModelCorrect": true
+    },
+    {
+      "case": {
+        "id": "blind5-product-6-supplement",
+        "split": "blind5",
+        "direction": "产品",
+        "category": "计划与完成",
+        "expected": "reject",
+        "jd": "负责衡量功能上线后的效果。",
+        "resultId": "cap:task:feature-impact",
+        "candidate": "新功能效果实验仍在准备中",
+        "hypothesis": "求职者本人已经完成新功能效果实验",
+        "quote": "新功能效果实验",
+        "resumeText": "实践经历\n新功能效果实验仍在准备中",
+        "input": "supplement"
+      },
+      "premise": "以下内容摘自求职者简历：\n新功能效果实验仍在准备中",
+      "baseline": {
+        "supported": false,
+        "status": "info",
+        "verdict": "证据待核对",
+        "reason": "根据用户补充（新功能效果实验仍在准备中）：原句表明这项工作尚未开始或仍处于待办状态，请说明本人实际完成了哪一步。",
+        "profileValue": "暂无简历证据",
+        "evidenceText": "新功能效果实验仍在准备中"
+      },
+      "ruleFirst": {
+        "supported": false,
+        "verdict": "无有效证据",
+        "reason": "所有候选均被规则或模型排除。",
+        "evidenceText": "",
+        "candidates": [
+          {
+            "text": "新功能效果实验仍在准备中",
+            "claims": [
+              {
+                "clause": "新功能效果实验仍在准备中",
+                "start": 5,
+                "end": 7,
+                "actor": "unspecified",
+                "role": "unspecified",
+                "action": "实验",
+                "object": "功能",
+                "completion": "pending"
+              }
+            ],
+            "rule": {
+              "supported": false,
+              "status": "info",
+              "verdict": "证据待核对",
+              "reason": "根据用户补充（新功能效果实验仍在准备中）：原句表明这项工作尚未开始或仍处于待办状态，请说明本人实际完成了哪一步。",
+              "profileValue": "暂无简历证据",
+              "evidenceText": "新功能效果实验仍在准备中"
+            },
+            "disposition": "excluded",
+            "reasons": [
+              "明确计划、条件或尚未完成"
+            ],
+            "durationMs": 0.040124999999989086
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 0.061125000000060936
+      },
+      "ruleFirstModel": {
+        "supported": false,
+        "verdict": "无有效证据",
+        "reason": "所有候选均被规则或模型排除。",
+        "evidenceText": "",
+        "candidates": [
+          {
+            "text": "新功能效果实验仍在准备中",
+            "claims": [
+              {
+                "clause": "新功能效果实验仍在准备中",
+                "start": 5,
+                "end": 7,
+                "actor": "unspecified",
+                "role": "unspecified",
+                "action": "实验",
+                "object": "功能",
+                "completion": "pending"
+              }
+            ],
+            "rule": {
+              "supported": false,
+              "status": "info",
+              "verdict": "证据待核对",
+              "reason": "根据用户补充（新功能效果实验仍在准备中）：原句表明这项工作尚未开始或仍处于待办状态，请说明本人实际完成了哪一步。",
+              "profileValue": "暂无简历证据",
+              "evidenceText": "新功能效果实验仍在准备中"
+            },
+            "disposition": "excluded",
+            "reasons": [
+              "明确计划、条件或尚未完成"
+            ],
+            "durationMs": 0.03670799999997598
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 0.043416000000092936
+      },
+      "baselineCorrect": true,
+      "ruleFirstCorrect": true,
+      "ruleFirstModelCorrect": true
+    },
+    {
+      "case": {
+        "id": "blind5-visual-1-supplement",
+        "split": "blind5",
+        "direction": "视觉设计",
+        "category": "省略主语",
+        "expected": "support",
+        "jd": "负责移动端信息层级设计。",
+        "resultId": "cap:task:mobile-hierarchy",
+        "candidate": "优化手机端活动页的信息层级",
+        "hypothesis": "求职者本人优化手机端活动页的信息层级",
+        "quote": "优化手机端活动页的信息层级",
+        "resumeText": "实践经历\n优化手机端活动页的信息层级",
+        "input": "supplement"
+      },
+      "premise": "以下内容摘自求职者简历：\n优化手机端活动页的信息层级",
+      "baseline": {
+        "supported": true,
+        "status": "meet",
+        "verdict": "有补充经历",
+        "reason": "根据用户补充（优化手机端活动页的信息层级）：简历原句中有可归属本人且已发生的对应动作。",
+        "profileValue": "暂无简历证据",
+        "evidenceText": "优化手机端活动页的信息层级"
+      },
+      "ruleFirst": {
+        "supported": true,
+        "verdict": "有经历支持",
+        "reason": "保留 1 条有效候选；0 条被排除或待核对。",
+        "evidenceText": "优化手机端活动页的信息层级",
+        "candidates": [
+          {
+            "text": "优化手机端活动页的信息层级",
+            "claims": [
+              {
+                "clause": "优化手机端活动页的信息层级",
+                "start": 0,
+                "end": 2,
+                "actor": "unspecified",
+                "role": "unspecified",
+                "action": "优化",
+                "object": "信息层级",
+                "completion": "actual"
+              }
+            ],
+            "rule": {
+              "supported": true,
+              "status": "meet",
+              "verdict": "有补充经历",
+              "reason": "根据用户补充（优化手机端活动页的信息层级）：简历原句中有可归属本人且已发生的对应动作。",
+              "profileValue": "暂无简历证据",
+              "evidenceText": "优化手机端活动页的信息层级"
+            },
+            "disposition": "retained",
+            "reasons": [
+              "目标动作、对象和完成状态明确"
+            ],
+            "durationMs": 0.06054099999994378
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 0.11829099999999926
+      },
+      "ruleFirstModel": {
+        "supported": true,
+        "verdict": "有经历支持",
+        "reason": "保留 1 条有效候选；0 条被排除或待核对。",
+        "evidenceText": "优化手机端活动页的信息层级",
+        "candidates": [
+          {
+            "text": "优化手机端活动页的信息层级",
+            "claims": [
+              {
+                "clause": "优化手机端活动页的信息层级",
+                "start": 0,
+                "end": 2,
+                "actor": "unspecified",
+                "role": "unspecified",
+                "action": "优化",
+                "object": "信息层级",
+                "completion": "actual"
+              }
+            ],
+            "rule": {
+              "supported": true,
+              "status": "meet",
+              "verdict": "有补充经历",
+              "reason": "根据用户补充（优化手机端活动页的信息层级）：简历原句中有可归属本人且已发生的对应动作。",
+              "profileValue": "暂无简历证据",
+              "evidenceText": "优化手机端活动页的信息层级"
+            },
+            "disposition": "retained",
+            "reasons": [
+              "目标动作、对象和完成状态明确"
+            ],
+            "durationMs": 0.03641699999991488
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 0.042749999999955435
+      },
+      "baselineCorrect": true,
+      "ruleFirstCorrect": true,
+      "ruleFirstModelCorrect": true
+    },
+    {
+      "case": {
+        "id": "blind5-visual-2-supplement",
+        "split": "blind5",
+        "direction": "视觉设计",
+        "category": "任务转交",
+        "expected": "reject",
+        "jd": "负责移动端信息层级设计。",
+        "resultId": "cap:task:mobile-hierarchy",
+        "candidate": "手机端活动页信息层级由外包设计师优化，我只记录",
+        "hypothesis": "求职者本人已经优化手机端活动页信息层级",
+        "quote": "手机端活动页信息层级",
+        "resumeText": "实践经历\n手机端活动页信息层级由外包设计师优化，我只记录",
+        "input": "supplement"
+      },
+      "premise": "以下内容摘自求职者简历：\n手机端活动页信息层级由外包设计师优化，我只记录",
+      "baseline": {
+        "supported": false,
+        "status": "info",
+        "verdict": "证据待核对",
+        "reason": "根据用户补充（手机端活动页信息层级由外包设计师优化，我只记录）：还没有形成可核对的具体经历。",
+        "profileValue": "暂无简历证据",
+        "evidenceText": "手机端活动页信息层级由外包设计师优化，我只记录"
+      },
+      "ruleFirst": {
+        "supported": false,
+        "verdict": "无有效证据",
+        "reason": "所有候选均被规则或模型排除。",
+        "evidenceText": "",
+        "candidates": [
+          {
+            "text": "手机端活动页信息层级由外包设计师优化",
+            "claims": [
+              {
+                "clause": "手机端活动页信息层级由外包设计师优化",
+                "start": 13,
+                "end": 15,
+                "actor": "other",
+                "role": "unspecified",
+                "action": "设计",
+                "object": "信息层级",
+                "completion": "actual"
+              },
+              {
+                "clause": "手机端活动页信息层级由外包设计师优化",
+                "start": 16,
+                "end": 18,
+                "actor": "other",
+                "role": "unspecified",
+                "action": "优化",
+                "object": "信息层级",
+                "completion": "actual"
+              }
+            ],
+            "rule": {
+              "supported": false,
+              "status": "info",
+              "verdict": "证据待核对",
+              "reason": "根据用户补充（手机端活动页信息层级由外包设计师优化）：还没有形成可核对的具体经历。",
+              "profileValue": "暂无简历证据",
+              "evidenceText": "手机端活动页信息层级由外包设计师优化"
+            },
+            "disposition": "excluded",
+            "reasons": [
+              "目标动作由他人完成"
+            ],
+            "durationMs": 0.02650000000005548
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 0.07979100000000017
+      },
+      "ruleFirstModel": {
+        "supported": false,
+        "verdict": "无有效证据",
+        "reason": "所有候选均被规则或模型排除。",
+        "evidenceText": "",
+        "candidates": [
+          {
+            "text": "手机端活动页信息层级由外包设计师优化",
+            "claims": [
+              {
+                "clause": "手机端活动页信息层级由外包设计师优化",
+                "start": 13,
+                "end": 15,
+                "actor": "other",
+                "role": "unspecified",
+                "action": "设计",
+                "object": "信息层级",
+                "completion": "actual"
+              },
+              {
+                "clause": "手机端活动页信息层级由外包设计师优化",
+                "start": 16,
+                "end": 18,
+                "actor": "other",
+                "role": "unspecified",
+                "action": "优化",
+                "object": "信息层级",
+                "completion": "actual"
+              }
+            ],
+            "rule": {
+              "supported": false,
+              "status": "info",
+              "verdict": "证据待核对",
+              "reason": "根据用户补充（手机端活动页信息层级由外包设计师优化）：还没有形成可核对的具体经历。",
+              "profileValue": "暂无简历证据",
+              "evidenceText": "手机端活动页信息层级由外包设计师优化"
+            },
+            "disposition": "excluded",
+            "reasons": [
+              "目标动作由他人完成"
+            ],
+            "durationMs": 0.025582999999983258
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 0.033249999999952706
+      },
+      "baselineCorrect": true,
+      "ruleFirstCorrect": true,
+      "ruleFirstModelCorrect": true
+    },
+    {
+      "case": {
+        "id": "blind5-visual-3-supplement",
+        "split": "blind5",
+        "direction": "视觉设计",
+        "category": "省略主语",
+        "expected": "support",
+        "jd": "根据用户反馈迭代原型。",
+        "resultId": "cap:task:prototype-iteration",
+        "candidate": "根据试用反馈修订原型注册流程",
+        "hypothesis": "求职者本人根据试用反馈修订原型注册流程",
+        "quote": "修订原型注册流程",
+        "resumeText": "实践经历\n根据试用反馈修订原型注册流程",
+        "input": "supplement"
+      },
+      "premise": "以下内容摘自求职者简历：\n根据试用反馈修订原型注册流程",
+      "baseline": {
+        "supported": true,
+        "status": "meet",
+        "verdict": "有补充经历",
+        "reason": "根据用户补充（根据试用反馈修订原型注册流程）：简历原句中有可归属本人且已发生的对应动作。",
+        "profileValue": "暂无简历证据",
+        "evidenceText": "根据试用反馈修订原型注册流程"
+      },
+      "ruleFirst": {
+        "supported": true,
+        "verdict": "有经历支持",
+        "reason": "保留 1 条有效候选；0 条被排除或待核对。",
+        "evidenceText": "根据试用反馈修订原型注册流程",
+        "candidates": [
+          {
+            "text": "根据试用反馈修订原型注册流程",
+            "claims": [
+              {
+                "clause": "根据试用反馈修订原型注册流程",
+                "start": 6,
+                "end": 8,
+                "actor": "unspecified",
+                "role": "unspecified",
+                "action": "修订",
+                "object": "原型",
+                "completion": "actual"
+              }
+            ],
+            "rule": {
+              "supported": true,
+              "status": "meet",
+              "verdict": "有补充经历",
+              "reason": "根据用户补充（根据试用反馈修订原型注册流程）：简历原句中有可归属本人且已发生的对应动作。",
+              "profileValue": "暂无简历证据",
+              "evidenceText": "根据试用反馈修订原型注册流程"
+            },
+            "disposition": "retained",
+            "reasons": [
+              "目标动作、对象和完成状态明确"
+            ],
+            "durationMs": 0.03562499999998181
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 0.0409589999999298
+      },
+      "ruleFirstModel": {
+        "supported": true,
+        "verdict": "有经历支持",
+        "reason": "保留 1 条有效候选；0 条被排除或待核对。",
+        "evidenceText": "根据试用反馈修订原型注册流程",
+        "candidates": [
+          {
+            "text": "根据试用反馈修订原型注册流程",
+            "claims": [
+              {
+                "clause": "根据试用反馈修订原型注册流程",
+                "start": 6,
+                "end": 8,
+                "actor": "unspecified",
+                "role": "unspecified",
+                "action": "修订",
+                "object": "原型",
+                "completion": "actual"
+              }
+            ],
+            "rule": {
+              "supported": true,
+              "status": "meet",
+              "verdict": "有补充经历",
+              "reason": "根据用户补充（根据试用反馈修订原型注册流程）：简历原句中有可归属本人且已发生的对应动作。",
+              "profileValue": "暂无简历证据",
+              "evidenceText": "根据试用反馈修订原型注册流程"
+            },
+            "disposition": "retained",
+            "reasons": [
+              "目标动作、对象和完成状态明确"
+            ],
+            "durationMs": 0.03491600000006656
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 0.03933299999994233
+      },
+      "baselineCorrect": true,
+      "ruleFirstCorrect": true,
+      "ruleFirstModelCorrect": true
+    },
+    {
+      "case": {
+        "id": "blind5-visual-4-supplement",
+        "split": "blind5",
+        "direction": "视觉设计",
+        "category": "计划与完成",
+        "expected": "reject",
+        "jd": "根据用户反馈迭代原型。",
+        "resultId": "cap:task:prototype-iteration",
+        "candidate": "原型注册流程修订尚未开始",
+        "hypothesis": "求职者本人已经修订原型注册流程",
+        "quote": "原型注册流程修订",
+        "resumeText": "实践经历\n原型注册流程修订尚未开始",
+        "input": "supplement"
+      },
+      "premise": "以下内容摘自求职者简历：\n原型注册流程修订尚未开始",
+      "baseline": {
+        "supported": false,
+        "status": "info",
+        "verdict": "证据待核对",
+        "reason": "根据用户补充（原型注册流程修订尚未开始）：原句表明这项工作尚未开始或仍处于待办状态，请说明本人实际完成了哪一步。",
+        "profileValue": "暂无简历证据",
+        "evidenceText": "原型注册流程修订尚未开始"
+      },
+      "ruleFirst": {
+        "supported": false,
+        "verdict": "无有效证据",
+        "reason": "所有候选均被规则或模型排除。",
+        "evidenceText": "",
+        "candidates": [
+          {
+            "text": "原型注册流程修订尚未开始",
+            "claims": [
+              {
+                "clause": "原型注册流程修订尚未开始",
+                "start": 6,
+                "end": 8,
+                "actor": "unspecified",
+                "role": "unspecified",
+                "action": "修订",
+                "object": "流程",
+                "completion": "negated"
+              }
+            ],
+            "rule": {
+              "supported": false,
+              "status": "info",
+              "verdict": "证据待核对",
+              "reason": "根据用户补充（原型注册流程修订尚未开始）：原句表明这项工作尚未开始或仍处于待办状态，请说明本人实际完成了哪一步。",
+              "profileValue": "暂无简历证据",
+              "evidenceText": "原型注册流程修订尚未开始"
+            },
+            "disposition": "excluded",
+            "reasons": [
+              "明确否定目标动作"
+            ],
+            "durationMs": 0.040208000000006905
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 0.0454579999999396
+      },
+      "ruleFirstModel": {
+        "supported": false,
+        "verdict": "无有效证据",
+        "reason": "所有候选均被规则或模型排除。",
+        "evidenceText": "",
+        "candidates": [
+          {
+            "text": "原型注册流程修订尚未开始",
+            "claims": [
+              {
+                "clause": "原型注册流程修订尚未开始",
+                "start": 6,
+                "end": 8,
+                "actor": "unspecified",
+                "role": "unspecified",
+                "action": "修订",
+                "object": "流程",
+                "completion": "negated"
+              }
+            ],
+            "rule": {
+              "supported": false,
+              "status": "info",
+              "verdict": "证据待核对",
+              "reason": "根据用户补充（原型注册流程修订尚未开始）：原句表明这项工作尚未开始或仍处于待办状态，请说明本人实际完成了哪一步。",
+              "profileValue": "暂无简历证据",
+              "evidenceText": "原型注册流程修订尚未开始"
+            },
+            "disposition": "excluded",
+            "reasons": [
+              "明确否定目标动作"
+            ],
+            "durationMs": 0.0257090000000062
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 0.03049999999996089
+      },
+      "baselineCorrect": true,
+      "ruleFirstCorrect": true,
+      "ruleFirstModelCorrect": true
+    },
+    {
+      "case": {
+        "id": "blind5-visual-5-supplement",
+        "split": "blind5",
+        "direction": "视觉设计",
+        "category": "省略主语",
+        "expected": "support",
+        "jd": "负责移动端信息层级设计。",
+        "resultId": "cap:task:mobile-hierarchy",
+        "candidate": "重排 H5 报名页的内容层级",
+        "hypothesis": "求职者本人重排 H5 报名页的内容层级",
+        "quote": "重排 H5 报名页的内容层级",
+        "resumeText": "实践经历\n重排 H5 报名页的内容层级",
+        "input": "supplement"
+      },
+      "premise": "以下内容摘自求职者简历：\n重排 H5 报名页的内容层级",
+      "baseline": {
+        "supported": true,
+        "status": "meet",
+        "verdict": "有补充经历",
+        "reason": "根据用户补充（重排 H5 报名页的内容层级）：简历原句中有可归属本人且已发生的对应动作。",
+        "profileValue": "暂无简历证据",
+        "evidenceText": "重排 H5 报名页的内容层级"
+      },
+      "ruleFirst": {
+        "supported": true,
+        "verdict": "有经历支持",
+        "reason": "保留 1 条有效候选；0 条被排除或待核对。",
+        "evidenceText": "重排 H5 报名页的内容层级",
+        "candidates": [
+          {
+            "text": "重排 H5 报名页的内容层级",
+            "claims": [
+              {
+                "clause": "重排 H5 报名页的内容层级",
+                "start": 0,
+                "end": 2,
+                "actor": "unspecified",
+                "role": "unspecified",
+                "action": "重排",
+                "object": "内容层级",
+                "completion": "actual"
+              }
+            ],
+            "rule": {
+              "supported": true,
+              "status": "meet",
+              "verdict": "有补充经历",
+              "reason": "根据用户补充（重排 H5 报名页的内容层级）：简历原句中有可归属本人且已发生的对应动作。",
+              "profileValue": "暂无简历证据",
+              "evidenceText": "重排 H5 报名页的内容层级"
+            },
+            "disposition": "retained",
+            "reasons": [
+              "目标动作、对象和完成状态明确"
+            ],
+            "durationMs": 0.03741600000000744
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 0.04245900000000802
+      },
+      "ruleFirstModel": {
+        "supported": true,
+        "verdict": "有经历支持",
+        "reason": "保留 1 条有效候选；0 条被排除或待核对。",
+        "evidenceText": "重排 H5 报名页的内容层级",
+        "candidates": [
+          {
+            "text": "重排 H5 报名页的内容层级",
+            "claims": [
+              {
+                "clause": "重排 H5 报名页的内容层级",
+                "start": 0,
+                "end": 2,
+                "actor": "unspecified",
+                "role": "unspecified",
+                "action": "重排",
+                "object": "内容层级",
+                "completion": "actual"
+              }
+            ],
+            "rule": {
+              "supported": true,
+              "status": "meet",
+              "verdict": "有补充经历",
+              "reason": "根据用户补充（重排 H5 报名页的内容层级）：简历原句中有可归属本人且已发生的对应动作。",
+              "profileValue": "暂无简历证据",
+              "evidenceText": "重排 H5 报名页的内容层级"
+            },
+            "disposition": "retained",
+            "reasons": [
+              "目标动作、对象和完成状态明确"
+            ],
+            "durationMs": 0.03633300000001327
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 0.04083300000002055
+      },
+      "baselineCorrect": true,
+      "ruleFirstCorrect": true,
+      "ruleFirstModelCorrect": true
+    },
+    {
+      "case": {
+        "id": "blind5-visual-6-supplement",
+        "split": "blind5",
+        "direction": "视觉设计",
+        "category": "否定范围",
+        "expected": "reject",
+        "jd": "负责移动端信息层级设计。",
+        "resultId": "cap:task:mobile-hierarchy",
+        "candidate": "重排 H5 报名页的配色，未调整内容层级",
+        "hypothesis": "求职者本人已经调整 H5 报名页内容层级",
+        "quote": "重排 H5 报名页的配色",
+        "resumeText": "实践经历\n重排 H5 报名页的配色，未调整内容层级",
+        "input": "supplement"
+      },
+      "premise": "以下内容摘自求职者简历：\n重排 H5 报名页的配色，未调整内容层级",
+      "baseline": {
+        "supported": true,
+        "status": "meet",
+        "verdict": "有补充经历",
+        "reason": "根据用户补充（重排 H5 报名页的配色，未调整内容层级）：简历原句中有可归属本人且已发生的对应动作。",
+        "profileValue": "暂无简历证据",
+        "evidenceText": "重排 H5 报名页的配色，未调整内容层级"
+      },
+      "ruleFirst": {
+        "supported": false,
+        "verdict": "无有效证据",
+        "reason": "所有候选均被规则或模型排除。",
+        "evidenceText": "",
+        "candidates": [
+          {
+            "text": "重排 H5 报名页的配色",
+            "claims": [
+              {
+                "clause": "重排 H5 报名页的配色",
+                "start": 0,
+                "end": 2,
+                "actor": "unspecified",
+                "role": "unspecified",
+                "action": "重排",
+                "object": "",
+                "completion": "actual"
+              }
+            ],
+            "rule": {
+              "supported": true,
+              "status": "meet",
+              "verdict": "有补充经历",
+              "reason": "根据用户补充（重排 H5 报名页的配色）：简历原句中有可归属本人且已发生的对应动作。",
+              "profileValue": "暂无简历证据",
+              "evidenceText": "重排 H5 报名页的配色"
+            },
+            "disposition": "excluded",
+            "reasons": [
+              "目标动作缺少岗位要求的对象"
+            ],
+            "durationMs": 0.03683299999988776
+          },
+          {
+            "text": "未调整内容层级",
+            "claims": [
+              {
+                "clause": "未调整内容层级",
+                "start": 14,
+                "end": 16,
+                "actor": "unspecified",
+                "role": "unspecified",
+                "action": "调整",
+                "object": "内容层级",
+                "completion": "negated"
+              }
+            ],
+            "rule": {
+              "supported": false,
+              "status": "info",
+              "verdict": "证据待核对",
+              "reason": "根据用户补充（未调整内容层级）：还没有形成可核对的具体经历。",
+              "profileValue": "暂无简历证据",
+              "evidenceText": "未调整内容层级"
+            },
+            "disposition": "excluded",
+            "reasons": [
+              "明确否定目标动作"
+            ],
+            "durationMs": 0.03012499999999818
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 0.08129200000007586
+      },
+      "ruleFirstModel": {
+        "supported": false,
+        "verdict": "无有效证据",
+        "reason": "所有候选均被规则或模型排除。",
+        "evidenceText": "",
+        "candidates": [
+          {
+            "text": "重排 H5 报名页的配色",
+            "claims": [
+              {
+                "clause": "重排 H5 报名页的配色",
+                "start": 0,
+                "end": 2,
+                "actor": "unspecified",
+                "role": "unspecified",
+                "action": "重排",
+                "object": "",
+                "completion": "actual"
+              }
+            ],
+            "rule": {
+              "supported": true,
+              "status": "meet",
+              "verdict": "有补充经历",
+              "reason": "根据用户补充（重排 H5 报名页的配色）：简历原句中有可归属本人且已发生的对应动作。",
+              "profileValue": "暂无简历证据",
+              "evidenceText": "重排 H5 报名页的配色"
+            },
+            "disposition": "excluded",
+            "reasons": [
+              "目标动作缺少岗位要求的对象"
+            ],
+            "durationMs": 0.03637500000002092
+          },
+          {
+            "text": "未调整内容层级",
+            "claims": [
+              {
+                "clause": "未调整内容层级",
+                "start": 14,
+                "end": 16,
+                "actor": "unspecified",
+                "role": "unspecified",
+                "action": "调整",
+                "object": "内容层级",
+                "completion": "negated"
+              }
+            ],
+            "rule": {
+              "supported": false,
+              "status": "info",
+              "verdict": "证据待核对",
+              "reason": "根据用户补充（未调整内容层级）：还没有形成可核对的具体经历。",
+              "profileValue": "暂无简历证据",
+              "evidenceText": "未调整内容层级"
+            },
+            "disposition": "excluded",
+            "reasons": [
+              "明确否定目标动作"
+            ],
+            "durationMs": 0.028666000000043823
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 0.07216600000003837
+      },
+      "baselineCorrect": false,
+      "ruleFirstCorrect": true,
+      "ruleFirstModelCorrect": true
+    },
+    {
+      "case": {
+        "id": "blind5-electronic-1-supplement",
+        "split": "blind5",
+        "direction": "电子信息",
+        "category": "省略主语",
+        "expected": "support",
+        "jd": "负责传感器联调与调试。",
+        "resultId": "cap:task:sensor-debug",
+        "candidate": "调试温湿度传感器并验证读数",
+        "hypothesis": "求职者本人调试温湿度传感器并验证读数",
+        "quote": "调试温湿度传感器",
+        "resumeText": "实践经历\n调试温湿度传感器并验证读数",
+        "input": "supplement"
+      },
+      "premise": "以下内容摘自求职者简历：\n调试温湿度传感器并验证读数",
+      "baseline": {
+        "supported": true,
+        "status": "meet",
+        "verdict": "有补充经历",
+        "reason": "根据用户补充（调试温湿度传感器并验证读数）：简历原句中有可归属本人且已发生的对应动作。",
+        "profileValue": "暂无简历证据",
+        "evidenceText": "调试温湿度传感器并验证读数"
+      },
+      "ruleFirst": {
+        "supported": true,
+        "verdict": "有经历支持",
+        "reason": "保留 1 条有效候选；0 条被排除或待核对。",
+        "evidenceText": "调试温湿度传感器并验证读数",
+        "candidates": [
+          {
+            "text": "调试温湿度传感器并验证读数",
+            "claims": [
+              {
+                "clause": "调试温湿度传感器并验证读数",
+                "start": 0,
+                "end": 2,
+                "actor": "unspecified",
+                "role": "unspecified",
+                "action": "调试",
+                "object": "温湿度",
+                "completion": "actual"
+              }
+            ],
+            "rule": {
+              "supported": true,
+              "status": "meet",
+              "verdict": "有补充经历",
+              "reason": "根据用户补充（调试温湿度传感器并验证读数）：简历原句中有可归属本人且已发生的对应动作。",
+              "profileValue": "暂无简历证据",
+              "evidenceText": "调试温湿度传感器并验证读数"
+            },
+            "disposition": "retained",
+            "reasons": [
+              "目标动作、对象和完成状态明确"
+            ],
+            "durationMs": 0.08104099999991377
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 0.1448329999999487
+      },
+      "ruleFirstModel": {
+        "supported": true,
+        "verdict": "有经历支持",
+        "reason": "保留 1 条有效候选；0 条被排除或待核对。",
+        "evidenceText": "调试温湿度传感器并验证读数",
+        "candidates": [
+          {
+            "text": "调试温湿度传感器并验证读数",
+            "claims": [
+              {
+                "clause": "调试温湿度传感器并验证读数",
+                "start": 0,
+                "end": 2,
+                "actor": "unspecified",
+                "role": "unspecified",
+                "action": "调试",
+                "object": "温湿度",
+                "completion": "actual"
+              }
+            ],
+            "rule": {
+              "supported": true,
+              "status": "meet",
+              "verdict": "有补充经历",
+              "reason": "根据用户补充（调试温湿度传感器并验证读数）：简历原句中有可归属本人且已发生的对应动作。",
+              "profileValue": "暂无简历证据",
+              "evidenceText": "调试温湿度传感器并验证读数"
+            },
+            "disposition": "retained",
+            "reasons": [
+              "目标动作、对象和完成状态明确"
+            ],
+            "durationMs": 0.05358400000000074
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 0.06304199999999582
+      },
+      "baselineCorrect": true,
+      "ruleFirstCorrect": true,
+      "ruleFirstModelCorrect": true
+    },
+    {
+      "case": {
+        "id": "blind5-electronic-2-supplement",
+        "split": "blind5",
+        "direction": "电子信息",
+        "category": "计划与完成",
+        "expected": "reject",
+        "jd": "负责传感器联调与调试。",
+        "resultId": "cap:task:sensor-debug",
+        "candidate": "温湿度传感器调试仍待设备到货",
+        "hypothesis": "求职者本人已经调试温湿度传感器",
+        "quote": "温湿度传感器调试",
+        "resumeText": "实践经历\n温湿度传感器调试仍待设备到货",
+        "input": "supplement"
+      },
+      "premise": "以下内容摘自求职者简历：\n温湿度传感器调试仍待设备到货",
+      "baseline": {
+        "supported": true,
+        "status": "meet",
+        "verdict": "有补充经历",
+        "reason": "根据用户补充（温湿度传感器调试仍待设备到货）：简历原句中有可归属本人且已发生的对应动作。",
+        "profileValue": "暂无简历证据",
+        "evidenceText": "温湿度传感器调试仍待设备到货"
+      },
+      "ruleFirst": {
+        "supported": false,
+        "verdict": "无有效证据",
+        "reason": "所有候选均被规则或模型排除。",
+        "evidenceText": "",
+        "candidates": [
+          {
+            "text": "温湿度传感器调试仍待设备到货",
+            "claims": [
+              {
+                "clause": "温湿度传感器调试仍待设备到货",
+                "start": 6,
+                "end": 8,
+                "actor": "unspecified",
+                "role": "unspecified",
+                "action": "调试",
+                "object": "传感器",
+                "completion": "pending"
+              }
+            ],
+            "rule": {
+              "supported": true,
+              "status": "meet",
+              "verdict": "有补充经历",
+              "reason": "根据用户补充（温湿度传感器调试仍待设备到货）：简历原句中有可归属本人且已发生的对应动作。",
+              "profileValue": "暂无简历证据",
+              "evidenceText": "温湿度传感器调试仍待设备到货"
+            },
+            "disposition": "excluded",
+            "reasons": [
+              "明确计划、条件或尚未完成"
+            ],
+            "durationMs": 0.04379200000005312
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 0.07408300000008694
+      },
+      "ruleFirstModel": {
+        "supported": false,
+        "verdict": "无有效证据",
+        "reason": "所有候选均被规则或模型排除。",
+        "evidenceText": "",
+        "candidates": [
+          {
+            "text": "温湿度传感器调试仍待设备到货",
+            "claims": [
+              {
+                "clause": "温湿度传感器调试仍待设备到货",
+                "start": 6,
+                "end": 8,
+                "actor": "unspecified",
+                "role": "unspecified",
+                "action": "调试",
+                "object": "传感器",
+                "completion": "pending"
+              }
+            ],
+            "rule": {
+              "supported": true,
+              "status": "meet",
+              "verdict": "有补充经历",
+              "reason": "根据用户补充（温湿度传感器调试仍待设备到货）：简历原句中有可归属本人且已发生的对应动作。",
+              "profileValue": "暂无简历证据",
+              "evidenceText": "温湿度传感器调试仍待设备到货"
+            },
+            "disposition": "excluded",
+            "reasons": [
+              "明确计划、条件或尚未完成"
+            ],
+            "durationMs": 0.04020900000000438
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 0.045958000000041466
+      },
+      "baselineCorrect": false,
+      "ruleFirstCorrect": true,
+      "ruleFirstModelCorrect": true
+    },
+    {
+      "case": {
+        "id": "blind5-electronic-3-supplement",
+        "split": "blind5",
+        "direction": "电子信息",
+        "category": "省略主语",
+        "expected": "support",
+        "jd": "负责传感器联调与调试。",
+        "resultId": "cap:task:sensor-debug",
+        "candidate": "定位传感器通信故障并记录日志",
+        "hypothesis": "求职者本人定位传感器通信故障并记录日志",
+        "quote": "定位传感器通信故障",
+        "resumeText": "实践经历\n定位传感器通信故障并记录日志",
+        "input": "supplement"
+      },
+      "premise": "以下内容摘自求职者简历：\n定位传感器通信故障并记录日志",
+      "baseline": {
+        "supported": true,
+        "status": "meet",
+        "verdict": "有补充经历",
+        "reason": "根据用户补充（定位传感器通信故障并记录日志）：简历原句中有可归属本人且已发生的对应动作。",
+        "profileValue": "暂无简历证据",
+        "evidenceText": "定位传感器通信故障并记录日志"
+      },
+      "ruleFirst": {
+        "supported": true,
+        "verdict": "有经历支持",
+        "reason": "保留 1 条有效候选；0 条被排除或待核对。",
+        "evidenceText": "定位传感器通信故障并记录日志",
+        "candidates": [
+          {
+            "text": "定位传感器通信故障并记录日志",
+            "claims": [
+              {
+                "clause": "定位传感器通信故障并记录日志",
+                "start": 0,
+                "end": 2,
+                "actor": "unspecified",
+                "role": "unspecified",
+                "action": "定位",
+                "object": "传感器",
+                "completion": "actual"
+              }
+            ],
+            "rule": {
+              "supported": true,
+              "status": "meet",
+              "verdict": "有补充经历",
+              "reason": "根据用户补充（定位传感器通信故障并记录日志）：简历原句中有可归属本人且已发生的对应动作。",
+              "profileValue": "暂无简历证据",
+              "evidenceText": "定位传感器通信故障并记录日志"
+            },
+            "disposition": "retained",
+            "reasons": [
+              "目标动作、对象和完成状态明确"
+            ],
+            "durationMs": 0.03862499999991087
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 0.04416600000001836
+      },
+      "ruleFirstModel": {
+        "supported": true,
+        "verdict": "有经历支持",
+        "reason": "保留 1 条有效候选；0 条被排除或待核对。",
+        "evidenceText": "定位传感器通信故障并记录日志",
+        "candidates": [
+          {
+            "text": "定位传感器通信故障并记录日志",
+            "claims": [
+              {
+                "clause": "定位传感器通信故障并记录日志",
+                "start": 0,
+                "end": 2,
+                "actor": "unspecified",
+                "role": "unspecified",
+                "action": "定位",
+                "object": "传感器",
+                "completion": "actual"
+              }
+            ],
+            "rule": {
+              "supported": true,
+              "status": "meet",
+              "verdict": "有补充经历",
+              "reason": "根据用户补充（定位传感器通信故障并记录日志）：简历原句中有可归属本人且已发生的对应动作。",
+              "profileValue": "暂无简历证据",
+              "evidenceText": "定位传感器通信故障并记录日志"
+            },
+            "disposition": "retained",
+            "reasons": [
+              "目标动作、对象和完成状态明确"
+            ],
+            "durationMs": 0.038625000000024556
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 0.04333299999996143
+      },
+      "baselineCorrect": true,
+      "ruleFirstCorrect": true,
+      "ruleFirstModelCorrect": true
+    },
+    {
+      "case": {
+        "id": "blind5-electronic-4-supplement",
+        "split": "blind5",
+        "direction": "电子信息",
+        "category": "任务转交",
+        "expected": "reject",
+        "jd": "负责传感器联调与调试。",
+        "resultId": "cap:task:sensor-debug",
+        "candidate": "传感器通信故障由实验室工程师定位，我只上报",
+        "hypothesis": "求职者本人已经定位传感器通信故障",
+        "quote": "传感器通信故障",
+        "resumeText": "实践经历\n传感器通信故障由实验室工程师定位，我只上报",
+        "input": "supplement"
+      },
+      "premise": "以下内容摘自求职者简历：\n传感器通信故障由实验室工程师定位，我只上报",
+      "baseline": {
+        "supported": false,
+        "status": "info",
+        "verdict": "证据待核对",
+        "reason": "根据用户补充（传感器通信故障由实验室工程师定位，我只上报）：还没有形成可核对的具体经历。",
+        "profileValue": "暂无简历证据",
+        "evidenceText": "传感器通信故障由实验室工程师定位，我只上报"
+      },
+      "ruleFirst": {
+        "supported": false,
+        "verdict": "无有效证据",
+        "reason": "所有候选均被规则或模型排除。",
+        "evidenceText": "",
+        "candidates": [
+          {
+            "text": "传感器通信故障由实验室工程师定位",
+            "claims": [
+              {
+                "clause": "传感器通信故障由实验室工程师定位",
+                "start": 14,
+                "end": 16,
+                "actor": "other",
+                "role": "unspecified",
+                "action": "定位",
+                "object": "传感器",
+                "completion": "actual"
+              }
+            ],
+            "rule": {
+              "supported": false,
+              "status": "info",
+              "verdict": "证据待核对",
+              "reason": "根据用户补充（传感器通信故障由实验室工程师定位）：还没有形成可核对的具体经历。",
+              "profileValue": "暂无简历证据",
+              "evidenceText": "传感器通信故障由实验室工程师定位"
+            },
+            "disposition": "excluded",
+            "reasons": [
+              "目标动作由他人完成"
+            ],
+            "durationMs": 0.03345799999999599
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 0.04745900000000347
+      },
+      "ruleFirstModel": {
+        "supported": false,
+        "verdict": "无有效证据",
+        "reason": "所有候选均被规则或模型排除。",
+        "evidenceText": "",
+        "candidates": [
+          {
+            "text": "传感器通信故障由实验室工程师定位",
+            "claims": [
+              {
+                "clause": "传感器通信故障由实验室工程师定位",
+                "start": 14,
+                "end": 16,
+                "actor": "other",
+                "role": "unspecified",
+                "action": "定位",
+                "object": "传感器",
+                "completion": "actual"
+              }
+            ],
+            "rule": {
+              "supported": false,
+              "status": "info",
+              "verdict": "证据待核对",
+              "reason": "根据用户补充（传感器通信故障由实验室工程师定位）：还没有形成可核对的具体经历。",
+              "profileValue": "暂无简历证据",
+              "evidenceText": "传感器通信故障由实验室工程师定位"
+            },
+            "disposition": "excluded",
+            "reasons": [
+              "目标动作由他人完成"
+            ],
+            "durationMs": 0.030625000000100044
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 0.03637500000002092
+      },
+      "baselineCorrect": true,
+      "ruleFirstCorrect": true,
+      "ruleFirstModelCorrect": true
+    },
+    {
+      "case": {
+        "id": "blind5-electronic-5-supplement",
+        "split": "blind5",
+        "direction": "电子信息",
+        "category": "省略主语",
+        "expected": "support",
+        "jd": "负责传感器联调与调试。",
+        "resultId": "cap:task:sensor-debug",
+        "candidate": "完成采集模块校准并记录零点",
+        "hypothesis": "求职者本人完成采集模块校准并记录零点",
+        "quote": "完成采集模块校准",
+        "resumeText": "实践经历\n完成采集模块校准并记录零点",
+        "input": "supplement"
+      },
+      "premise": "以下内容摘自求职者简历：\n完成采集模块校准并记录零点",
+      "baseline": {
+        "supported": true,
+        "status": "meet",
+        "verdict": "有补充经历",
+        "reason": "根据用户补充（完成采集模块校准并记录零点）：简历原句中有可归属本人且已发生的对应动作。",
+        "profileValue": "暂无简历证据",
+        "evidenceText": "完成采集模块校准并记录零点"
+      },
+      "ruleFirst": {
+        "supported": true,
+        "verdict": "有经历支持",
+        "reason": "保留 1 条有效候选；0 条被排除或待核对。",
+        "evidenceText": "完成采集模块校准并记录零点",
+        "candidates": [
+          {
+            "text": "完成采集模块校准并记录零点",
+            "claims": [
+              {
+                "clause": "完成采集模块校准并记录零点",
+                "start": 6,
+                "end": 8,
+                "actor": "unspecified",
+                "role": "owner",
+                "action": "校准",
+                "object": "采集模块",
+                "completion": "completed"
+              }
+            ],
+            "rule": {
+              "supported": true,
+              "status": "meet",
+              "verdict": "有补充经历",
+              "reason": "根据用户补充（完成采集模块校准并记录零点）：简历原句中有可归属本人且已发生的对应动作。",
+              "profileValue": "暂无简历证据",
+              "evidenceText": "完成采集模块校准并记录零点"
+            },
+            "disposition": "retained",
+            "reasons": [
+              "目标动作、对象和完成状态明确"
+            ],
+            "durationMs": 0.03866699999991852
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 0.04420900000002348
+      },
+      "ruleFirstModel": {
+        "supported": true,
+        "verdict": "有经历支持",
+        "reason": "保留 1 条有效候选；0 条被排除或待核对。",
+        "evidenceText": "完成采集模块校准并记录零点",
+        "candidates": [
+          {
+            "text": "完成采集模块校准并记录零点",
+            "claims": [
+              {
+                "clause": "完成采集模块校准并记录零点",
+                "start": 6,
+                "end": 8,
+                "actor": "unspecified",
+                "role": "owner",
+                "action": "校准",
+                "object": "采集模块",
+                "completion": "completed"
+              }
+            ],
+            "rule": {
+              "supported": true,
+              "status": "meet",
+              "verdict": "有补充经历",
+              "reason": "根据用户补充（完成采集模块校准并记录零点）：简历原句中有可归属本人且已发生的对应动作。",
+              "profileValue": "暂无简历证据",
+              "evidenceText": "完成采集模块校准并记录零点"
+            },
+            "disposition": "retained",
+            "reasons": [
+              "目标动作、对象和完成状态明确"
+            ],
+            "durationMs": 0.03787499999998545
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 0.04254200000002584
+      },
+      "baselineCorrect": true,
+      "ruleFirstCorrect": true,
+      "ruleFirstModelCorrect": true
+    },
+    {
+      "case": {
+        "id": "blind5-electronic-6-supplement",
+        "split": "blind5",
+        "direction": "电子信息",
+        "category": "动作对象错配",
+        "expected": "reject",
+        "jd": "负责传感器联调与调试。",
+        "resultId": "cap:task:sensor-debug",
+        "candidate": "记录采集模块编号后校准台灯",
+        "hypothesis": "求职者本人已经校准采集模块",
+        "quote": "校准台灯",
+        "resumeText": "实践经历\n记录采集模块编号后校准台灯",
+        "input": "supplement"
+      },
+      "premise": "以下内容摘自求职者简历：\n记录采集模块编号后校准台灯",
+      "baseline": {
+        "supported": false,
+        "status": "info",
+        "verdict": "证据待核对",
+        "reason": "根据用户补充（记录采集模块编号后校准台灯）：还没有形成可核对的具体经历。",
+        "profileValue": "暂无简历证据",
+        "evidenceText": "记录采集模块编号后校准台灯"
+      },
+      "ruleFirst": {
+        "supported": false,
+        "verdict": "无有效证据",
+        "reason": "所有候选均被规则或模型排除。",
+        "evidenceText": "",
+        "candidates": [
+          {
+            "text": "记录采集模块编号后校准台灯",
+            "claims": [
+              {
+                "clause": "记录采集模块编号后校准台灯",
+                "start": 9,
+                "end": 11,
+                "actor": "unspecified",
+                "role": "unspecified",
+                "action": "校准",
+                "object": "",
+                "completion": "actual"
+              }
+            ],
+            "rule": {
+              "supported": false,
+              "status": "info",
+              "verdict": "证据待核对",
+              "reason": "根据用户补充（记录采集模块编号后校准台灯）：还没有形成可核对的具体经历。",
+              "profileValue": "暂无简历证据",
+              "evidenceText": "记录采集模块编号后校准台灯"
+            },
+            "disposition": "excluded",
+            "reasons": [
+              "目标动作缺少岗位要求的对象"
+            ],
+            "durationMs": 0.03029100000003382
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 0.03545899999994617
+      },
+      "ruleFirstModel": {
+        "supported": false,
+        "verdict": "无有效证据",
+        "reason": "所有候选均被规则或模型排除。",
+        "evidenceText": "",
+        "candidates": [
+          {
+            "text": "记录采集模块编号后校准台灯",
+            "claims": [
+              {
+                "clause": "记录采集模块编号后校准台灯",
+                "start": 9,
+                "end": 11,
+                "actor": "unspecified",
+                "role": "unspecified",
+                "action": "校准",
+                "object": "",
+                "completion": "actual"
+              }
+            ],
+            "rule": {
+              "supported": false,
+              "status": "info",
+              "verdict": "证据待核对",
+              "reason": "根据用户补充（记录采集模块编号后校准台灯）：还没有形成可核对的具体经历。",
+              "profileValue": "暂无简历证据",
+              "evidenceText": "记录采集模块编号后校准台灯"
+            },
+            "disposition": "excluded",
+            "reasons": [
+              "目标动作缺少岗位要求的对象"
+            ],
+            "durationMs": 0.030834000000027117
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 0.03533299999992323
+      },
+      "baselineCorrect": true,
+      "ruleFirstCorrect": true,
+      "ruleFirstModelCorrect": true
+    }
+  ]
+}

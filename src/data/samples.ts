@@ -6,6 +6,9 @@ export const SAMPLE_A_TEXT =
 export const SAMPLE_B_TEXT =
   '2028 届优先，每周至少到岗 4 天。要求掌握 SQL 多表连接，能分析活动与报名数据。协助维护 Excel 报表。';
 
+export const DEMO_RESUME_TEXT =
+  '教育经历\n本科在读，预计 2027 年毕业。\n实践经历\n使用 SQL 对活动报名数据分组去重，统计每场活动的有效报名人数。';
+
 const sampleItem = (item: Omit<ExtractedItem, 'manual' | 'source'>): ExtractedItem => ({
   ...item,
   manual: false,
@@ -119,4 +122,15 @@ export function createSampleJobs(): Job[] {
 
 export function createSampleJob(index: number): Job {
   return createSampleJobs()[index];
+}
+
+export function createDemoJob(): Job {
+  const sample = createSampleJobs()[0];
+  return {
+    ...sample,
+    id: 'demo-complete-example',
+    name: '校园活动数据分析实习生 · 完整示例',
+    items: sample.items.map((item) => ({ ...item })),
+    isSample: true,
+  };
 }

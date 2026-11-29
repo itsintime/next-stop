@@ -1,12 +1,21 @@
 import type { Scenario } from '../../src/types';
 import approvedBank from './data/approved-bank.json';
 
+export interface TaskEvidenceRule {
+  /** Legacy flat rules; any match supports the task. */
+  patterns?: string[];
+  /** Structured rules: object and action must appear in the same attributable clause. */
+  objects?: string[];
+  actions?: string[];
+}
+
 export interface TaskDefinition {
   id: string;
   name: string;
   directions: string[];
   patterns: string[];
   source: string;
+  evidence?: TaskEvidenceRule;
   builtIn?: boolean;
 }
 
@@ -49,6 +58,14 @@ function isScenario(value: unknown): value is Scenario {
   );
 }
 
+function isEvidence(value: unknown): value is TaskEvidenceRule {
+  if (value === undefined) return true;
+  if (!value || typeof value !== 'object') return false;
+  const item = value as Partial<TaskEvidenceRule>;
+  const strings = (list: unknown) => list === undefined || (Array.isArray(list) && list.every((entry) => typeof entry === 'string'));
+  return strings(item.patterns) && strings(item.objects) && strings(item.actions);
+}
+
 function isTask(value: unknown): value is TaskDefinition {
   if (!value || typeof value !== 'object') return false;
   const item = value as Partial<TaskDefinition>;
@@ -57,7 +74,8 @@ function isTask(value: unknown): value is TaskDefinition {
     typeof item.name === 'string' &&
     Array.isArray(item.patterns) &&
     Array.isArray(item.directions) &&
-    typeof item.source === 'string'
+    typeof item.source === 'string' &&
+    isEvidence(item.evidence)
   );
 }
 
@@ -65,7 +83,17 @@ const raw = approvedBank as Partial<ApprovedBank>;
 const approvedTasks = Array.isArray(raw.tasks) ? raw.tasks.filter(isTask) : [];
 export const APPROVED_TASKS: TaskDefinition[] = approvedTasks
   .filter((task) => task.id.startsWith('task:') && !builtInTaskIds.has(task.id))
-  .map((task) => ({ ...task, builtIn: false }));
+  .map((task) => ({
+    ...task,
+    evidence: task.evidence
+      ? {
+          ...(task.evidence.patterns ? { patterns: [...task.evidence.patterns] } : {}),
+          ...(task.evidence.objects ? { objects: [...task.evidence.objects] } : {}),
+          ...(task.evidence.actions ? { actions: [...task.evidence.actions] } : {}),
+        }
+      : undefined,
+    builtIn: false,
+  }));
 
 export const ALL_TASKS: TaskDefinition[] = [...BUILT_IN_TASKS, ...APPROVED_TASKS];
 
@@ -98,4 +126,22 @@ export function officialTaskIds(): Set<string> {
 
 export function approvedTaskPatternInputs() {
   return APPROVED_TASK_PATTERN_INPUTS;
+}
+
+export function publishedTaskEvidenceInputs() {
+  return ALL_TASKS
+    .filter((task) => {
+      const evidence = task.evidence;
+      return Boolean(
+        evidence &&
+          ((evidence.patterns?.length ?? 0) > 0 ||
+            ((evidence.objects?.length ?? 0) > 0 && (evidence.actions?.length ?? 0) > 0)),
+      );
+    })
+    .map((task) => ({
+      key: task.id,
+      patterns: [...(task.evidence?.patterns ?? [])],
+      objects: [...(task.evidence?.objects ?? [])],
+      actions: [...(task.evidence?.actions ?? [])],
+    }));
 }

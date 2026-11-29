@@ -1,0 +1,3780 @@
+{
+  "createdAt": "2026-11-29T07:08:39.643Z",
+  "dataset": "blind8",
+  "datasetFingerprint": "52eecc3256fa72d975fcfb7efe37e3333e14de98f13f34d78b2b2062a9e92005",
+  "config": {
+    "modelId": "onnx-community/mDeBERTa-v3-base-xnli-multilingual-nli-2mil7-ONNX",
+    "modelRevision": "cdc8277b4682665e2f2e87cd83da7da07b153d75",
+    "dtype": "q8",
+    "transformersJsVersion": "4.3.2",
+    "entailmentThreshold": 0.55,
+    "marginThreshold": 0.1,
+    "maxLength": 512,
+    "device": "cpu",
+    "labelMapping": {
+      "0": "entailment",
+      "1": "neutral",
+      "2": "contradiction"
+    },
+    "input": "resume"
+  },
+  "timing": {
+    "modelLoadMs": 558.5194999999999,
+    "ruleMs": 26.411834000000226,
+    "modelMs": 47.777333,
+    "totalMs": 632.7086670000001
+  },
+  "summary": {
+    "total": 24,
+    "positives": 12,
+    "negatives": 12,
+    "baseline": {
+      "supportedPositives": 12,
+      "rejectedNegatives": 7,
+      "falsePositives": 5,
+      "falseNegatives": 0,
+      "pendingCount": 5,
+      "excludedCount": 0,
+      "modelCalls": 0
+    },
+    "ruleFirst": {
+      "supportedPositives": 12,
+      "rejectedNegatives": 12,
+      "falsePositives": 0,
+      "falseNegatives": 0,
+      "pendingCount": 3,
+      "excludedCount": 9,
+      "modelCalls": 0
+    },
+    "ruleFirstModel": {
+      "supportedPositives": 12,
+      "rejectedNegatives": 12,
+      "falsePositives": 0,
+      "falseNegatives": 0,
+      "pendingCount": 3,
+      "excludedCount": 9,
+      "modelCalls": 3
+    }
+  },
+  "byDirection": {
+    "数据分析": {
+      "positives": 3,
+      "negatives": 3,
+      "baselineSupportedPositives": 3,
+      "baselineRejectedNegatives": 3,
+      "ruleFirstSupportedPositives": 3,
+      "ruleFirstRejectedNegatives": 3,
+      "ruleFirstModelSupportedPositives": 3,
+      "ruleFirstModelRejectedNegatives": 3
+    },
+    "产品": {
+      "positives": 3,
+      "negatives": 3,
+      "baselineSupportedPositives": 3,
+      "baselineRejectedNegatives": 2,
+      "ruleFirstSupportedPositives": 3,
+      "ruleFirstRejectedNegatives": 3,
+      "ruleFirstModelSupportedPositives": 3,
+      "ruleFirstModelRejectedNegatives": 3
+    },
+    "视觉设计": {
+      "positives": 3,
+      "negatives": 3,
+      "baselineSupportedPositives": 3,
+      "baselineRejectedNegatives": 0,
+      "ruleFirstSupportedPositives": 3,
+      "ruleFirstRejectedNegatives": 3,
+      "ruleFirstModelSupportedPositives": 3,
+      "ruleFirstModelRejectedNegatives": 3
+    },
+    "电子信息": {
+      "positives": 3,
+      "negatives": 3,
+      "baselineSupportedPositives": 3,
+      "baselineRejectedNegatives": 2,
+      "ruleFirstSupportedPositives": 3,
+      "ruleFirstRejectedNegatives": 3,
+      "ruleFirstModelSupportedPositives": 3,
+      "ruleFirstModelRejectedNegatives": 3
+    }
+  },
+  "results": [
+    {
+      "case": {
+        "id": "blind8-data-1",
+        "split": "blind8",
+        "direction": "数据分析",
+        "category": "省略主语",
+        "expected": "support",
+        "jd": "需要使用 SQL 查询报名数据。",
+        "resultId": "cap:sql:basic",
+        "candidate": "使用 SQL 筛选已缴费的活动报名记录",
+        "hypothesis": "求职者本人使用 SQL 查询报名记录",
+        "quote": "使用 SQL 筛选已缴费的活动报名记录",
+        "resumeText": "实践经历\n使用 SQL 筛选已缴费的活动报名记录",
+        "input": "resume"
+      },
+      "premise": "以下内容摘自求职者简历：\n使用 SQL 筛选已缴费的活动报名记录",
+      "baseline": {
+        "supported": true,
+        "status": "meet",
+        "verdict": "有经历支持",
+        "reason": "简历原句中有可归属本人且已发生的对应动作。",
+        "profileValue": "实践经历：使用 SQL 筛选已缴费的活动报名记录",
+        "evidenceText": "实践经历：使用 SQL 筛选已缴费的活动报名记录",
+        "itemId": "auto-mx1hzuoi-1",
+        "itemQuote": "需要使用 SQL 查询报名数据",
+        "itemValue": "SQL",
+        "capabilityKey": "sql:basic",
+        "capabilityLabel": "SQL 基础查询",
+        "capabilityQuote": "需要使用 SQL 查询报名数据",
+        "sqlType": "basic"
+      },
+      "ruleFirst": {
+        "supported": true,
+        "verdict": "有经历支持",
+        "reason": "保留 1 条有效候选；0 条被排除或待核对。",
+        "evidenceText": "使用 SQL 筛选已缴费的活动报名记录",
+        "itemId": "auto-mx1hzuom-2",
+        "itemQuote": "需要使用 SQL 查询报名数据",
+        "targetText": "SQL 查询",
+        "targetSource": "capability:sql:basic",
+        "candidates": [
+          {
+            "text": "使用 SQL 筛选已缴费的活动报名记录",
+            "claims": [
+              {
+                "clause": "使用 SQL 筛选已缴费的活动报名记录",
+                "start": 7,
+                "end": 9,
+                "actor": "unspecified",
+                "role": "unspecified",
+                "action": "筛选",
+                "object": "SQL",
+                "qualifier": "",
+                "conditions": [],
+                "completion": "completed"
+              }
+            ],
+            "rule": {
+              "supported": true,
+              "status": "meet",
+              "verdict": "有经历支持",
+              "reason": "简历原句中有可归属本人且已发生的对应动作。",
+              "profileValue": "其他：使用 SQL 筛选已缴费的活动报名记录",
+              "evidenceText": "其他：使用 SQL 筛选已缴费的活动报名记录",
+              "itemId": "auto-mx1hzuop-3",
+              "itemQuote": "需要使用 SQL 查询报名数据",
+              "itemValue": "SQL",
+              "capabilityKey": "sql:basic",
+              "capabilityLabel": "SQL 基础查询",
+              "capabilityQuote": "需要使用 SQL 查询报名数据",
+              "sqlType": "basic"
+            },
+            "disposition": "retained",
+            "reasons": [
+              "目标动作、对象和完成状态明确"
+            ],
+            "durationMs": 0.25779099999999744
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 3.4141250000000127
+      },
+      "ruleFirstModel": {
+        "supported": true,
+        "verdict": "有经历支持",
+        "reason": "保留 1 条有效候选；0 条被排除或待核对。",
+        "evidenceText": "使用 SQL 筛选已缴费的活动报名记录",
+        "itemId": "auto-mx1hzuop-4",
+        "itemQuote": "需要使用 SQL 查询报名数据",
+        "targetText": "SQL 查询",
+        "targetSource": "capability:sql:basic",
+        "candidates": [
+          {
+            "text": "使用 SQL 筛选已缴费的活动报名记录",
+            "claims": [
+              {
+                "clause": "使用 SQL 筛选已缴费的活动报名记录",
+                "start": 7,
+                "end": 9,
+                "actor": "unspecified",
+                "role": "unspecified",
+                "action": "筛选",
+                "object": "SQL",
+                "qualifier": "",
+                "conditions": [],
+                "completion": "completed"
+              }
+            ],
+            "rule": {
+              "supported": true,
+              "status": "meet",
+              "verdict": "有经历支持",
+              "reason": "简历原句中有可归属本人且已发生的对应动作。",
+              "profileValue": "其他：使用 SQL 筛选已缴费的活动报名记录",
+              "evidenceText": "其他：使用 SQL 筛选已缴费的活动报名记录",
+              "itemId": "auto-mx1hzuop-5",
+              "itemQuote": "需要使用 SQL 查询报名数据",
+              "itemValue": "SQL",
+              "capabilityKey": "sql:basic",
+              "capabilityLabel": "SQL 基础查询",
+              "capabilityQuote": "需要使用 SQL 查询报名数据",
+              "sqlType": "basic"
+            },
+            "disposition": "retained",
+            "reasons": [
+              "目标动作、对象和完成状态明确"
+            ],
+            "durationMs": 0.13924999999994725
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 0.6311660000000074
+      },
+      "baselineCorrect": true,
+      "ruleFirstCorrect": true,
+      "ruleFirstModelCorrect": true
+    },
+    {
+      "case": {
+        "id": "blind8-data-2",
+        "split": "blind8",
+        "direction": "数据分析",
+        "category": "动作对象错配",
+        "expected": "reject",
+        "jd": "需要使用 SQL 查询报名数据。",
+        "resultId": "cap:sql:basic",
+        "candidate": "使用 Excel 筛选已缴费的活动报名记录",
+        "hypothesis": "求职者本人使用 SQL 查询报名记录",
+        "quote": "使用 Excel 筛选已缴费的活动报名记录",
+        "resumeText": "实践经历\n使用 Excel 筛选已缴费的活动报名记录",
+        "input": "resume"
+      },
+      "premise": "以下内容摘自求职者简历：\n使用 Excel 筛选已缴费的活动报名记录",
+      "baseline": {
+        "supported": false,
+        "status": "unknown",
+        "verdict": "简历未提及",
+        "reason": "简历未提及与这项任务对应的实际动作。",
+        "profileValue": "暂无简历证据",
+        "evidenceText": "暂无简历证据",
+        "itemId": "auto-mx1hzuoq-6",
+        "itemQuote": "需要使用 SQL 查询报名数据",
+        "itemValue": "SQL",
+        "capabilityKey": "sql:basic",
+        "capabilityLabel": "SQL 基础查询",
+        "capabilityQuote": "需要使用 SQL 查询报名数据",
+        "sqlType": "basic"
+      },
+      "ruleFirst": {
+        "supported": false,
+        "verdict": "无有效证据",
+        "reason": "没有找到有效候选，或所有候选均被明确排除。",
+        "evidenceText": "",
+        "itemId": "auto-mx1hzuoq-7",
+        "itemQuote": "需要使用 SQL 查询报名数据",
+        "targetText": "SQL 查询",
+        "targetSource": "capability:sql:basic",
+        "candidates": [
+          {
+            "text": "使用 Excel 筛选已缴费的活动报名记录",
+            "claims": [
+              {
+                "clause": "使用 Excel 筛选已缴费的活动报名记录",
+                "start": 9,
+                "end": 11,
+                "actor": "unspecified",
+                "role": "unspecified",
+                "action": "筛选",
+                "object": "",
+                "qualifier": "",
+                "conditions": [],
+                "completion": "completed"
+              }
+            ],
+            "rule": {
+              "supported": false,
+              "status": "unknown",
+              "verdict": "简历未提及",
+              "reason": "简历未提及与这项任务对应的实际动作。",
+              "profileValue": "暂无简历证据",
+              "evidenceText": "暂无简历证据",
+              "itemId": "auto-mx1hzuoq-8",
+              "itemQuote": "需要使用 SQL 查询报名数据",
+              "itemValue": "SQL",
+              "capabilityKey": "sql:basic",
+              "capabilityLabel": "SQL 基础查询",
+              "capabilityQuote": "需要使用 SQL 查询报名数据",
+              "sqlType": "basic"
+            },
+            "disposition": "excluded",
+            "reasons": [
+              "目标动作缺少岗位要求的对象"
+            ],
+            "durationMs": 0.09020799999996143
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 0.22249999999996817
+      },
+      "ruleFirstModel": {
+        "supported": false,
+        "verdict": "无有效证据",
+        "reason": "没有找到有效候选，或所有候选均被明确排除。",
+        "evidenceText": "",
+        "itemId": "auto-mx1hzuoq-9",
+        "itemQuote": "需要使用 SQL 查询报名数据",
+        "targetText": "SQL 查询",
+        "targetSource": "capability:sql:basic",
+        "candidates": [
+          {
+            "text": "使用 Excel 筛选已缴费的活动报名记录",
+            "claims": [
+              {
+                "clause": "使用 Excel 筛选已缴费的活动报名记录",
+                "start": 9,
+                "end": 11,
+                "actor": "unspecified",
+                "role": "unspecified",
+                "action": "筛选",
+                "object": "",
+                "qualifier": "",
+                "conditions": [],
+                "completion": "completed"
+              }
+            ],
+            "rule": {
+              "supported": false,
+              "status": "unknown",
+              "verdict": "简历未提及",
+              "reason": "简历未提及与这项任务对应的实际动作。",
+              "profileValue": "暂无简历证据",
+              "evidenceText": "暂无简历证据",
+              "itemId": "auto-mx1hzuoq-a",
+              "itemQuote": "需要使用 SQL 查询报名数据",
+              "itemValue": "SQL",
+              "capabilityKey": "sql:basic",
+              "capabilityLabel": "SQL 基础查询",
+              "capabilityQuote": "需要使用 SQL 查询报名数据",
+              "sqlType": "basic"
+            },
+            "disposition": "excluded",
+            "reasons": [
+              "目标动作缺少岗位要求的对象"
+            ],
+            "durationMs": 0.1164169999999558
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 0.24433399999998073
+      },
+      "baselineCorrect": true,
+      "ruleFirstCorrect": true,
+      "ruleFirstModelCorrect": true
+    },
+    {
+      "case": {
+        "id": "blind8-data-3",
+        "split": "blind8",
+        "direction": "数据分析",
+        "category": "省略主语",
+        "expected": "support",
+        "jd": "需要用 SQL 计算次日留存。",
+        "resultId": "cap:sql:retention",
+        "candidate": "通过 SQL 统计新用户次日留存",
+        "hypothesis": "求职者本人使用 SQL 计算次日留存",
+        "quote": "通过 SQL 统计新用户次日留存",
+        "resumeText": "实践经历\n通过 SQL 统计新用户次日留存",
+        "input": "resume"
+      },
+      "premise": "以下内容摘自求职者简历：\n通过 SQL 统计新用户次日留存",
+      "baseline": {
+        "supported": true,
+        "status": "meet",
+        "verdict": "有经历支持",
+        "reason": "简历原句中有可归属本人且已发生的对应动作。",
+        "profileValue": "实践经历：通过 SQL 统计新用户次日留存",
+        "evidenceText": "实践经历：通过 SQL 统计新用户次日留存",
+        "itemId": "auto-mx1hzuoq-b",
+        "itemQuote": "需要用 SQL 计算次日留存",
+        "itemValue": "SQL",
+        "capabilityKey": "sql:retention",
+        "capabilityLabel": "SQL 次日留存",
+        "capabilityQuote": "需要用 SQL 计算次日留存",
+        "sqlType": "retention"
+      },
+      "ruleFirst": {
+        "supported": true,
+        "verdict": "有经历支持",
+        "reason": "保留 1 条有效候选；0 条被排除或待核对。",
+        "evidenceText": "通过 SQL 统计新用户次日留存",
+        "itemId": "auto-mx1hzuoq-c",
+        "itemQuote": "需要用 SQL 计算次日留存",
+        "targetText": "SQL 留存计算",
+        "targetSource": "capability:sql:retention",
+        "candidates": [
+          {
+            "text": "通过 SQL 统计新用户次日留存",
+            "claims": [
+              {
+                "clause": "通过 SQL 统计新用户次日留存",
+                "start": 7,
+                "end": 9,
+                "actor": "unspecified",
+                "role": "unspecified",
+                "action": "统计",
+                "object": "SQL",
+                "qualifier": "",
+                "conditions": [
+                  {
+                    "label": "次日留存",
+                    "status": "met"
+                  }
+                ],
+                "completion": "actual"
+              },
+              {
+                "clause": "通过 SQL 统计新用户次日留存",
+                "start": 14,
+                "end": 16,
+                "actor": "unspecified",
+                "role": "unspecified",
+                "action": "留存",
+                "object": "SQL",
+                "qualifier": "",
+                "conditions": [
+                  {
+                    "label": "次日留存",
+                    "status": "met"
+                  }
+                ],
+                "completion": "actual"
+              }
+            ],
+            "rule": {
+              "supported": true,
+              "status": "meet",
+              "verdict": "有经历支持",
+              "reason": "简历原句中有可归属本人且已发生的对应动作。",
+              "profileValue": "其他：通过 SQL 统计新用户次日留存",
+              "evidenceText": "其他：通过 SQL 统计新用户次日留存",
+              "itemId": "auto-mx1hzuor-d",
+              "itemQuote": "需要用 SQL 计算次日留存",
+              "itemValue": "SQL",
+              "capabilityKey": "sql:retention",
+              "capabilityLabel": "SQL 次日留存",
+              "capabilityQuote": "需要用 SQL 计算次日留存",
+              "sqlType": "retention"
+            },
+            "disposition": "retained",
+            "reasons": [
+              "目标动作、对象和完成状态明确"
+            ],
+            "durationMs": 0.08070800000007239
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 0.2999169999999367
+      },
+      "ruleFirstModel": {
+        "supported": true,
+        "verdict": "有经历支持",
+        "reason": "保留 1 条有效候选；0 条被排除或待核对。",
+        "evidenceText": "通过 SQL 统计新用户次日留存",
+        "itemId": "auto-mx1hzuor-e",
+        "itemQuote": "需要用 SQL 计算次日留存",
+        "targetText": "SQL 留存计算",
+        "targetSource": "capability:sql:retention",
+        "candidates": [
+          {
+            "text": "通过 SQL 统计新用户次日留存",
+            "claims": [
+              {
+                "clause": "通过 SQL 统计新用户次日留存",
+                "start": 7,
+                "end": 9,
+                "actor": "unspecified",
+                "role": "unspecified",
+                "action": "统计",
+                "object": "SQL",
+                "qualifier": "",
+                "conditions": [
+                  {
+                    "label": "次日留存",
+                    "status": "met"
+                  }
+                ],
+                "completion": "actual"
+              },
+              {
+                "clause": "通过 SQL 统计新用户次日留存",
+                "start": 14,
+                "end": 16,
+                "actor": "unspecified",
+                "role": "unspecified",
+                "action": "留存",
+                "object": "SQL",
+                "qualifier": "",
+                "conditions": [
+                  {
+                    "label": "次日留存",
+                    "status": "met"
+                  }
+                ],
+                "completion": "actual"
+              }
+            ],
+            "rule": {
+              "supported": true,
+              "status": "meet",
+              "verdict": "有经历支持",
+              "reason": "简历原句中有可归属本人且已发生的对应动作。",
+              "profileValue": "其他：通过 SQL 统计新用户次日留存",
+              "evidenceText": "其他：通过 SQL 统计新用户次日留存",
+              "itemId": "auto-mx1hzuor-f",
+              "itemQuote": "需要用 SQL 计算次日留存",
+              "itemValue": "SQL",
+              "capabilityKey": "sql:retention",
+              "capabilityLabel": "SQL 次日留存",
+              "capabilityQuote": "需要用 SQL 计算次日留存",
+              "sqlType": "retention"
+            },
+            "disposition": "retained",
+            "reasons": [
+              "目标动作、对象和完成状态明确"
+            ],
+            "durationMs": 0.08624999999994998
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 0.2275840000000926
+      },
+      "baselineCorrect": true,
+      "ruleFirstCorrect": true,
+      "ruleFirstModelCorrect": true
+    },
+    {
+      "case": {
+        "id": "blind8-data-4",
+        "split": "blind8",
+        "direction": "数据分析",
+        "category": "否定范围",
+        "expected": "reject",
+        "jd": "需要用 SQL 计算次日留存。",
+        "resultId": "cap:sql:retention",
+        "candidate": "通过 SQL 统计当日注册人数，未计算次日留存",
+        "hypothesis": "求职者本人使用 SQL 计算次日留存",
+        "quote": "通过 SQL 统计当日注册人数",
+        "resumeText": "实践经历\n通过 SQL 统计当日注册人数，未计算次日留存",
+        "input": "resume"
+      },
+      "premise": "以下内容摘自求职者简历：\n通过 SQL 统计当日注册人数，未计算次日留存",
+      "baseline": {
+        "supported": false,
+        "status": "info",
+        "verdict": "证据待核对",
+        "reason": "简历提到 SQL，但未体现这项具体任务。",
+        "profileValue": "实践经历：通过 SQL 统计当日注册人数，未计算次日留存",
+        "evidenceText": "实践经历：通过 SQL 统计当日注册人数，未计算次日留存",
+        "itemId": "auto-mx1hzuor-g",
+        "itemQuote": "需要用 SQL 计算次日留存",
+        "itemValue": "SQL",
+        "capabilityKey": "sql:retention",
+        "capabilityLabel": "SQL 次日留存",
+        "capabilityQuote": "需要用 SQL 计算次日留存",
+        "sqlType": "retention"
+      },
+      "ruleFirst": {
+        "supported": false,
+        "verdict": "证据待核对",
+        "reason": "待核对：缺少必要条件：次日留存",
+        "evidenceText": "通过 SQL 统计当日注册人数",
+        "itemId": "auto-mx1hzuor-h",
+        "itemQuote": "需要用 SQL 计算次日留存",
+        "targetText": "SQL 留存计算",
+        "targetSource": "capability:sql:retention",
+        "candidates": [
+          {
+            "text": "通过 SQL 统计当日注册人数",
+            "claims": [
+              {
+                "clause": "通过 SQL 统计当日注册人数",
+                "start": 7,
+                "end": 9,
+                "actor": "unspecified",
+                "role": "unspecified",
+                "action": "统计",
+                "object": "SQL",
+                "qualifier": "",
+                "conditions": [
+                  {
+                    "label": "次日留存",
+                    "status": "missing"
+                  }
+                ],
+                "completion": "actual"
+              }
+            ],
+            "rule": {
+              "supported": false,
+              "status": "info",
+              "verdict": "证据待核对",
+              "reason": "简历提到 SQL，但未体现这项具体任务。",
+              "profileValue": "其他：通过 SQL 统计当日注册人数",
+              "evidenceText": "其他：通过 SQL 统计当日注册人数",
+              "itemId": "auto-mx1hzuor-i",
+              "itemQuote": "需要用 SQL 计算次日留存",
+              "itemValue": "SQL",
+              "capabilityKey": "sql:retention",
+              "capabilityLabel": "SQL 次日留存",
+              "capabilityQuote": "需要用 SQL 计算次日留存",
+              "sqlType": "retention"
+            },
+            "disposition": "needs-review",
+            "reasons": [
+              "缺少必要条件：次日留存"
+            ],
+            "durationMs": 0.07716600000003382
+          },
+          {
+            "text": "未计算次日留存",
+            "claims": [
+              {
+                "clause": "未计算次日留存",
+                "start": 17,
+                "end": 19,
+                "actor": "unspecified",
+                "role": "unspecified",
+                "action": "计算",
+                "object": "",
+                "qualifier": "",
+                "conditions": [
+                  {
+                    "label": "次日留存",
+                    "status": "met"
+                  }
+                ],
+                "completion": "actual"
+              },
+              {
+                "clause": "未计算次日留存",
+                "start": 21,
+                "end": 23,
+                "actor": "unspecified",
+                "role": "unspecified",
+                "action": "留存",
+                "object": "",
+                "qualifier": "",
+                "conditions": [
+                  {
+                    "label": "次日留存",
+                    "status": "met"
+                  }
+                ],
+                "completion": "actual"
+              }
+            ],
+            "rule": {
+              "supported": false,
+              "status": "unknown",
+              "verdict": "简历未提及",
+              "reason": "简历未提及与这项任务对应的实际动作。",
+              "profileValue": "暂无简历证据",
+              "evidenceText": "暂无简历证据",
+              "itemId": "auto-mx1hzuor-j",
+              "itemQuote": "需要用 SQL 计算次日留存",
+              "itemValue": "SQL",
+              "capabilityKey": "sql:retention",
+              "capabilityLabel": "SQL 次日留存",
+              "capabilityQuote": "需要用 SQL 计算次日留存",
+              "sqlType": "retention"
+            },
+            "disposition": "excluded",
+            "reasons": [
+              "目标动作缺少岗位要求的对象"
+            ],
+            "durationMs": 0.05895900000007259
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 0.25337500000000546
+      },
+      "ruleFirstModel": {
+        "supported": false,
+        "verdict": "证据待核对",
+        "reason": "待核对：缺少必要条件：次日留存",
+        "evidenceText": "通过 SQL 统计当日注册人数",
+        "itemId": "auto-mx1hzuor-k",
+        "itemQuote": "需要用 SQL 计算次日留存",
+        "targetText": "SQL 留存计算",
+        "targetSource": "capability:sql:retention",
+        "candidates": [
+          {
+            "text": "通过 SQL 统计当日注册人数",
+            "claims": [
+              {
+                "clause": "通过 SQL 统计当日注册人数",
+                "start": 7,
+                "end": 9,
+                "actor": "unspecified",
+                "role": "unspecified",
+                "action": "统计",
+                "object": "SQL",
+                "qualifier": "",
+                "conditions": [
+                  {
+                    "label": "次日留存",
+                    "status": "missing"
+                  }
+                ],
+                "completion": "actual"
+              }
+            ],
+            "rule": {
+              "supported": false,
+              "status": "info",
+              "verdict": "证据待核对",
+              "reason": "简历提到 SQL，但未体现这项具体任务。",
+              "profileValue": "其他：通过 SQL 统计当日注册人数",
+              "evidenceText": "其他：通过 SQL 统计当日注册人数",
+              "itemId": "auto-mx1hzuor-l",
+              "itemQuote": "需要用 SQL 计算次日留存",
+              "itemValue": "SQL",
+              "capabilityKey": "sql:retention",
+              "capabilityLabel": "SQL 次日留存",
+              "capabilityQuote": "需要用 SQL 计算次日留存",
+              "sqlType": "retention"
+            },
+            "disposition": "pending-by-model",
+            "reasons": [
+              "缺少必要条件：次日留存"
+            ],
+            "reviewed": {
+              "label": "entailment",
+              "scores": {
+                "entailment": 0.5322497094244604,
+                "neutral": 0.4482360595341585,
+                "contradiction": 0.019514231041381173
+              },
+              "durationMs": 23.249957999999992,
+              "entailmentThreshold": 0.55,
+              "marginThreshold": 0.1,
+              "accepted": false,
+              "reason": "模型支持但置信度或标签间隔不足。"
+            },
+            "reviewedClaims": [
+              {
+                "claim": {
+                  "clause": "通过 SQL 统计当日注册人数",
+                  "start": 7,
+                  "end": 9,
+                  "actor": "unspecified",
+                  "role": "unspecified",
+                  "action": "统计",
+                  "object": "SQL",
+                  "qualifier": "",
+                  "conditions": [
+                    {
+                      "label": "次日留存",
+                      "status": "missing"
+                    }
+                  ],
+                  "completion": "actual"
+                },
+                "decision": {
+                  "label": "entailment",
+                  "scores": {
+                    "entailment": 0.5322497094244604,
+                    "neutral": 0.4482360595341585,
+                    "contradiction": 0.019514231041381173
+                  },
+                  "durationMs": 23.249957999999992,
+                  "entailmentThreshold": 0.55,
+                  "marginThreshold": 0.1,
+                  "accepted": false,
+                  "reason": "模型支持但置信度或标签间隔不足。"
+                }
+              }
+            ],
+            "durationMs": 23.38545799999997
+          },
+          {
+            "text": "未计算次日留存",
+            "claims": [
+              {
+                "clause": "未计算次日留存",
+                "start": 17,
+                "end": 19,
+                "actor": "unspecified",
+                "role": "unspecified",
+                "action": "计算",
+                "object": "",
+                "qualifier": "",
+                "conditions": [
+                  {
+                    "label": "次日留存",
+                    "status": "met"
+                  }
+                ],
+                "completion": "actual"
+              },
+              {
+                "clause": "未计算次日留存",
+                "start": 21,
+                "end": 23,
+                "actor": "unspecified",
+                "role": "unspecified",
+                "action": "留存",
+                "object": "",
+                "qualifier": "",
+                "conditions": [
+                  {
+                    "label": "次日留存",
+                    "status": "met"
+                  }
+                ],
+                "completion": "actual"
+              }
+            ],
+            "rule": {
+              "supported": false,
+              "status": "unknown",
+              "verdict": "简历未提及",
+              "reason": "简历未提及与这项任务对应的实际动作。",
+              "profileValue": "暂无简历证据",
+              "evidenceText": "暂无简历证据",
+              "itemId": "auto-mx1hzupf-m",
+              "itemQuote": "需要用 SQL 计算次日留存",
+              "itemValue": "SQL",
+              "capabilityKey": "sql:retention",
+              "capabilityLabel": "SQL 次日留存",
+              "capabilityQuote": "需要用 SQL 计算次日留存",
+              "sqlType": "retention"
+            },
+            "disposition": "excluded",
+            "reasons": [
+              "目标动作缺少岗位要求的对象"
+            ],
+            "durationMs": 0.1523339999999962
+          }
+        ],
+        "modelCalls": 1,
+        "durationMs": 23.660333000000037
+      },
+      "baselineCorrect": true,
+      "ruleFirstCorrect": true,
+      "ruleFirstModelCorrect": true
+    },
+    {
+      "case": {
+        "id": "blind8-data-5",
+        "split": "blind8",
+        "direction": "数据分析",
+        "category": "混合上下文",
+        "expected": "support",
+        "jd": "必须掌握 SQL 联表查询与 SQL 去重",
+        "resultId": "cap:sql:join",
+        "candidate": "使用 SQL 联表查询活动与报名数据",
+        "hypothesis": "求职者本人使用 SQL 联表查询",
+        "quote": "使用 SQL 联表查询活动与报名数据",
+        "resumeText": "实践经历\n使用 SQL 联表查询活动与报名数据",
+        "input": "resume"
+      },
+      "premise": "以下内容摘自求职者简历：\n使用 SQL 联表查询活动与报名数据",
+      "baseline": {
+        "supported": true,
+        "status": "meet",
+        "verdict": "有经历支持",
+        "reason": "简历原句中有可归属本人且已发生的对应动作。",
+        "profileValue": "实践经历：使用 SQL 联表查询活动与报名数据",
+        "evidenceText": "实践经历：使用 SQL 联表查询活动与报名数据",
+        "itemId": "auto-mx1hzupf-n",
+        "itemQuote": "必须掌握 SQL 联表查询与 SQL 去重",
+        "itemValue": "SQL",
+        "capabilityKey": "sql:join",
+        "capabilityLabel": "SQL 多表连接",
+        "capabilityQuote": "必须掌握 SQL 联表查询与 SQL 去重",
+        "sqlType": "join"
+      },
+      "ruleFirst": {
+        "supported": true,
+        "verdict": "有经历支持",
+        "reason": "保留 1 条有效候选；0 条被排除或待核对。",
+        "evidenceText": "使用 SQL 联表查询活动与报名数据",
+        "itemId": "auto-mx1hzupm-p",
+        "itemQuote": "必须掌握 SQL 联表查询与 SQL 去重",
+        "targetText": "SQL 联表查询",
+        "targetSource": "capability:sql:join",
+        "candidates": [
+          {
+            "text": "使用 SQL 联表查询活动与报名数据",
+            "claims": [
+              {
+                "clause": "使用 SQL 联表查询活动与报名数据",
+                "start": 7,
+                "end": 9,
+                "actor": "unspecified",
+                "role": "unspecified",
+                "action": "联表",
+                "object": "SQL",
+                "qualifier": "",
+                "conditions": [],
+                "completion": "actual"
+              }
+            ],
+            "rule": {
+              "supported": true,
+              "status": "meet",
+              "verdict": "有经历支持",
+              "reason": "简历原句中有可归属本人且已发生的对应动作。",
+              "profileValue": "其他：使用 SQL 联表查询活动与报名数据",
+              "evidenceText": "其他：使用 SQL 联表查询活动与报名数据",
+              "itemId": "auto-mx1hzupm-r",
+              "itemQuote": "必须掌握 SQL 联表查询与 SQL 去重",
+              "itemValue": "SQL",
+              "capabilityKey": "sql:join",
+              "capabilityLabel": "SQL 多表连接",
+              "capabilityQuote": "必须掌握 SQL 联表查询与 SQL 去重",
+              "sqlType": "join"
+            },
+            "disposition": "retained",
+            "reasons": [
+              "目标动作、对象和完成状态明确"
+            ],
+            "durationMs": 0.2269579999999678
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 0.8773330000000215
+      },
+      "ruleFirstModel": {
+        "supported": true,
+        "verdict": "有经历支持",
+        "reason": "保留 1 条有效候选；0 条被排除或待核对。",
+        "evidenceText": "使用 SQL 联表查询活动与报名数据",
+        "itemId": "auto-mx1hzupn-t",
+        "itemQuote": "必须掌握 SQL 联表查询与 SQL 去重",
+        "targetText": "SQL 联表查询",
+        "targetSource": "capability:sql:join",
+        "candidates": [
+          {
+            "text": "使用 SQL 联表查询活动与报名数据",
+            "claims": [
+              {
+                "clause": "使用 SQL 联表查询活动与报名数据",
+                "start": 7,
+                "end": 9,
+                "actor": "unspecified",
+                "role": "unspecified",
+                "action": "联表",
+                "object": "SQL",
+                "qualifier": "",
+                "conditions": [],
+                "completion": "actual"
+              }
+            ],
+            "rule": {
+              "supported": true,
+              "status": "meet",
+              "verdict": "有经历支持",
+              "reason": "简历原句中有可归属本人且已发生的对应动作。",
+              "profileValue": "其他：使用 SQL 联表查询活动与报名数据",
+              "evidenceText": "其他：使用 SQL 联表查询活动与报名数据",
+              "itemId": "auto-mx1hzupn-v",
+              "itemQuote": "必须掌握 SQL 联表查询与 SQL 去重",
+              "itemValue": "SQL",
+              "capabilityKey": "sql:join",
+              "capabilityLabel": "SQL 多表连接",
+              "capabilityQuote": "必须掌握 SQL 联表查询与 SQL 去重",
+              "sqlType": "join"
+            },
+            "disposition": "retained",
+            "reasons": [
+              "目标动作、对象和完成状态明确"
+            ],
+            "durationMs": 0.14495799999997416
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 0.44470800000010513
+      },
+      "baselineCorrect": true,
+      "ruleFirstCorrect": true,
+      "ruleFirstModelCorrect": true
+    },
+    {
+      "case": {
+        "id": "blind8-data-6",
+        "split": "blind8",
+        "direction": "数据分析",
+        "category": "混合上下文",
+        "expected": "reject",
+        "jd": "必须掌握 SQL 联表查询与 SQL 去重",
+        "resultId": "cap:sql:dedupe",
+        "candidate": "使用 SQL 联表查询活动与报名数据",
+        "hypothesis": "求职者本人使用 SQL 去重",
+        "quote": "使用 SQL 联表查询活动与报名数据",
+        "resumeText": "实践经历\n使用 SQL 联表查询活动与报名数据",
+        "input": "resume"
+      },
+      "premise": "以下内容摘自求职者简历：\n使用 SQL 联表查询活动与报名数据",
+      "baseline": {
+        "supported": false,
+        "status": "info",
+        "verdict": "证据待核对",
+        "reason": "简历提到 SQL，但未体现这项具体任务。",
+        "profileValue": "实践经历：使用 SQL 联表查询活动与报名数据",
+        "evidenceText": "实践经历：使用 SQL 联表查询活动与报名数据",
+        "itemId": "auto-mx1hzupn-y",
+        "itemQuote": "必须掌握 SQL 联表查询与 SQL 去重",
+        "itemValue": "SQL",
+        "capabilityKey": "sql:dedupe",
+        "capabilityLabel": "SQL 分组去重",
+        "capabilityQuote": "必须掌握 SQL 联表查询与 SQL 去重",
+        "sqlType": "dedupe"
+      },
+      "ruleFirst": {
+        "supported": false,
+        "verdict": "无有效证据",
+        "reason": "没有找到有效候选，或所有候选均被明确排除。",
+        "evidenceText": "",
+        "itemId": "auto-mx1hzupn-10",
+        "itemQuote": "必须掌握 SQL 联表查询与 SQL 去重",
+        "targetText": "SQL 去重",
+        "targetSource": "capability:sql:dedupe",
+        "candidates": [],
+        "modelCalls": 0,
+        "durationMs": 0.0795420000000604
+      },
+      "ruleFirstModel": {
+        "supported": false,
+        "verdict": "无有效证据",
+        "reason": "没有找到有效候选，或所有候选均被明确排除。",
+        "evidenceText": "",
+        "itemId": "auto-mx1hzupn-12",
+        "itemQuote": "必须掌握 SQL 联表查询与 SQL 去重",
+        "targetText": "SQL 去重",
+        "targetSource": "capability:sql:dedupe",
+        "candidates": [],
+        "modelCalls": 0,
+        "durationMs": 0.06737499999996999
+      },
+      "baselineCorrect": true,
+      "ruleFirstCorrect": true,
+      "ruleFirstModelCorrect": true
+    },
+    {
+      "case": {
+        "id": "blind8-product-1",
+        "split": "blind8",
+        "direction": "产品",
+        "category": "省略主语",
+        "expected": "support",
+        "jd": "根据用户反馈迭代原型。",
+        "resultId": "cap:task:prototype-iteration",
+        "candidate": "根据用户访谈修改注册原型",
+        "hypothesis": "求职者本人根据用户访谈修改注册原型",
+        "quote": "根据用户访谈修改注册原型",
+        "resumeText": "实践经历\n根据用户访谈修改注册原型",
+        "input": "resume"
+      },
+      "premise": "以下内容摘自求职者简历：\n根据用户访谈修改注册原型",
+      "baseline": {
+        "supported": true,
+        "status": "meet",
+        "verdict": "有经历支持",
+        "reason": "简历原句中有可归属本人且已发生的对应动作。",
+        "profileValue": "实践经历：根据用户访谈修改注册原型",
+        "evidenceText": "实践经历：根据用户访谈修改注册原型",
+        "itemId": "auto-mx1hzupn-13",
+        "itemQuote": "根据用户反馈迭代原型",
+        "itemValue": "根据反馈迭代原型",
+        "capabilityKey": "task:prototype-iteration",
+        "capabilityLabel": "根据反馈迭代原型",
+        "capabilityQuote": "根据用户反馈迭代原型",
+        "taskKey": "prototype-iteration"
+      },
+      "ruleFirst": {
+        "supported": true,
+        "verdict": "有经历支持",
+        "reason": "保留 1 条有效候选；0 条被排除或待核对。",
+        "evidenceText": "根据用户访谈修改注册原型",
+        "itemId": "auto-mx1hzupo-14",
+        "itemQuote": "根据用户反馈迭代原型",
+        "targetText": "根据用户反馈迭代原型",
+        "targetSource": "capability:task:prototype-iteration",
+        "candidates": [
+          {
+            "text": "根据用户访谈修改注册原型",
+            "claims": [
+              {
+                "clause": "根据用户访谈修改注册原型",
+                "start": 6,
+                "end": 8,
+                "actor": "unspecified",
+                "role": "unspecified",
+                "action": "修改",
+                "object": "原型",
+                "qualifier": "",
+                "conditions": [
+                  {
+                    "label": "用户反馈或用户研究",
+                    "status": "met"
+                  }
+                ],
+                "completion": "actual"
+              }
+            ],
+            "rule": {
+              "supported": true,
+              "status": "meet",
+              "verdict": "有经历支持",
+              "reason": "简历原句中有可归属本人且已发生的对应动作。",
+              "profileValue": "其他：根据用户访谈修改注册原型",
+              "evidenceText": "其他：根据用户访谈修改注册原型",
+              "itemId": "auto-mx1hzupo-15",
+              "itemQuote": "根据用户反馈迭代原型",
+              "itemValue": "根据反馈迭代原型",
+              "capabilityKey": "task:prototype-iteration",
+              "capabilityLabel": "根据反馈迭代原型",
+              "capabilityQuote": "根据用户反馈迭代原型",
+              "taskKey": "prototype-iteration"
+            },
+            "disposition": "retained",
+            "reasons": [
+              "目标动作、对象和完成状态明确"
+            ],
+            "durationMs": 0.04825000000005275
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 0.2403749999999718
+      },
+      "ruleFirstModel": {
+        "supported": true,
+        "verdict": "有经历支持",
+        "reason": "保留 1 条有效候选；0 条被排除或待核对。",
+        "evidenceText": "根据用户访谈修改注册原型",
+        "itemId": "auto-mx1hzupo-16",
+        "itemQuote": "根据用户反馈迭代原型",
+        "targetText": "根据用户反馈迭代原型",
+        "targetSource": "capability:task:prototype-iteration",
+        "candidates": [
+          {
+            "text": "根据用户访谈修改注册原型",
+            "claims": [
+              {
+                "clause": "根据用户访谈修改注册原型",
+                "start": 6,
+                "end": 8,
+                "actor": "unspecified",
+                "role": "unspecified",
+                "action": "修改",
+                "object": "原型",
+                "qualifier": "",
+                "conditions": [
+                  {
+                    "label": "用户反馈或用户研究",
+                    "status": "met"
+                  }
+                ],
+                "completion": "actual"
+              }
+            ],
+            "rule": {
+              "supported": true,
+              "status": "meet",
+              "verdict": "有经历支持",
+              "reason": "简历原句中有可归属本人且已发生的对应动作。",
+              "profileValue": "其他：根据用户访谈修改注册原型",
+              "evidenceText": "其他：根据用户访谈修改注册原型",
+              "itemId": "auto-mx1hzupo-17",
+              "itemQuote": "根据用户反馈迭代原型",
+              "itemValue": "根据反馈迭代原型",
+              "capabilityKey": "task:prototype-iteration",
+              "capabilityLabel": "根据反馈迭代原型",
+              "capabilityQuote": "根据用户反馈迭代原型",
+              "taskKey": "prototype-iteration"
+            },
+            "disposition": "retained",
+            "reasons": [
+              "目标动作、对象和完成状态明确"
+            ],
+            "durationMs": 0.039750000000026375
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 0.15791600000000017
+      },
+      "baselineCorrect": true,
+      "ruleFirstCorrect": true,
+      "ruleFirstModelCorrect": true
+    },
+    {
+      "case": {
+        "id": "blind8-product-2",
+        "split": "blind8",
+        "direction": "产品",
+        "category": "动作对象错配",
+        "expected": "reject",
+        "jd": "根据用户反馈迭代原型。",
+        "resultId": "cap:task:prototype-iteration",
+        "candidate": "根据活动预算调整原型布局",
+        "hypothesis": "求职者本人根据用户反馈调整原型",
+        "quote": "根据活动预算调整原型布局",
+        "resumeText": "实践经历\n根据活动预算调整原型布局",
+        "input": "resume"
+      },
+      "premise": "以下内容摘自求职者简历：\n根据活动预算调整原型布局",
+      "baseline": {
+        "supported": true,
+        "status": "meet",
+        "verdict": "有经历支持",
+        "reason": "简历原句中有可归属本人且已发生的对应动作。",
+        "profileValue": "实践经历：根据活动预算调整原型布局",
+        "evidenceText": "实践经历：根据活动预算调整原型布局",
+        "itemId": "auto-mx1hzupo-18",
+        "itemQuote": "根据用户反馈迭代原型",
+        "itemValue": "根据反馈迭代原型",
+        "capabilityKey": "task:prototype-iteration",
+        "capabilityLabel": "根据反馈迭代原型",
+        "capabilityQuote": "根据用户反馈迭代原型",
+        "taskKey": "prototype-iteration"
+      },
+      "ruleFirst": {
+        "supported": false,
+        "verdict": "无有效证据",
+        "reason": "没有找到有效候选，或所有候选均被明确排除。",
+        "evidenceText": "",
+        "itemId": "auto-mx1hzupo-19",
+        "itemQuote": "根据用户反馈迭代原型",
+        "targetText": "根据用户反馈迭代原型",
+        "targetSource": "capability:task:prototype-iteration",
+        "candidates": [
+          {
+            "text": "根据活动预算调整原型布局",
+            "claims": [
+              {
+                "clause": "根据活动预算调整原型布局",
+                "start": 6,
+                "end": 8,
+                "actor": "unspecified",
+                "role": "unspecified",
+                "action": "调整",
+                "object": "原型",
+                "qualifier": "",
+                "conditions": [
+                  {
+                    "label": "用户反馈或用户研究",
+                    "status": "conflict"
+                  }
+                ],
+                "completion": "actual"
+              }
+            ],
+            "rule": {
+              "supported": true,
+              "status": "meet",
+              "verdict": "有经历支持",
+              "reason": "简历原句中有可归属本人且已发生的对应动作。",
+              "profileValue": "其他：根据活动预算调整原型布局",
+              "evidenceText": "其他：根据活动预算调整原型布局",
+              "itemId": "auto-mx1hzupo-1a",
+              "itemQuote": "根据用户反馈迭代原型",
+              "itemValue": "根据反馈迭代原型",
+              "capabilityKey": "task:prototype-iteration",
+              "capabilityLabel": "根据反馈迭代原型",
+              "capabilityQuote": "根据用户反馈迭代原型",
+              "taskKey": "prototype-iteration"
+            },
+            "disposition": "excluded",
+            "reasons": [
+              "必要条件冲突：用户反馈或用户研究"
+            ],
+            "durationMs": 0.03645800000003874
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 0.08783299999993233
+      },
+      "ruleFirstModel": {
+        "supported": false,
+        "verdict": "无有效证据",
+        "reason": "没有找到有效候选，或所有候选均被明确排除。",
+        "evidenceText": "",
+        "itemId": "auto-mx1hzupo-1b",
+        "itemQuote": "根据用户反馈迭代原型",
+        "targetText": "根据用户反馈迭代原型",
+        "targetSource": "capability:task:prototype-iteration",
+        "candidates": [
+          {
+            "text": "根据活动预算调整原型布局",
+            "claims": [
+              {
+                "clause": "根据活动预算调整原型布局",
+                "start": 6,
+                "end": 8,
+                "actor": "unspecified",
+                "role": "unspecified",
+                "action": "调整",
+                "object": "原型",
+                "qualifier": "",
+                "conditions": [
+                  {
+                    "label": "用户反馈或用户研究",
+                    "status": "conflict"
+                  }
+                ],
+                "completion": "actual"
+              }
+            ],
+            "rule": {
+              "supported": true,
+              "status": "meet",
+              "verdict": "有经历支持",
+              "reason": "简历原句中有可归属本人且已发生的对应动作。",
+              "profileValue": "其他：根据活动预算调整原型布局",
+              "evidenceText": "其他：根据活动预算调整原型布局",
+              "itemId": "auto-mx1hzupo-1c",
+              "itemQuote": "根据用户反馈迭代原型",
+              "itemValue": "根据反馈迭代原型",
+              "capabilityKey": "task:prototype-iteration",
+              "capabilityLabel": "根据反馈迭代原型",
+              "capabilityQuote": "根据用户反馈迭代原型",
+              "taskKey": "prototype-iteration"
+            },
+            "disposition": "excluded",
+            "reasons": [
+              "必要条件冲突：用户反馈或用户研究"
+            ],
+            "durationMs": 0.03454199999998764
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 0.07841599999994742
+      },
+      "baselineCorrect": false,
+      "ruleFirstCorrect": true,
+      "ruleFirstModelCorrect": true
+    },
+    {
+      "case": {
+        "id": "blind8-product-3",
+        "split": "blind8",
+        "direction": "产品",
+        "category": "省略主语",
+        "expected": "support",
+        "jd": "负责需求优先级排序和排期取舍。",
+        "resultId": "cap:task:requirement-priority",
+        "candidate": "完成需求优先级排序",
+        "hypothesis": "求职者本人完成需求优先级排序",
+        "quote": "完成需求优先级排序",
+        "resumeText": "实践经历\n完成需求优先级排序",
+        "input": "resume"
+      },
+      "premise": "以下内容摘自求职者简历：\n完成需求优先级排序",
+      "baseline": {
+        "supported": true,
+        "status": "meet",
+        "verdict": "有经历支持",
+        "reason": "简历原句中有可归属本人且已发生的对应动作。",
+        "profileValue": "实践经历：完成需求优先级排序",
+        "evidenceText": "实践经历：完成需求优先级排序",
+        "itemId": "auto-mx1hzupo-1d",
+        "itemQuote": "负责需求优先级排序和排期取舍",
+        "itemValue": "需求排序",
+        "capabilityKey": "task:requirement-priority",
+        "capabilityLabel": "需求排序",
+        "capabilityQuote": "负责需求优先级排序和排期取舍",
+        "taskKey": "requirement-priority"
+      },
+      "ruleFirst": {
+        "supported": true,
+        "verdict": "有经历支持",
+        "reason": "保留 1 条有效候选；0 条被排除或待核对。",
+        "evidenceText": "完成需求优先级排序",
+        "itemId": "auto-mx1hzupo-1f",
+        "itemQuote": "负责需求优先级排序和排期取舍",
+        "targetText": "需求优先级排序",
+        "targetSource": "capability:task:requirement-priority",
+        "candidates": [
+          {
+            "text": "完成需求优先级排序",
+            "claims": [
+              {
+                "clause": "完成需求优先级排序",
+                "start": 4,
+                "end": 7,
+                "actor": "unspecified",
+                "role": "owner",
+                "action": "优先级",
+                "object": "需求",
+                "qualifier": "",
+                "conditions": [],
+                "completion": "completed"
+              },
+              {
+                "clause": "完成需求优先级排序",
+                "start": 7,
+                "end": 9,
+                "actor": "unspecified",
+                "role": "owner",
+                "action": "排序",
+                "object": "需求",
+                "qualifier": "",
+                "conditions": [],
+                "completion": "completed"
+              }
+            ],
+            "rule": {
+              "supported": true,
+              "status": "meet",
+              "verdict": "有经历支持",
+              "reason": "简历原句中有可归属本人且已发生的对应动作。",
+              "profileValue": "其他：完成需求优先级排序",
+              "evidenceText": "其他：完成需求优先级排序",
+              "itemId": "auto-mx1hzupo-1h",
+              "itemQuote": "负责需求优先级排序和排期取舍",
+              "itemValue": "需求排序",
+              "capabilityKey": "task:requirement-priority",
+              "capabilityLabel": "需求排序",
+              "capabilityQuote": "负责需求优先级排序和排期取舍",
+              "taskKey": "requirement-priority"
+            },
+            "disposition": "retained",
+            "reasons": [
+              "目标动作、对象和完成状态明确"
+            ],
+            "durationMs": 0.041208000000096945
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 0.17700000000002092
+      },
+      "ruleFirstModel": {
+        "supported": true,
+        "verdict": "有经历支持",
+        "reason": "保留 1 条有效候选；0 条被排除或待核对。",
+        "evidenceText": "完成需求优先级排序",
+        "itemId": "auto-mx1hzupo-1j",
+        "itemQuote": "负责需求优先级排序和排期取舍",
+        "targetText": "需求优先级排序",
+        "targetSource": "capability:task:requirement-priority",
+        "candidates": [
+          {
+            "text": "完成需求优先级排序",
+            "claims": [
+              {
+                "clause": "完成需求优先级排序",
+                "start": 4,
+                "end": 7,
+                "actor": "unspecified",
+                "role": "owner",
+                "action": "优先级",
+                "object": "需求",
+                "qualifier": "",
+                "conditions": [],
+                "completion": "completed"
+              },
+              {
+                "clause": "完成需求优先级排序",
+                "start": 7,
+                "end": 9,
+                "actor": "unspecified",
+                "role": "owner",
+                "action": "排序",
+                "object": "需求",
+                "qualifier": "",
+                "conditions": [],
+                "completion": "completed"
+              }
+            ],
+            "rule": {
+              "supported": true,
+              "status": "meet",
+              "verdict": "有经历支持",
+              "reason": "简历原句中有可归属本人且已发生的对应动作。",
+              "profileValue": "其他：完成需求优先级排序",
+              "evidenceText": "其他：完成需求优先级排序",
+              "itemId": "auto-mx1hzupo-1l",
+              "itemQuote": "负责需求优先级排序和排期取舍",
+              "itemValue": "需求排序",
+              "capabilityKey": "task:requirement-priority",
+              "capabilityLabel": "需求排序",
+              "capabilityQuote": "负责需求优先级排序和排期取舍",
+              "taskKey": "requirement-priority"
+            },
+            "disposition": "retained",
+            "reasons": [
+              "目标动作、对象和完成状态明确"
+            ],
+            "durationMs": 0.03729099999998198
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 0.09275000000002365
+      },
+      "baselineCorrect": true,
+      "ruleFirstCorrect": true,
+      "ruleFirstModelCorrect": true
+    },
+    {
+      "case": {
+        "id": "blind8-product-4",
+        "split": "blind8",
+        "direction": "产品",
+        "category": "任务转交",
+        "expected": "reject",
+        "jd": "负责需求优先级排序和排期取舍。",
+        "resultId": "cap:task:requirement-priority",
+        "candidate": "需求优先级排序由产品经理完成，我只记录",
+        "hypothesis": "求职者本人完成需求优先级排序",
+        "quote": "需求优先级排序",
+        "resumeText": "实践经历\n需求优先级排序由产品经理完成，我只记录",
+        "input": "resume"
+      },
+      "premise": "以下内容摘自求职者简历：\n需求优先级排序由产品经理完成，我只记录",
+      "baseline": {
+        "supported": false,
+        "status": "info",
+        "verdict": "证据待核对",
+        "reason": "原句显示具体动作由他人完成，无法确认你负责哪一步。",
+        "profileValue": "实践经历：需求优先级排序由产品经理完成，我只记录",
+        "evidenceText": "实践经历：需求优先级排序由产品经理完成，我只记录",
+        "itemId": "auto-mx1hzupp-1n",
+        "itemQuote": "负责需求优先级排序和排期取舍",
+        "itemValue": "需求排序",
+        "capabilityKey": "task:requirement-priority",
+        "capabilityLabel": "需求排序",
+        "capabilityQuote": "负责需求优先级排序和排期取舍",
+        "taskKey": "requirement-priority"
+      },
+      "ruleFirst": {
+        "supported": false,
+        "verdict": "无有效证据",
+        "reason": "没有找到有效候选，或所有候选均被明确排除。",
+        "evidenceText": "",
+        "itemId": "auto-mx1hzupp-1p",
+        "itemQuote": "负责需求优先级排序和排期取舍",
+        "targetText": "需求优先级排序",
+        "targetSource": "capability:task:requirement-priority",
+        "candidates": [
+          {
+            "text": "需求优先级排序由产品经理完成",
+            "claims": [
+              {
+                "clause": "需求优先级排序由产品经理完成",
+                "start": 2,
+                "end": 5,
+                "actor": "other",
+                "role": "owner",
+                "action": "优先级",
+                "object": "需求",
+                "qualifier": "",
+                "conditions": [],
+                "completion": "completed"
+              },
+              {
+                "clause": "需求优先级排序由产品经理完成",
+                "start": 5,
+                "end": 7,
+                "actor": "other",
+                "role": "owner",
+                "action": "排序",
+                "object": "需求",
+                "qualifier": "",
+                "conditions": [],
+                "completion": "completed"
+              }
+            ],
+            "rule": {
+              "supported": false,
+              "status": "info",
+              "verdict": "证据待核对",
+              "reason": "原句显示具体动作由他人完成，无法确认你负责哪一步。",
+              "profileValue": "其他：需求优先级排序由产品经理完成",
+              "evidenceText": "其他：需求优先级排序由产品经理完成",
+              "itemId": "auto-mx1hzupp-1r",
+              "itemQuote": "负责需求优先级排序和排期取舍",
+              "itemValue": "需求排序",
+              "capabilityKey": "task:requirement-priority",
+              "capabilityLabel": "需求排序",
+              "capabilityQuote": "负责需求优先级排序和排期取舍",
+              "taskKey": "requirement-priority"
+            },
+            "disposition": "excluded",
+            "reasons": [
+              "目标动作由他人完成"
+            ],
+            "durationMs": 0.04129199999999855
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 0.11529200000006767
+      },
+      "ruleFirstModel": {
+        "supported": false,
+        "verdict": "无有效证据",
+        "reason": "没有找到有效候选，或所有候选均被明确排除。",
+        "evidenceText": "",
+        "itemId": "auto-mx1hzupp-1t",
+        "itemQuote": "负责需求优先级排序和排期取舍",
+        "targetText": "需求优先级排序",
+        "targetSource": "capability:task:requirement-priority",
+        "candidates": [
+          {
+            "text": "需求优先级排序由产品经理完成",
+            "claims": [
+              {
+                "clause": "需求优先级排序由产品经理完成",
+                "start": 2,
+                "end": 5,
+                "actor": "other",
+                "role": "owner",
+                "action": "优先级",
+                "object": "需求",
+                "qualifier": "",
+                "conditions": [],
+                "completion": "completed"
+              },
+              {
+                "clause": "需求优先级排序由产品经理完成",
+                "start": 5,
+                "end": 7,
+                "actor": "other",
+                "role": "owner",
+                "action": "排序",
+                "object": "需求",
+                "qualifier": "",
+                "conditions": [],
+                "completion": "completed"
+              }
+            ],
+            "rule": {
+              "supported": false,
+              "status": "info",
+              "verdict": "证据待核对",
+              "reason": "原句显示具体动作由他人完成，无法确认你负责哪一步。",
+              "profileValue": "其他：需求优先级排序由产品经理完成",
+              "evidenceText": "其他：需求优先级排序由产品经理完成",
+              "itemId": "auto-mx1hzupp-1v",
+              "itemQuote": "负责需求优先级排序和排期取舍",
+              "itemValue": "需求排序",
+              "capabilityKey": "task:requirement-priority",
+              "capabilityLabel": "需求排序",
+              "capabilityQuote": "负责需求优先级排序和排期取舍",
+              "taskKey": "requirement-priority"
+            },
+            "disposition": "excluded",
+            "reasons": [
+              "目标动作由他人完成"
+            ],
+            "durationMs": 0.0402920000000222
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 0.09104200000001583
+      },
+      "baselineCorrect": true,
+      "ruleFirstCorrect": true,
+      "ruleFirstModelCorrect": true
+    },
+    {
+      "case": {
+        "id": "blind8-product-5",
+        "split": "blind8",
+        "direction": "产品",
+        "category": "省略主语",
+        "expected": "support",
+        "jd": "负责衡量功能上线后的效果。",
+        "resultId": "cap:task:feature-impact",
+        "candidate": "通过功能实验评估新功能对活跃率的影响",
+        "hypothesis": "求职者本人评估新功能对活跃率的影响",
+        "quote": "评估新功能对活跃率的影响",
+        "resumeText": "实践经历\n通过功能实验评估新功能对活跃率的影响",
+        "input": "resume"
+      },
+      "premise": "以下内容摘自求职者简历：\n通过功能实验评估新功能对活跃率的影响",
+      "baseline": {
+        "supported": true,
+        "status": "meet",
+        "verdict": "有经历支持",
+        "reason": "简历原句中有可归属本人且已发生的对应动作。",
+        "profileValue": "实践经历：通过功能实验评估新功能对活跃率的影响",
+        "evidenceText": "实践经历：通过功能实验评估新功能对活跃率的影响",
+        "itemId": "auto-mx1hzupp-1x",
+        "itemQuote": "负责衡量功能上线后的效果",
+        "itemValue": "衡量功能效果",
+        "capabilityKey": "task:feature-impact",
+        "capabilityLabel": "衡量功能效果",
+        "capabilityQuote": "负责衡量功能上线后的效果",
+        "taskKey": "feature-impact"
+      },
+      "ruleFirst": {
+        "supported": true,
+        "verdict": "有经历支持",
+        "reason": "保留 1 条有效候选；0 条被排除或待核对。",
+        "evidenceText": "通过功能实验评估新功能对活跃率的影响",
+        "itemId": "auto-mx1hzupp-1z",
+        "itemQuote": "负责衡量功能上线后的效果",
+        "targetText": "衡量功能上线后的效果",
+        "targetSource": "capability:task:feature-impact",
+        "candidates": [
+          {
+            "text": "通过功能实验评估新功能对活跃率的影响",
+            "claims": [
+              {
+                "clause": "通过功能实验评估新功能对活跃率的影响",
+                "start": 4,
+                "end": 6,
+                "actor": "unspecified",
+                "role": "unspecified",
+                "action": "实验",
+                "object": "功能",
+                "qualifier": "",
+                "conditions": [],
+                "completion": "actual"
+              },
+              {
+                "clause": "通过功能实验评估新功能对活跃率的影响",
+                "start": 6,
+                "end": 8,
+                "actor": "unspecified",
+                "role": "unspecified",
+                "action": "评估",
+                "object": "功能",
+                "qualifier": "",
+                "conditions": [],
+                "completion": "actual"
+              }
+            ],
+            "rule": {
+              "supported": true,
+              "status": "meet",
+              "verdict": "有经历支持",
+              "reason": "简历原句中有可归属本人且已发生的对应动作。",
+              "profileValue": "其他：通过功能实验评估新功能对活跃率的影响",
+              "evidenceText": "其他：通过功能实验评估新功能对活跃率的影响",
+              "itemId": "auto-mx1hzupp-21",
+              "itemQuote": "负责衡量功能上线后的效果",
+              "itemValue": "衡量功能效果",
+              "capabilityKey": "task:feature-impact",
+              "capabilityLabel": "衡量功能效果",
+              "capabilityQuote": "负责衡量功能上线后的效果",
+              "taskKey": "feature-impact"
+            },
+            "disposition": "retained",
+            "reasons": [
+              "目标动作、对象和完成状态明确"
+            ],
+            "durationMs": 0.03875000000005002
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 0.14420900000004622
+      },
+      "ruleFirstModel": {
+        "supported": true,
+        "verdict": "有经历支持",
+        "reason": "保留 1 条有效候选；0 条被排除或待核对。",
+        "evidenceText": "通过功能实验评估新功能对活跃率的影响",
+        "itemId": "auto-mx1hzupp-23",
+        "itemQuote": "负责衡量功能上线后的效果",
+        "targetText": "衡量功能上线后的效果",
+        "targetSource": "capability:task:feature-impact",
+        "candidates": [
+          {
+            "text": "通过功能实验评估新功能对活跃率的影响",
+            "claims": [
+              {
+                "clause": "通过功能实验评估新功能对活跃率的影响",
+                "start": 4,
+                "end": 6,
+                "actor": "unspecified",
+                "role": "unspecified",
+                "action": "实验",
+                "object": "功能",
+                "qualifier": "",
+                "conditions": [],
+                "completion": "actual"
+              },
+              {
+                "clause": "通过功能实验评估新功能对活跃率的影响",
+                "start": 6,
+                "end": 8,
+                "actor": "unspecified",
+                "role": "unspecified",
+                "action": "评估",
+                "object": "功能",
+                "qualifier": "",
+                "conditions": [],
+                "completion": "actual"
+              }
+            ],
+            "rule": {
+              "supported": true,
+              "status": "meet",
+              "verdict": "有经历支持",
+              "reason": "简历原句中有可归属本人且已发生的对应动作。",
+              "profileValue": "其他：通过功能实验评估新功能对活跃率的影响",
+              "evidenceText": "其他：通过功能实验评估新功能对活跃率的影响",
+              "itemId": "auto-mx1hzupp-25",
+              "itemQuote": "负责衡量功能上线后的效果",
+              "itemValue": "衡量功能效果",
+              "capabilityKey": "task:feature-impact",
+              "capabilityLabel": "衡量功能效果",
+              "capabilityQuote": "负责衡量功能上线后的效果",
+              "taskKey": "feature-impact"
+            },
+            "disposition": "retained",
+            "reasons": [
+              "目标动作、对象和完成状态明确"
+            ],
+            "durationMs": 0.036166999999977634
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 0.08683399999995345
+      },
+      "baselineCorrect": true,
+      "ruleFirstCorrect": true,
+      "ruleFirstModelCorrect": true
+    },
+    {
+      "case": {
+        "id": "blind8-product-6",
+        "split": "blind8",
+        "direction": "产品",
+        "category": "计划与完成",
+        "expected": "reject",
+        "jd": "负责衡量功能上线后的效果。",
+        "resultId": "cap:task:feature-impact",
+        "candidate": "新功能效果实验仍在准备中",
+        "hypothesis": "求职者本人已经完成新功能效果实验",
+        "quote": "新功能效果实验",
+        "resumeText": "实践经历\n新功能效果实验仍在准备中",
+        "input": "resume"
+      },
+      "premise": "以下内容摘自求职者简历：\n新功能效果实验仍在准备中",
+      "baseline": {
+        "supported": false,
+        "status": "info",
+        "verdict": "证据待核对",
+        "reason": "原句表明这项工作尚未开始或仍处于待办状态，请说明本人实际完成了哪一步。",
+        "profileValue": "实践经历：新功能效果实验仍在准备中",
+        "evidenceText": "实践经历：新功能效果实验仍在准备中",
+        "itemId": "auto-mx1hzupp-27",
+        "itemQuote": "负责衡量功能上线后的效果",
+        "itemValue": "衡量功能效果",
+        "capabilityKey": "task:feature-impact",
+        "capabilityLabel": "衡量功能效果",
+        "capabilityQuote": "负责衡量功能上线后的效果",
+        "taskKey": "feature-impact"
+      },
+      "ruleFirst": {
+        "supported": false,
+        "verdict": "无有效证据",
+        "reason": "没有找到有效候选，或所有候选均被明确排除。",
+        "evidenceText": "",
+        "itemId": "auto-mx1hzupp-29",
+        "itemQuote": "负责衡量功能上线后的效果",
+        "targetText": "衡量功能上线后的效果",
+        "targetSource": "capability:task:feature-impact",
+        "candidates": [
+          {
+            "text": "新功能效果实验仍在准备中",
+            "claims": [
+              {
+                "clause": "新功能效果实验仍在准备中",
+                "start": 5,
+                "end": 7,
+                "actor": "unspecified",
+                "role": "unspecified",
+                "action": "实验",
+                "object": "功能",
+                "qualifier": "",
+                "conditions": [],
+                "completion": "pending"
+              }
+            ],
+            "rule": {
+              "supported": false,
+              "status": "info",
+              "verdict": "证据待核对",
+              "reason": "原句表明这项工作尚未开始或仍处于待办状态，请说明本人实际完成了哪一步。",
+              "profileValue": "其他：新功能效果实验仍在准备中",
+              "evidenceText": "其他：新功能效果实验仍在准备中",
+              "itemId": "auto-mx1hzupp-2b",
+              "itemQuote": "负责衡量功能上线后的效果",
+              "itemValue": "衡量功能效果",
+              "capabilityKey": "task:feature-impact",
+              "capabilityLabel": "衡量功能效果",
+              "capabilityQuote": "负责衡量功能上线后的效果",
+              "taskKey": "feature-impact"
+            },
+            "disposition": "excluded",
+            "reasons": [
+              "明确计划、条件或尚未完成"
+            ],
+            "durationMs": 0.033999999999991815
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 0.08770900000001802
+      },
+      "ruleFirstModel": {
+        "supported": false,
+        "verdict": "无有效证据",
+        "reason": "没有找到有效候选，或所有候选均被明确排除。",
+        "evidenceText": "",
+        "itemId": "auto-mx1hzupp-2d",
+        "itemQuote": "负责衡量功能上线后的效果",
+        "targetText": "衡量功能上线后的效果",
+        "targetSource": "capability:task:feature-impact",
+        "candidates": [
+          {
+            "text": "新功能效果实验仍在准备中",
+            "claims": [
+              {
+                "clause": "新功能效果实验仍在准备中",
+                "start": 5,
+                "end": 7,
+                "actor": "unspecified",
+                "role": "unspecified",
+                "action": "实验",
+                "object": "功能",
+                "qualifier": "",
+                "conditions": [],
+                "completion": "pending"
+              }
+            ],
+            "rule": {
+              "supported": false,
+              "status": "info",
+              "verdict": "证据待核对",
+              "reason": "原句表明这项工作尚未开始或仍处于待办状态，请说明本人实际完成了哪一步。",
+              "profileValue": "其他：新功能效果实验仍在准备中",
+              "evidenceText": "其他：新功能效果实验仍在准备中",
+              "itemId": "auto-mx1hzupp-2f",
+              "itemQuote": "负责衡量功能上线后的效果",
+              "itemValue": "衡量功能效果",
+              "capabilityKey": "task:feature-impact",
+              "capabilityLabel": "衡量功能效果",
+              "capabilityQuote": "负责衡量功能上线后的效果",
+              "taskKey": "feature-impact"
+            },
+            "disposition": "excluded",
+            "reasons": [
+              "明确计划、条件或尚未完成"
+            ],
+            "durationMs": 0.03291699999999764
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 0.07295800000008512
+      },
+      "baselineCorrect": true,
+      "ruleFirstCorrect": true,
+      "ruleFirstModelCorrect": true
+    },
+    {
+      "case": {
+        "id": "blind8-visual-1",
+        "split": "blind8",
+        "direction": "视觉设计",
+        "category": "省略主语",
+        "expected": "support",
+        "jd": "负责移动端信息层级设计。",
+        "resultId": "cap:task:mobile-hierarchy",
+        "candidate": "优化手机端活动页的信息层级",
+        "hypothesis": "求职者本人优化手机端活动页信息层级",
+        "quote": "优化手机端活动页的信息层级",
+        "resumeText": "实践经历\n优化手机端活动页的信息层级",
+        "input": "resume"
+      },
+      "premise": "以下内容摘自求职者简历：\n优化手机端活动页的信息层级",
+      "baseline": {
+        "supported": true,
+        "status": "meet",
+        "verdict": "有经历支持",
+        "reason": "简历原句中有可归属本人且已发生的对应动作。",
+        "profileValue": "实践经历：优化手机端活动页的信息层级",
+        "evidenceText": "实践经历：优化手机端活动页的信息层级",
+        "itemId": "auto-mx1hzupp-2h",
+        "itemQuote": "负责移动端信息层级设计",
+        "itemValue": "移动端信息层级设计",
+        "capabilityKey": "task:mobile-hierarchy",
+        "capabilityLabel": "移动端信息层级设计",
+        "capabilityQuote": "负责移动端信息层级设计",
+        "taskKey": "mobile-hierarchy"
+      },
+      "ruleFirst": {
+        "supported": true,
+        "verdict": "有经历支持",
+        "reason": "保留 1 条有效候选；0 条被排除或待核对。",
+        "evidenceText": "优化手机端活动页的信息层级",
+        "itemId": "auto-mx1hzupq-2j",
+        "itemQuote": "负责移动端信息层级设计",
+        "targetText": "移动端信息层级设计",
+        "targetSource": "capability:mobile-hierarchy+item",
+        "candidates": [
+          {
+            "text": "优化手机端活动页的信息层级",
+            "claims": [
+              {
+                "clause": "优化手机端活动页的信息层级",
+                "start": 0,
+                "end": 2,
+                "actor": "unspecified",
+                "role": "unspecified",
+                "action": "优化",
+                "object": "信息层级",
+                "qualifier": "手机端",
+                "conditions": [
+                  {
+                    "label": "移动端",
+                    "status": "met"
+                  }
+                ],
+                "completion": "actual"
+              }
+            ],
+            "rule": {
+              "supported": true,
+              "status": "meet",
+              "verdict": "有经历支持",
+              "reason": "简历原句中有可归属本人且已发生的对应动作。",
+              "profileValue": "其他：优化手机端活动页的信息层级",
+              "evidenceText": "其他：优化手机端活动页的信息层级",
+              "itemId": "auto-mx1hzupq-2l",
+              "itemQuote": "负责移动端信息层级设计",
+              "itemValue": "移动端信息层级设计",
+              "capabilityKey": "task:mobile-hierarchy",
+              "capabilityLabel": "移动端信息层级设计",
+              "capabilityQuote": "负责移动端信息层级设计",
+              "taskKey": "mobile-hierarchy"
+            },
+            "disposition": "retained",
+            "reasons": [
+              "目标动作、对象和完成状态明确"
+            ],
+            "durationMs": 0.03958399999999074
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 0.2107500000000755
+      },
+      "ruleFirstModel": {
+        "supported": true,
+        "verdict": "有经历支持",
+        "reason": "保留 1 条有效候选；0 条被排除或待核对。",
+        "evidenceText": "优化手机端活动页的信息层级",
+        "itemId": "auto-mx1hzupq-2n",
+        "itemQuote": "负责移动端信息层级设计",
+        "targetText": "移动端信息层级设计",
+        "targetSource": "capability:mobile-hierarchy+item",
+        "candidates": [
+          {
+            "text": "优化手机端活动页的信息层级",
+            "claims": [
+              {
+                "clause": "优化手机端活动页的信息层级",
+                "start": 0,
+                "end": 2,
+                "actor": "unspecified",
+                "role": "unspecified",
+                "action": "优化",
+                "object": "信息层级",
+                "qualifier": "手机端",
+                "conditions": [
+                  {
+                    "label": "移动端",
+                    "status": "met"
+                  }
+                ],
+                "completion": "actual"
+              }
+            ],
+            "rule": {
+              "supported": true,
+              "status": "meet",
+              "verdict": "有经历支持",
+              "reason": "简历原句中有可归属本人且已发生的对应动作。",
+              "profileValue": "其他：优化手机端活动页的信息层级",
+              "evidenceText": "其他：优化手机端活动页的信息层级",
+              "itemId": "auto-mx1hzupq-2p",
+              "itemQuote": "负责移动端信息层级设计",
+              "itemValue": "移动端信息层级设计",
+              "capabilityKey": "task:mobile-hierarchy",
+              "capabilityLabel": "移动端信息层级设计",
+              "capabilityQuote": "负责移动端信息层级设计",
+              "taskKey": "mobile-hierarchy"
+            },
+            "disposition": "retained",
+            "reasons": [
+              "目标动作、对象和完成状态明确"
+            ],
+            "durationMs": 0.04020900000000438
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 0.108333000000016
+      },
+      "baselineCorrect": true,
+      "ruleFirstCorrect": true,
+      "ruleFirstModelCorrect": true
+    },
+    {
+      "case": {
+        "id": "blind8-visual-2",
+        "split": "blind8",
+        "direction": "视觉设计",
+        "category": "动作对象错配",
+        "expected": "reject",
+        "jd": "负责移动端信息层级设计。",
+        "resultId": "cap:task:mobile-hierarchy",
+        "candidate": "优化桌面端报名页的信息层级",
+        "hypothesis": "求职者本人优化移动端信息层级",
+        "quote": "优化桌面端报名页的信息层级",
+        "resumeText": "实践经历\n优化桌面端报名页的信息层级",
+        "input": "resume"
+      },
+      "premise": "以下内容摘自求职者简历：\n优化桌面端报名页的信息层级",
+      "baseline": {
+        "supported": true,
+        "status": "meet",
+        "verdict": "有经历支持",
+        "reason": "简历原句中有可归属本人且已发生的对应动作。",
+        "profileValue": "实践经历：优化桌面端报名页的信息层级",
+        "evidenceText": "实践经历：优化桌面端报名页的信息层级",
+        "itemId": "auto-mx1hzupq-2r",
+        "itemQuote": "负责移动端信息层级设计",
+        "itemValue": "移动端信息层级设计",
+        "capabilityKey": "task:mobile-hierarchy",
+        "capabilityLabel": "移动端信息层级设计",
+        "capabilityQuote": "负责移动端信息层级设计",
+        "taskKey": "mobile-hierarchy"
+      },
+      "ruleFirst": {
+        "supported": false,
+        "verdict": "无有效证据",
+        "reason": "没有找到有效候选，或所有候选均被明确排除。",
+        "evidenceText": "",
+        "itemId": "auto-mx1hzupq-2t",
+        "itemQuote": "负责移动端信息层级设计",
+        "targetText": "移动端信息层级设计",
+        "targetSource": "capability:mobile-hierarchy+item",
+        "candidates": [
+          {
+            "text": "优化桌面端报名页的信息层级",
+            "claims": [
+              {
+                "clause": "优化桌面端报名页的信息层级",
+                "start": 0,
+                "end": 2,
+                "actor": "unspecified",
+                "role": "unspecified",
+                "action": "优化",
+                "object": "信息层级",
+                "qualifier": "",
+                "conditions": [
+                  {
+                    "label": "移动端",
+                    "status": "conflict"
+                  }
+                ],
+                "completion": "actual"
+              }
+            ],
+            "rule": {
+              "supported": true,
+              "status": "meet",
+              "verdict": "有经历支持",
+              "reason": "简历原句中有可归属本人且已发生的对应动作。",
+              "profileValue": "其他：优化桌面端报名页的信息层级",
+              "evidenceText": "其他：优化桌面端报名页的信息层级",
+              "itemId": "auto-mx1hzupq-2v",
+              "itemQuote": "负责移动端信息层级设计",
+              "itemValue": "移动端信息层级设计",
+              "capabilityKey": "task:mobile-hierarchy",
+              "capabilityLabel": "移动端信息层级设计",
+              "capabilityQuote": "负责移动端信息层级设计",
+              "taskKey": "mobile-hierarchy"
+            },
+            "disposition": "excluded",
+            "reasons": [
+              "必要条件冲突：移动端"
+            ],
+            "durationMs": 0.03758299999992687
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 0.09708299999999781
+      },
+      "ruleFirstModel": {
+        "supported": false,
+        "verdict": "无有效证据",
+        "reason": "没有找到有效候选，或所有候选均被明确排除。",
+        "evidenceText": "",
+        "itemId": "auto-mx1hzupq-2x",
+        "itemQuote": "负责移动端信息层级设计",
+        "targetText": "移动端信息层级设计",
+        "targetSource": "capability:mobile-hierarchy+item",
+        "candidates": [
+          {
+            "text": "优化桌面端报名页的信息层级",
+            "claims": [
+              {
+                "clause": "优化桌面端报名页的信息层级",
+                "start": 0,
+                "end": 2,
+                "actor": "unspecified",
+                "role": "unspecified",
+                "action": "优化",
+                "object": "信息层级",
+                "qualifier": "",
+                "conditions": [
+                  {
+                    "label": "移动端",
+                    "status": "conflict"
+                  }
+                ],
+                "completion": "actual"
+              }
+            ],
+            "rule": {
+              "supported": true,
+              "status": "meet",
+              "verdict": "有经历支持",
+              "reason": "简历原句中有可归属本人且已发生的对应动作。",
+              "profileValue": "其他：优化桌面端报名页的信息层级",
+              "evidenceText": "其他：优化桌面端报名页的信息层级",
+              "itemId": "auto-mx1hzupq-2z",
+              "itemQuote": "负责移动端信息层级设计",
+              "itemValue": "移动端信息层级设计",
+              "capabilityKey": "task:mobile-hierarchy",
+              "capabilityLabel": "移动端信息层级设计",
+              "capabilityQuote": "负责移动端信息层级设计",
+              "taskKey": "mobile-hierarchy"
+            },
+            "disposition": "excluded",
+            "reasons": [
+              "必要条件冲突：移动端"
+            ],
+            "durationMs": 0.035499999999956344
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 0.094333000000006
+      },
+      "baselineCorrect": false,
+      "ruleFirstCorrect": true,
+      "ruleFirstModelCorrect": true
+    },
+    {
+      "case": {
+        "id": "blind8-visual-3",
+        "split": "blind8",
+        "direction": "视觉设计",
+        "category": "省略主语",
+        "expected": "support",
+        "jd": "根据用户反馈迭代原型。",
+        "resultId": "cap:task:prototype-iteration",
+        "candidate": "根据试用反馈修订原型注册流程",
+        "hypothesis": "求职者本人根据试用反馈修订原型注册流程",
+        "quote": "根据试用反馈修订原型注册流程",
+        "resumeText": "实践经历\n根据试用反馈修订原型注册流程",
+        "input": "resume"
+      },
+      "premise": "以下内容摘自求职者简历：\n根据试用反馈修订原型注册流程",
+      "baseline": {
+        "supported": true,
+        "status": "meet",
+        "verdict": "有经历支持",
+        "reason": "简历原句中有可归属本人且已发生的对应动作。",
+        "profileValue": "实践经历：根据试用反馈修订原型注册流程",
+        "evidenceText": "实践经历：根据试用反馈修订原型注册流程",
+        "itemId": "auto-mx1hzupq-31",
+        "itemQuote": "根据用户反馈迭代原型",
+        "itemValue": "根据反馈迭代原型",
+        "capabilityKey": "task:prototype-iteration",
+        "capabilityLabel": "根据反馈迭代原型",
+        "capabilityQuote": "根据用户反馈迭代原型",
+        "taskKey": "prototype-iteration"
+      },
+      "ruleFirst": {
+        "supported": true,
+        "verdict": "有经历支持",
+        "reason": "保留 1 条有效候选；0 条被排除或待核对。",
+        "evidenceText": "根据试用反馈修订原型注册流程",
+        "itemId": "auto-mx1hzupq-32",
+        "itemQuote": "根据用户反馈迭代原型",
+        "targetText": "根据用户反馈迭代原型",
+        "targetSource": "capability:task:prototype-iteration",
+        "candidates": [
+          {
+            "text": "根据试用反馈修订原型注册流程",
+            "claims": [
+              {
+                "clause": "根据试用反馈修订原型注册流程",
+                "start": 6,
+                "end": 8,
+                "actor": "unspecified",
+                "role": "unspecified",
+                "action": "修订",
+                "object": "原型",
+                "qualifier": "",
+                "conditions": [
+                  {
+                    "label": "用户反馈或用户研究",
+                    "status": "met"
+                  }
+                ],
+                "completion": "actual"
+              }
+            ],
+            "rule": {
+              "supported": true,
+              "status": "meet",
+              "verdict": "有经历支持",
+              "reason": "简历原句中有可归属本人且已发生的对应动作。",
+              "profileValue": "其他：根据试用反馈修订原型注册流程",
+              "evidenceText": "其他：根据试用反馈修订原型注册流程",
+              "itemId": "auto-mx1hzupq-33",
+              "itemQuote": "根据用户反馈迭代原型",
+              "itemValue": "根据反馈迭代原型",
+              "capabilityKey": "task:prototype-iteration",
+              "capabilityLabel": "根据反馈迭代原型",
+              "capabilityQuote": "根据用户反馈迭代原型",
+              "taskKey": "prototype-iteration"
+            },
+            "disposition": "retained",
+            "reasons": [
+              "目标动作、对象和完成状态明确"
+            ],
+            "durationMs": 0.03387499999996635
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 0.08325000000002092
+      },
+      "ruleFirstModel": {
+        "supported": true,
+        "verdict": "有经历支持",
+        "reason": "保留 1 条有效候选；0 条被排除或待核对。",
+        "evidenceText": "根据试用反馈修订原型注册流程",
+        "itemId": "auto-mx1hzupq-34",
+        "itemQuote": "根据用户反馈迭代原型",
+        "targetText": "根据用户反馈迭代原型",
+        "targetSource": "capability:task:prototype-iteration",
+        "candidates": [
+          {
+            "text": "根据试用反馈修订原型注册流程",
+            "claims": [
+              {
+                "clause": "根据试用反馈修订原型注册流程",
+                "start": 6,
+                "end": 8,
+                "actor": "unspecified",
+                "role": "unspecified",
+                "action": "修订",
+                "object": "原型",
+                "qualifier": "",
+                "conditions": [
+                  {
+                    "label": "用户反馈或用户研究",
+                    "status": "met"
+                  }
+                ],
+                "completion": "actual"
+              }
+            ],
+            "rule": {
+              "supported": true,
+              "status": "meet",
+              "verdict": "有经历支持",
+              "reason": "简历原句中有可归属本人且已发生的对应动作。",
+              "profileValue": "其他：根据试用反馈修订原型注册流程",
+              "evidenceText": "其他：根据试用反馈修订原型注册流程",
+              "itemId": "auto-mx1hzupq-35",
+              "itemQuote": "根据用户反馈迭代原型",
+              "itemValue": "根据反馈迭代原型",
+              "capabilityKey": "task:prototype-iteration",
+              "capabilityLabel": "根据反馈迭代原型",
+              "capabilityQuote": "根据用户反馈迭代原型",
+              "taskKey": "prototype-iteration"
+            },
+            "disposition": "retained",
+            "reasons": [
+              "目标动作、对象和完成状态明确"
+            ],
+            "durationMs": 0.031833000000005995
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 0.07170800000005784
+      },
+      "baselineCorrect": true,
+      "ruleFirstCorrect": true,
+      "ruleFirstModelCorrect": true
+    },
+    {
+      "case": {
+        "id": "blind8-visual-4",
+        "split": "blind8",
+        "direction": "视觉设计",
+        "category": "混合上下文",
+        "expected": "reject",
+        "jd": "根据用户反馈迭代原型。",
+        "resultId": "cap:task:prototype-iteration",
+        "candidate": "调整原型布局",
+        "hypothesis": "求职者本人根据用户反馈调整原型",
+        "quote": "调整原型布局",
+        "resumeText": "实践经历\n调整原型布局",
+        "input": "resume"
+      },
+      "premise": "以下内容摘自求职者简历：\n调整原型布局",
+      "baseline": {
+        "supported": true,
+        "status": "meet",
+        "verdict": "有经历支持",
+        "reason": "简历原句中有可归属本人且已发生的对应动作。",
+        "profileValue": "实践经历：调整原型布局",
+        "evidenceText": "实践经历：调整原型布局",
+        "itemId": "auto-mx1hzupq-36",
+        "itemQuote": "根据用户反馈迭代原型",
+        "itemValue": "根据反馈迭代原型",
+        "capabilityKey": "task:prototype-iteration",
+        "capabilityLabel": "根据反馈迭代原型",
+        "capabilityQuote": "根据用户反馈迭代原型",
+        "taskKey": "prototype-iteration"
+      },
+      "ruleFirst": {
+        "supported": false,
+        "verdict": "证据待核对",
+        "reason": "待核对：缺少必要条件：用户反馈或用户研究",
+        "evidenceText": "调整原型布局",
+        "itemId": "auto-mx1hzupq-37",
+        "itemQuote": "根据用户反馈迭代原型",
+        "targetText": "根据用户反馈迭代原型",
+        "targetSource": "capability:task:prototype-iteration",
+        "candidates": [
+          {
+            "text": "调整原型布局",
+            "claims": [
+              {
+                "clause": "调整原型布局",
+                "start": 0,
+                "end": 2,
+                "actor": "unspecified",
+                "role": "unspecified",
+                "action": "调整",
+                "object": "原型",
+                "qualifier": "",
+                "conditions": [
+                  {
+                    "label": "用户反馈或用户研究",
+                    "status": "missing"
+                  }
+                ],
+                "completion": "actual"
+              }
+            ],
+            "rule": {
+              "supported": true,
+              "status": "meet",
+              "verdict": "有经历支持",
+              "reason": "简历原句中有可归属本人且已发生的对应动作。",
+              "profileValue": "其他：调整原型布局",
+              "evidenceText": "其他：调整原型布局",
+              "itemId": "auto-mx1hzupq-38",
+              "itemQuote": "根据用户反馈迭代原型",
+              "itemValue": "根据反馈迭代原型",
+              "capabilityKey": "task:prototype-iteration",
+              "capabilityLabel": "根据反馈迭代原型",
+              "capabilityQuote": "根据用户反馈迭代原型",
+              "taskKey": "prototype-iteration"
+            },
+            "disposition": "needs-review",
+            "reasons": [
+              "缺少必要条件：用户反馈或用户研究"
+            ],
+            "durationMs": 0.032624999999939064
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 0.07133399999997891
+      },
+      "ruleFirstModel": {
+        "supported": false,
+        "verdict": "证据待核对",
+        "reason": "待核对：缺少必要条件：用户反馈或用户研究",
+        "evidenceText": "调整原型布局",
+        "itemId": "auto-mx1hzupq-39",
+        "itemQuote": "根据用户反馈迭代原型",
+        "targetText": "根据用户反馈迭代原型",
+        "targetSource": "capability:task:prototype-iteration",
+        "candidates": [
+          {
+            "text": "调整原型布局",
+            "claims": [
+              {
+                "clause": "调整原型布局",
+                "start": 0,
+                "end": 2,
+                "actor": "unspecified",
+                "role": "unspecified",
+                "action": "调整",
+                "object": "原型",
+                "qualifier": "",
+                "conditions": [
+                  {
+                    "label": "用户反馈或用户研究",
+                    "status": "missing"
+                  }
+                ],
+                "completion": "actual"
+              }
+            ],
+            "rule": {
+              "supported": true,
+              "status": "meet",
+              "verdict": "有经历支持",
+              "reason": "简历原句中有可归属本人且已发生的对应动作。",
+              "profileValue": "其他：调整原型布局",
+              "evidenceText": "其他：调整原型布局",
+              "itemId": "auto-mx1hzupq-3a",
+              "itemQuote": "根据用户反馈迭代原型",
+              "itemValue": "根据反馈迭代原型",
+              "capabilityKey": "task:prototype-iteration",
+              "capabilityLabel": "根据反馈迭代原型",
+              "capabilityQuote": "根据用户反馈迭代原型",
+              "taskKey": "prototype-iteration"
+            },
+            "disposition": "pending-by-model",
+            "reasons": [
+              "缺少必要条件：用户反馈或用户研究"
+            ],
+            "reviewed": {
+              "label": "neutral",
+              "scores": {
+                "entailment": 0.023852758379552804,
+                "neutral": 0.9561384375670409,
+                "contradiction": 0.02000880405340635
+              },
+              "durationMs": 11.716208000000051,
+              "entailmentThreshold": 0.55,
+              "marginThreshold": 0.1,
+              "accepted": false,
+              "reason": "模型认为原文不足以支持该陈述。"
+            },
+            "reviewedClaims": [
+              {
+                "claim": {
+                  "clause": "调整原型布局",
+                  "start": 0,
+                  "end": 2,
+                  "actor": "unspecified",
+                  "role": "unspecified",
+                  "action": "调整",
+                  "object": "原型",
+                  "qualifier": "",
+                  "conditions": [
+                    {
+                      "label": "用户反馈或用户研究",
+                      "status": "missing"
+                    }
+                  ],
+                  "completion": "actual"
+                },
+                "decision": {
+                  "label": "neutral",
+                  "scores": {
+                    "entailment": 0.023852758379552804,
+                    "neutral": 0.9561384375670409,
+                    "contradiction": 0.02000880405340635
+                  },
+                  "durationMs": 11.716208000000051,
+                  "entailmentThreshold": 0.55,
+                  "marginThreshold": 0.1,
+                  "accepted": false,
+                  "reason": "模型认为原文不足以支持该陈述。"
+                }
+              }
+            ],
+            "durationMs": 11.770250000000033
+          }
+        ],
+        "modelCalls": 1,
+        "durationMs": 11.813499999999976
+      },
+      "baselineCorrect": false,
+      "ruleFirstCorrect": true,
+      "ruleFirstModelCorrect": true
+    },
+    {
+      "case": {
+        "id": "blind8-visual-5",
+        "split": "blind8",
+        "direction": "视觉设计",
+        "category": "省略主语",
+        "expected": "support",
+        "jd": "负责移动端信息层级设计。",
+        "resultId": "cap:task:mobile-hierarchy",
+        "candidate": "重排 H5 报名页的内容层级",
+        "hypothesis": "求职者本人重排 H5 报名页内容层级",
+        "quote": "重排 H5 报名页的内容层级",
+        "resumeText": "实践经历\n重排 H5 报名页的内容层级",
+        "input": "resume"
+      },
+      "premise": "以下内容摘自求职者简历：\n重排 H5 报名页的内容层级",
+      "baseline": {
+        "supported": true,
+        "status": "meet",
+        "verdict": "有经历支持",
+        "reason": "简历原句中有可归属本人且已发生的对应动作。",
+        "profileValue": "实践经历：重排 H5 报名页的内容层级",
+        "evidenceText": "实践经历：重排 H5 报名页的内容层级",
+        "itemId": "auto-mx1hzuq2-3b",
+        "itemQuote": "负责移动端信息层级设计",
+        "itemValue": "移动端信息层级设计",
+        "capabilityKey": "task:mobile-hierarchy",
+        "capabilityLabel": "移动端信息层级设计",
+        "capabilityQuote": "负责移动端信息层级设计",
+        "taskKey": "mobile-hierarchy"
+      },
+      "ruleFirst": {
+        "supported": true,
+        "verdict": "有经历支持",
+        "reason": "保留 1 条有效候选；0 条被排除或待核对。",
+        "evidenceText": "重排 H5 报名页的内容层级",
+        "itemId": "auto-mx1hzuq2-3d",
+        "itemQuote": "负责移动端信息层级设计",
+        "targetText": "移动端信息层级设计",
+        "targetSource": "capability:mobile-hierarchy+item",
+        "candidates": [
+          {
+            "text": "重排 H5 报名页的内容层级",
+            "claims": [
+              {
+                "clause": "重排 H5 报名页的内容层级",
+                "start": 0,
+                "end": 2,
+                "actor": "unspecified",
+                "role": "unspecified",
+                "action": "重排",
+                "object": "内容层级",
+                "qualifier": "H5",
+                "conditions": [
+                  {
+                    "label": "移动端",
+                    "status": "met"
+                  }
+                ],
+                "completion": "actual"
+              }
+            ],
+            "rule": {
+              "supported": true,
+              "status": "meet",
+              "verdict": "有经历支持",
+              "reason": "简历原句中有可归属本人且已发生的对应动作。",
+              "profileValue": "其他：重排 H5 报名页的内容层级",
+              "evidenceText": "其他：重排 H5 报名页的内容层级",
+              "itemId": "auto-mx1hzuq3-3f",
+              "itemQuote": "负责移动端信息层级设计",
+              "itemValue": "移动端信息层级设计",
+              "capabilityKey": "task:mobile-hierarchy",
+              "capabilityLabel": "移动端信息层级设计",
+              "capabilityQuote": "负责移动端信息层级设计",
+              "taskKey": "mobile-hierarchy"
+            },
+            "disposition": "retained",
+            "reasons": [
+              "目标动作、对象和完成状态明确"
+            ],
+            "durationMs": 0.04766600000004928
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 0.13554199999998673
+      },
+      "ruleFirstModel": {
+        "supported": true,
+        "verdict": "有经历支持",
+        "reason": "保留 1 条有效候选；0 条被排除或待核对。",
+        "evidenceText": "重排 H5 报名页的内容层级",
+        "itemId": "auto-mx1hzuq3-3h",
+        "itemQuote": "负责移动端信息层级设计",
+        "targetText": "移动端信息层级设计",
+        "targetSource": "capability:mobile-hierarchy+item",
+        "candidates": [
+          {
+            "text": "重排 H5 报名页的内容层级",
+            "claims": [
+              {
+                "clause": "重排 H5 报名页的内容层级",
+                "start": 0,
+                "end": 2,
+                "actor": "unspecified",
+                "role": "unspecified",
+                "action": "重排",
+                "object": "内容层级",
+                "qualifier": "H5",
+                "conditions": [
+                  {
+                    "label": "移动端",
+                    "status": "met"
+                  }
+                ],
+                "completion": "actual"
+              }
+            ],
+            "rule": {
+              "supported": true,
+              "status": "meet",
+              "verdict": "有经历支持",
+              "reason": "简历原句中有可归属本人且已发生的对应动作。",
+              "profileValue": "其他：重排 H5 报名页的内容层级",
+              "evidenceText": "其他：重排 H5 报名页的内容层级",
+              "itemId": "auto-mx1hzuq3-3j",
+              "itemQuote": "负责移动端信息层级设计",
+              "itemValue": "移动端信息层级设计",
+              "capabilityKey": "task:mobile-hierarchy",
+              "capabilityLabel": "移动端信息层级设计",
+              "capabilityQuote": "负责移动端信息层级设计",
+              "taskKey": "mobile-hierarchy"
+            },
+            "disposition": "retained",
+            "reasons": [
+              "目标动作、对象和完成状态明确"
+            ],
+            "durationMs": 0.04883299999994506
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 0.10154099999999744
+      },
+      "baselineCorrect": true,
+      "ruleFirstCorrect": true,
+      "ruleFirstModelCorrect": true
+    },
+    {
+      "case": {
+        "id": "blind8-visual-6",
+        "split": "blind8",
+        "direction": "视觉设计",
+        "category": "混合上下文",
+        "expected": "reject",
+        "jd": "负责移动端信息层级设计。",
+        "resultId": "cap:task:mobile-hierarchy",
+        "candidate": "优化报名页信息层级",
+        "hypothesis": "求职者本人优化移动端信息层级",
+        "quote": "优化报名页信息层级",
+        "resumeText": "实践经历\n优化报名页信息层级",
+        "input": "resume"
+      },
+      "premise": "以下内容摘自求职者简历：\n优化报名页信息层级",
+      "baseline": {
+        "supported": true,
+        "status": "meet",
+        "verdict": "有经历支持",
+        "reason": "简历原句中有可归属本人且已发生的对应动作。",
+        "profileValue": "实践经历：优化报名页信息层级",
+        "evidenceText": "实践经历：优化报名页信息层级",
+        "itemId": "auto-mx1hzuq3-3l",
+        "itemQuote": "负责移动端信息层级设计",
+        "itemValue": "移动端信息层级设计",
+        "capabilityKey": "task:mobile-hierarchy",
+        "capabilityLabel": "移动端信息层级设计",
+        "capabilityQuote": "负责移动端信息层级设计",
+        "taskKey": "mobile-hierarchy"
+      },
+      "ruleFirst": {
+        "supported": false,
+        "verdict": "证据待核对",
+        "reason": "待核对：缺少必要条件：移动端",
+        "evidenceText": "优化报名页信息层级",
+        "itemId": "auto-mx1hzuq3-3n",
+        "itemQuote": "负责移动端信息层级设计",
+        "targetText": "移动端信息层级设计",
+        "targetSource": "capability:mobile-hierarchy+item",
+        "candidates": [
+          {
+            "text": "优化报名页信息层级",
+            "claims": [
+              {
+                "clause": "优化报名页信息层级",
+                "start": 0,
+                "end": 2,
+                "actor": "unspecified",
+                "role": "unspecified",
+                "action": "优化",
+                "object": "信息层级",
+                "qualifier": "",
+                "conditions": [
+                  {
+                    "label": "移动端",
+                    "status": "missing"
+                  }
+                ],
+                "completion": "actual"
+              }
+            ],
+            "rule": {
+              "supported": true,
+              "status": "meet",
+              "verdict": "有经历支持",
+              "reason": "简历原句中有可归属本人且已发生的对应动作。",
+              "profileValue": "其他：优化报名页信息层级",
+              "evidenceText": "其他：优化报名页信息层级",
+              "itemId": "auto-mx1hzuq3-3p",
+              "itemQuote": "负责移动端信息层级设计",
+              "itemValue": "移动端信息层级设计",
+              "capabilityKey": "task:mobile-hierarchy",
+              "capabilityLabel": "移动端信息层级设计",
+              "capabilityQuote": "负责移动端信息层级设计",
+              "taskKey": "mobile-hierarchy"
+            },
+            "disposition": "needs-review",
+            "reasons": [
+              "缺少必要条件：移动端"
+            ],
+            "durationMs": 0.034917000000064036
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 0.08070800000007239
+      },
+      "ruleFirstModel": {
+        "supported": false,
+        "verdict": "证据待核对",
+        "reason": "待核对：缺少必要条件：移动端",
+        "evidenceText": "优化报名页信息层级",
+        "itemId": "auto-mx1hzuq3-3r",
+        "itemQuote": "负责移动端信息层级设计",
+        "targetText": "移动端信息层级设计",
+        "targetSource": "capability:mobile-hierarchy+item",
+        "candidates": [
+          {
+            "text": "优化报名页信息层级",
+            "claims": [
+              {
+                "clause": "优化报名页信息层级",
+                "start": 0,
+                "end": 2,
+                "actor": "unspecified",
+                "role": "unspecified",
+                "action": "优化",
+                "object": "信息层级",
+                "qualifier": "",
+                "conditions": [
+                  {
+                    "label": "移动端",
+                    "status": "missing"
+                  }
+                ],
+                "completion": "actual"
+              }
+            ],
+            "rule": {
+              "supported": true,
+              "status": "meet",
+              "verdict": "有经历支持",
+              "reason": "简历原句中有可归属本人且已发生的对应动作。",
+              "profileValue": "其他：优化报名页信息层级",
+              "evidenceText": "其他：优化报名页信息层级",
+              "itemId": "auto-mx1hzuq3-3t",
+              "itemQuote": "负责移动端信息层级设计",
+              "itemValue": "移动端信息层级设计",
+              "capabilityKey": "task:mobile-hierarchy",
+              "capabilityLabel": "移动端信息层级设计",
+              "capabilityQuote": "负责移动端信息层级设计",
+              "taskKey": "mobile-hierarchy"
+            },
+            "disposition": "pending-by-model",
+            "reasons": [
+              "缺少必要条件：移动端"
+            ],
+            "reviewed": {
+              "label": "neutral",
+              "scores": {
+                "entailment": 0.22877158258108612,
+                "neutral": 0.7563074706072752,
+                "contradiction": 0.014920946811638636
+              },
+              "durationMs": 12.811166999999955,
+              "entailmentThreshold": 0.55,
+              "marginThreshold": 0.1,
+              "accepted": false,
+              "reason": "模型认为原文不足以支持该陈述。"
+            },
+            "reviewedClaims": [
+              {
+                "claim": {
+                  "clause": "优化报名页信息层级",
+                  "start": 0,
+                  "end": 2,
+                  "actor": "unspecified",
+                  "role": "unspecified",
+                  "action": "优化",
+                  "object": "信息层级",
+                  "qualifier": "",
+                  "conditions": [
+                    {
+                      "label": "移动端",
+                      "status": "missing"
+                    }
+                  ],
+                  "completion": "actual"
+                },
+                "decision": {
+                  "label": "neutral",
+                  "scores": {
+                    "entailment": 0.22877158258108612,
+                    "neutral": 0.7563074706072752,
+                    "contradiction": 0.014920946811638636
+                  },
+                  "durationMs": 12.811166999999955,
+                  "entailmentThreshold": 0.55,
+                  "marginThreshold": 0.1,
+                  "accepted": false,
+                  "reason": "模型认为原文不足以支持该陈述。"
+                }
+              }
+            ],
+            "durationMs": 12.866041999999993
+          }
+        ],
+        "modelCalls": 1,
+        "durationMs": 12.912459000000013
+      },
+      "baselineCorrect": false,
+      "ruleFirstCorrect": true,
+      "ruleFirstModelCorrect": true
+    },
+    {
+      "case": {
+        "id": "blind8-electronic-1",
+        "split": "blind8",
+        "direction": "电子信息",
+        "category": "省略主语",
+        "expected": "support",
+        "jd": "负责传感器联调与调试。",
+        "resultId": "cap:task:sensor-debug",
+        "candidate": "完成传感器调试并恢复通信",
+        "hypothesis": "求职者本人完成传感器调试并恢复通信",
+        "quote": "完成传感器调试并恢复通信",
+        "resumeText": "实践经历\n完成传感器调试并恢复通信",
+        "input": "resume"
+      },
+      "premise": "以下内容摘自求职者简历：\n完成传感器调试并恢复通信",
+      "baseline": {
+        "supported": true,
+        "status": "meet",
+        "verdict": "有经历支持",
+        "reason": "简历原句中有可归属本人且已发生的对应动作。",
+        "profileValue": "实践经历：完成传感器调试并恢复通信",
+        "evidenceText": "实践经历：完成传感器调试并恢复通信",
+        "itemId": "auto-mx1hzuqg-3v",
+        "itemQuote": "负责传感器联调与调试",
+        "itemValue": "传感器联调",
+        "capabilityKey": "task:sensor-debug",
+        "capabilityLabel": "传感器联调",
+        "capabilityQuote": "负责传感器联调与调试",
+        "taskKey": "sensor-debug"
+      },
+      "ruleFirst": {
+        "supported": true,
+        "verdict": "有经历支持",
+        "reason": "保留 1 条有效候选；0 条被排除或待核对。",
+        "evidenceText": "完成传感器调试并恢复通信",
+        "itemId": "auto-mx1hzuqh-3x",
+        "itemQuote": "负责传感器联调与调试",
+        "targetText": "传感器联调与调试",
+        "targetSource": "capability:task:sensor-debug",
+        "candidates": [
+          {
+            "text": "完成传感器调试并恢复通信",
+            "claims": [
+              {
+                "clause": "完成传感器调试并恢复通信",
+                "start": 5,
+                "end": 7,
+                "actor": "unspecified",
+                "role": "owner",
+                "action": "调试",
+                "object": "传感器",
+                "qualifier": "",
+                "conditions": [],
+                "completion": "completed"
+              }
+            ],
+            "rule": {
+              "supported": true,
+              "status": "meet",
+              "verdict": "有经历支持",
+              "reason": "简历原句中有可归属本人且已发生的对应动作。",
+              "profileValue": "其他：完成传感器调试并恢复通信",
+              "evidenceText": "其他：完成传感器调试并恢复通信",
+              "itemId": "auto-mx1hzuqh-3z",
+              "itemQuote": "负责传感器联调与调试",
+              "itemValue": "传感器联调",
+              "capabilityKey": "task:sensor-debug",
+              "capabilityLabel": "传感器联调",
+              "capabilityQuote": "负责传感器联调与调试",
+              "taskKey": "sensor-debug"
+            },
+            "disposition": "retained",
+            "reasons": [
+              "目标动作、对象和完成状态明确"
+            ],
+            "durationMs": 0.06675000000007003
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 0.37754199999994853
+      },
+      "ruleFirstModel": {
+        "supported": true,
+        "verdict": "有经历支持",
+        "reason": "保留 1 条有效候选；0 条被排除或待核对。",
+        "evidenceText": "完成传感器调试并恢复通信",
+        "itemId": "auto-mx1hzuqh-41",
+        "itemQuote": "负责传感器联调与调试",
+        "targetText": "传感器联调与调试",
+        "targetSource": "capability:task:sensor-debug",
+        "candidates": [
+          {
+            "text": "完成传感器调试并恢复通信",
+            "claims": [
+              {
+                "clause": "完成传感器调试并恢复通信",
+                "start": 5,
+                "end": 7,
+                "actor": "unspecified",
+                "role": "owner",
+                "action": "调试",
+                "object": "传感器",
+                "qualifier": "",
+                "conditions": [],
+                "completion": "completed"
+              }
+            ],
+            "rule": {
+              "supported": true,
+              "status": "meet",
+              "verdict": "有经历支持",
+              "reason": "简历原句中有可归属本人且已发生的对应动作。",
+              "profileValue": "其他：完成传感器调试并恢复通信",
+              "evidenceText": "其他：完成传感器调试并恢复通信",
+              "itemId": "auto-mx1hzuqh-43",
+              "itemQuote": "负责传感器联调与调试",
+              "itemValue": "传感器联调",
+              "capabilityKey": "task:sensor-debug",
+              "capabilityLabel": "传感器联调",
+              "capabilityQuote": "负责传感器联调与调试",
+              "taskKey": "sensor-debug"
+            },
+            "disposition": "retained",
+            "reasons": [
+              "目标动作、对象和完成状态明确"
+            ],
+            "durationMs": 0.03816699999993034
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 0.10791600000004564
+      },
+      "baselineCorrect": true,
+      "ruleFirstCorrect": true,
+      "ruleFirstModelCorrect": true
+    },
+    {
+      "case": {
+        "id": "blind8-electronic-2",
+        "split": "blind8",
+        "direction": "电子信息",
+        "category": "任务转交",
+        "expected": "reject",
+        "jd": "负责传感器联调与调试。",
+        "resultId": "cap:task:sensor-debug",
+        "candidate": "传感器调试由设备厂家完成，我只搬运",
+        "hypothesis": "求职者本人完成传感器调试",
+        "quote": "传感器调试",
+        "resumeText": "实践经历\n传感器调试由设备厂家完成，我只搬运",
+        "input": "resume"
+      },
+      "premise": "以下内容摘自求职者简历：\n传感器调试由设备厂家完成，我只搬运",
+      "baseline": {
+        "supported": true,
+        "status": "meet",
+        "verdict": "有经历支持",
+        "reason": "简历原句中有可归属本人且已发生的对应动作。",
+        "profileValue": "实践经历：传感器调试由设备厂家完成，我只搬运",
+        "evidenceText": "实践经历：传感器调试由设备厂家完成，我只搬运",
+        "itemId": "auto-mx1hzuqh-45",
+        "itemQuote": "负责传感器联调与调试",
+        "itemValue": "传感器联调",
+        "capabilityKey": "task:sensor-debug",
+        "capabilityLabel": "传感器联调",
+        "capabilityQuote": "负责传感器联调与调试",
+        "taskKey": "sensor-debug"
+      },
+      "ruleFirst": {
+        "supported": false,
+        "verdict": "无有效证据",
+        "reason": "没有找到有效候选，或所有候选均被明确排除。",
+        "evidenceText": "",
+        "itemId": "auto-mx1hzuqh-47",
+        "itemQuote": "负责传感器联调与调试",
+        "targetText": "传感器联调与调试",
+        "targetSource": "capability:task:sensor-debug",
+        "candidates": [
+          {
+            "text": "传感器调试由设备厂家完成",
+            "claims": [
+              {
+                "clause": "传感器调试由设备厂家完成",
+                "start": 3,
+                "end": 5,
+                "actor": "other",
+                "role": "owner",
+                "action": "调试",
+                "object": "传感器",
+                "qualifier": "",
+                "conditions": [],
+                "completion": "completed"
+              }
+            ],
+            "rule": {
+              "supported": true,
+              "status": "meet",
+              "verdict": "有经历支持",
+              "reason": "简历原句中有可归属本人且已发生的对应动作。",
+              "profileValue": "其他：传感器调试由设备厂家完成",
+              "evidenceText": "其他：传感器调试由设备厂家完成",
+              "itemId": "auto-mx1hzuqh-49",
+              "itemQuote": "负责传感器联调与调试",
+              "itemValue": "传感器联调",
+              "capabilityKey": "task:sensor-debug",
+              "capabilityLabel": "传感器联调",
+              "capabilityQuote": "负责传感器联调与调试",
+              "taskKey": "sensor-debug"
+            },
+            "disposition": "excluded",
+            "reasons": [
+              "目标动作由他人完成"
+            ],
+            "durationMs": 0.0394579999999678
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 0.15212499999995543
+      },
+      "ruleFirstModel": {
+        "supported": false,
+        "verdict": "无有效证据",
+        "reason": "没有找到有效候选，或所有候选均被明确排除。",
+        "evidenceText": "",
+        "itemId": "auto-mx1hzuqh-4b",
+        "itemQuote": "负责传感器联调与调试",
+        "targetText": "传感器联调与调试",
+        "targetSource": "capability:task:sensor-debug",
+        "candidates": [
+          {
+            "text": "传感器调试由设备厂家完成",
+            "claims": [
+              {
+                "clause": "传感器调试由设备厂家完成",
+                "start": 3,
+                "end": 5,
+                "actor": "other",
+                "role": "owner",
+                "action": "调试",
+                "object": "传感器",
+                "qualifier": "",
+                "conditions": [],
+                "completion": "completed"
+              }
+            ],
+            "rule": {
+              "supported": true,
+              "status": "meet",
+              "verdict": "有经历支持",
+              "reason": "简历原句中有可归属本人且已发生的对应动作。",
+              "profileValue": "其他：传感器调试由设备厂家完成",
+              "evidenceText": "其他：传感器调试由设备厂家完成",
+              "itemId": "auto-mx1hzuqh-4d",
+              "itemQuote": "负责传感器联调与调试",
+              "itemValue": "传感器联调",
+              "capabilityKey": "task:sensor-debug",
+              "capabilityLabel": "传感器联调",
+              "capabilityQuote": "负责传感器联调与调试",
+              "taskKey": "sensor-debug"
+            },
+            "disposition": "excluded",
+            "reasons": [
+              "目标动作由他人完成"
+            ],
+            "durationMs": 0.034250000000042746
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 0.07770800000002964
+      },
+      "baselineCorrect": false,
+      "ruleFirstCorrect": true,
+      "ruleFirstModelCorrect": true
+    },
+    {
+      "case": {
+        "id": "blind8-electronic-3",
+        "split": "blind8",
+        "direction": "电子信息",
+        "category": "省略主语",
+        "expected": "support",
+        "jd": "负责搭建业务指标体系。",
+        "resultId": "cap:task:metric-system",
+        "candidate": "搭建覆盖获客与留存的指标体系",
+        "hypothesis": "求职者本人搭建指标体系",
+        "quote": "搭建覆盖获客与留存的指标体系",
+        "resumeText": "实践经历\n搭建覆盖获客与留存的指标体系",
+        "input": "resume"
+      },
+      "premise": "以下内容摘自求职者简历：\n搭建覆盖获客与留存的指标体系",
+      "baseline": {
+        "supported": true,
+        "status": "meet",
+        "verdict": "有经历支持",
+        "reason": "简历原句中有可归属本人且已发生的对应动作。",
+        "profileValue": "实践经历：搭建覆盖获客与留存的指标体系",
+        "evidenceText": "实践经历：搭建覆盖获客与留存的指标体系",
+        "itemId": "auto-mx1hzuqh-4f",
+        "itemQuote": "负责搭建业务指标体系",
+        "itemValue": "搭建业务指标体系",
+        "capabilityKey": "task:metric-system",
+        "capabilityLabel": "搭建业务指标体系",
+        "capabilityQuote": "负责搭建业务指标体系",
+        "taskKey": "metric-system"
+      },
+      "ruleFirst": {
+        "supported": true,
+        "verdict": "有经历支持",
+        "reason": "保留 1 条有效候选；0 条被排除或待核对。",
+        "evidenceText": "搭建覆盖获客与留存的指标体系",
+        "itemId": "auto-mx1hzuqi-4h",
+        "itemQuote": "负责搭建业务指标体系",
+        "targetText": "搭建业务指标体系",
+        "targetSource": "capability:task:metric-system",
+        "candidates": [
+          {
+            "text": "搭建覆盖获客与留存的指标体系",
+            "claims": [
+              {
+                "clause": "搭建覆盖获客与留存的指标体系",
+                "start": 0,
+                "end": 2,
+                "actor": "unspecified",
+                "role": "unspecified",
+                "action": "搭建",
+                "object": "指标体系",
+                "qualifier": "",
+                "conditions": [],
+                "completion": "actual"
+              }
+            ],
+            "rule": {
+              "supported": true,
+              "status": "meet",
+              "verdict": "有经历支持",
+              "reason": "简历原句中有可归属本人且已发生的对应动作。",
+              "profileValue": "其他：搭建覆盖获客与留存的指标体系",
+              "evidenceText": "其他：搭建覆盖获客与留存的指标体系",
+              "itemId": "auto-mx1hzuqi-4j",
+              "itemQuote": "负责搭建业务指标体系",
+              "itemValue": "搭建业务指标体系",
+              "capabilityKey": "task:metric-system",
+              "capabilityLabel": "搭建业务指标体系",
+              "capabilityQuote": "负责搭建业务指标体系",
+              "taskKey": "metric-system"
+            },
+            "disposition": "retained",
+            "reasons": [
+              "目标动作、对象和完成状态明确"
+            ],
+            "durationMs": 0.03495799999996052
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 0.13387499999998909
+      },
+      "ruleFirstModel": {
+        "supported": true,
+        "verdict": "有经历支持",
+        "reason": "保留 1 条有效候选；0 条被排除或待核对。",
+        "evidenceText": "搭建覆盖获客与留存的指标体系",
+        "itemId": "auto-mx1hzuqi-4l",
+        "itemQuote": "负责搭建业务指标体系",
+        "targetText": "搭建业务指标体系",
+        "targetSource": "capability:task:metric-system",
+        "candidates": [
+          {
+            "text": "搭建覆盖获客与留存的指标体系",
+            "claims": [
+              {
+                "clause": "搭建覆盖获客与留存的指标体系",
+                "start": 0,
+                "end": 2,
+                "actor": "unspecified",
+                "role": "unspecified",
+                "action": "搭建",
+                "object": "指标体系",
+                "qualifier": "",
+                "conditions": [],
+                "completion": "actual"
+              }
+            ],
+            "rule": {
+              "supported": true,
+              "status": "meet",
+              "verdict": "有经历支持",
+              "reason": "简历原句中有可归属本人且已发生的对应动作。",
+              "profileValue": "其他：搭建覆盖获客与留存的指标体系",
+              "evidenceText": "其他：搭建覆盖获客与留存的指标体系",
+              "itemId": "auto-mx1hzuqi-4n",
+              "itemQuote": "负责搭建业务指标体系",
+              "itemValue": "搭建业务指标体系",
+              "capabilityKey": "task:metric-system",
+              "capabilityLabel": "搭建业务指标体系",
+              "capabilityQuote": "负责搭建业务指标体系",
+              "taskKey": "metric-system"
+            },
+            "disposition": "retained",
+            "reasons": [
+              "目标动作、对象和完成状态明确"
+            ],
+            "durationMs": 0.031582999999955064
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 0.07179199999995944
+      },
+      "baselineCorrect": true,
+      "ruleFirstCorrect": true,
+      "ruleFirstModelCorrect": true
+    },
+    {
+      "case": {
+        "id": "blind8-electronic-4",
+        "split": "blind8",
+        "direction": "电子信息",
+        "category": "计划与完成",
+        "expected": "reject",
+        "jd": "负责搭建业务指标体系。",
+        "resultId": "cap:task:metric-system",
+        "candidate": "指标体系搭建仍在计划中",
+        "hypothesis": "求职者本人已经搭建指标体系",
+        "quote": "指标体系搭建",
+        "resumeText": "实践经历\n指标体系搭建仍在计划中",
+        "input": "resume"
+      },
+      "premise": "以下内容摘自求职者简历：\n指标体系搭建仍在计划中",
+      "baseline": {
+        "supported": false,
+        "status": "info",
+        "verdict": "证据待核对",
+        "reason": "原句表明这项工作尚未开始或仍处于待办状态，请说明本人实际完成了哪一步。",
+        "profileValue": "实践经历：指标体系搭建仍在计划中",
+        "evidenceText": "实践经历：指标体系搭建仍在计划中",
+        "itemId": "auto-mx1hzuqi-4p",
+        "itemQuote": "负责搭建业务指标体系",
+        "itemValue": "搭建业务指标体系",
+        "capabilityKey": "task:metric-system",
+        "capabilityLabel": "搭建业务指标体系",
+        "capabilityQuote": "负责搭建业务指标体系",
+        "taskKey": "metric-system"
+      },
+      "ruleFirst": {
+        "supported": false,
+        "verdict": "无有效证据",
+        "reason": "没有找到有效候选，或所有候选均被明确排除。",
+        "evidenceText": "",
+        "itemId": "auto-mx1hzuqi-4r",
+        "itemQuote": "负责搭建业务指标体系",
+        "targetText": "搭建业务指标体系",
+        "targetSource": "capability:task:metric-system",
+        "candidates": [
+          {
+            "text": "指标体系搭建仍在计划中",
+            "claims": [
+              {
+                "clause": "指标体系搭建仍在计划中",
+                "start": 4,
+                "end": 6,
+                "actor": "unspecified",
+                "role": "unspecified",
+                "action": "搭建",
+                "object": "指标体系",
+                "qualifier": "",
+                "conditions": [],
+                "completion": "pending"
+              }
+            ],
+            "rule": {
+              "supported": false,
+              "status": "info",
+              "verdict": "证据待核对",
+              "reason": "原句表明这项工作尚未开始或仍处于待办状态，请说明本人实际完成了哪一步。",
+              "profileValue": "其他：指标体系搭建仍在计划中",
+              "evidenceText": "其他：指标体系搭建仍在计划中",
+              "itemId": "auto-mx1hzuqi-4t",
+              "itemQuote": "负责搭建业务指标体系",
+              "itemValue": "搭建业务指标体系",
+              "capabilityKey": "task:metric-system",
+              "capabilityLabel": "搭建业务指标体系",
+              "capabilityQuote": "负责搭建业务指标体系",
+              "taskKey": "metric-system"
+            },
+            "disposition": "excluded",
+            "reasons": [
+              "明确计划、条件或尚未完成"
+            ],
+            "durationMs": 0.032665999999949236
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 0.09320900000000165
+      },
+      "ruleFirstModel": {
+        "supported": false,
+        "verdict": "无有效证据",
+        "reason": "没有找到有效候选，或所有候选均被明确排除。",
+        "evidenceText": "",
+        "itemId": "auto-mx1hzuqi-4v",
+        "itemQuote": "负责搭建业务指标体系",
+        "targetText": "搭建业务指标体系",
+        "targetSource": "capability:task:metric-system",
+        "candidates": [
+          {
+            "text": "指标体系搭建仍在计划中",
+            "claims": [
+              {
+                "clause": "指标体系搭建仍在计划中",
+                "start": 4,
+                "end": 6,
+                "actor": "unspecified",
+                "role": "unspecified",
+                "action": "搭建",
+                "object": "指标体系",
+                "qualifier": "",
+                "conditions": [],
+                "completion": "pending"
+              }
+            ],
+            "rule": {
+              "supported": false,
+              "status": "info",
+              "verdict": "证据待核对",
+              "reason": "原句表明这项工作尚未开始或仍处于待办状态，请说明本人实际完成了哪一步。",
+              "profileValue": "其他：指标体系搭建仍在计划中",
+              "evidenceText": "其他：指标体系搭建仍在计划中",
+              "itemId": "auto-mx1hzuqi-4x",
+              "itemQuote": "负责搭建业务指标体系",
+              "itemValue": "搭建业务指标体系",
+              "capabilityKey": "task:metric-system",
+              "capabilityLabel": "搭建业务指标体系",
+              "capabilityQuote": "负责搭建业务指标体系",
+              "taskKey": "metric-system"
+            },
+            "disposition": "excluded",
+            "reasons": [
+              "明确计划、条件或尚未完成"
+            ],
+            "durationMs": 0.028249999999957254
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 0.06266700000003311
+      },
+      "baselineCorrect": true,
+      "ruleFirstCorrect": true,
+      "ruleFirstModelCorrect": true
+    },
+    {
+      "case": {
+        "id": "blind8-electronic-5",
+        "split": "blind8",
+        "direction": "电子信息",
+        "category": "省略主语",
+        "expected": "support",
+        "jd": "负责传感器联调与调试。",
+        "resultId": "cap:task:sensor-debug",
+        "candidate": "定位传感器通信故障并记录日志",
+        "hypothesis": "求职者本人定位传感器通信故障",
+        "quote": "定位传感器通信故障",
+        "resumeText": "实践经历\n定位传感器通信故障并记录日志",
+        "input": "resume"
+      },
+      "premise": "以下内容摘自求职者简历：\n定位传感器通信故障并记录日志",
+      "baseline": {
+        "supported": true,
+        "status": "meet",
+        "verdict": "有经历支持",
+        "reason": "简历原句中有可归属本人且已发生的对应动作。",
+        "profileValue": "实践经历：定位传感器通信故障并记录日志",
+        "evidenceText": "实践经历：定位传感器通信故障并记录日志",
+        "itemId": "auto-mx1hzuqi-4z",
+        "itemQuote": "负责传感器联调与调试",
+        "itemValue": "传感器联调",
+        "capabilityKey": "task:sensor-debug",
+        "capabilityLabel": "传感器联调",
+        "capabilityQuote": "负责传感器联调与调试",
+        "taskKey": "sensor-debug"
+      },
+      "ruleFirst": {
+        "supported": true,
+        "verdict": "有经历支持",
+        "reason": "保留 1 条有效候选；0 条被排除或待核对。",
+        "evidenceText": "定位传感器通信故障并记录日志",
+        "itemId": "auto-mx1hzuqi-51",
+        "itemQuote": "负责传感器联调与调试",
+        "targetText": "传感器联调与调试",
+        "targetSource": "capability:task:sensor-debug",
+        "candidates": [
+          {
+            "text": "定位传感器通信故障并记录日志",
+            "claims": [
+              {
+                "clause": "定位传感器通信故障并记录日志",
+                "start": 0,
+                "end": 2,
+                "actor": "unspecified",
+                "role": "unspecified",
+                "action": "定位",
+                "object": "传感器",
+                "qualifier": "",
+                "conditions": [],
+                "completion": "actual"
+              }
+            ],
+            "rule": {
+              "supported": true,
+              "status": "meet",
+              "verdict": "有经历支持",
+              "reason": "简历原句中有可归属本人且已发生的对应动作。",
+              "profileValue": "其他：定位传感器通信故障并记录日志",
+              "evidenceText": "其他：定位传感器通信故障并记录日志",
+              "itemId": "auto-mx1hzuqi-53",
+              "itemQuote": "负责传感器联调与调试",
+              "itemValue": "传感器联调",
+              "capabilityKey": "task:sensor-debug",
+              "capabilityLabel": "传感器联调",
+              "capabilityQuote": "负责传感器联调与调试",
+              "taskKey": "sensor-debug"
+            },
+            "disposition": "retained",
+            "reasons": [
+              "目标动作、对象和完成状态明确"
+            ],
+            "durationMs": 0.033542000000011285
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 0.07291699999996126
+      },
+      "ruleFirstModel": {
+        "supported": true,
+        "verdict": "有经历支持",
+        "reason": "保留 1 条有效候选；0 条被排除或待核对。",
+        "evidenceText": "定位传感器通信故障并记录日志",
+        "itemId": "auto-mx1hzuqi-55",
+        "itemQuote": "负责传感器联调与调试",
+        "targetText": "传感器联调与调试",
+        "targetSource": "capability:task:sensor-debug",
+        "candidates": [
+          {
+            "text": "定位传感器通信故障并记录日志",
+            "claims": [
+              {
+                "clause": "定位传感器通信故障并记录日志",
+                "start": 0,
+                "end": 2,
+                "actor": "unspecified",
+                "role": "unspecified",
+                "action": "定位",
+                "object": "传感器",
+                "qualifier": "",
+                "conditions": [],
+                "completion": "actual"
+              }
+            ],
+            "rule": {
+              "supported": true,
+              "status": "meet",
+              "verdict": "有经历支持",
+              "reason": "简历原句中有可归属本人且已发生的对应动作。",
+              "profileValue": "其他：定位传感器通信故障并记录日志",
+              "evidenceText": "其他：定位传感器通信故障并记录日志",
+              "itemId": "auto-mx1hzuqi-57",
+              "itemQuote": "负责传感器联调与调试",
+              "itemValue": "传感器联调",
+              "capabilityKey": "task:sensor-debug",
+              "capabilityLabel": "传感器联调",
+              "capabilityQuote": "负责传感器联调与调试",
+              "taskKey": "sensor-debug"
+            },
+            "disposition": "retained",
+            "reasons": [
+              "目标动作、对象和完成状态明确"
+            ],
+            "durationMs": 0.033415999999988344
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 0.07608300000003965
+      },
+      "baselineCorrect": true,
+      "ruleFirstCorrect": true,
+      "ruleFirstModelCorrect": true
+    },
+    {
+      "case": {
+        "id": "blind8-electronic-6",
+        "split": "blind8",
+        "direction": "电子信息",
+        "category": "动作对象错配",
+        "expected": "reject",
+        "jd": "负责传感器联调与调试。",
+        "resultId": "cap:task:sensor-debug",
+        "candidate": "记录采集模块编号后校准台灯",
+        "hypothesis": "求职者本人校准采集模块",
+        "quote": "校准台灯",
+        "resumeText": "实践经历\n记录采集模块编号后校准台灯",
+        "input": "resume"
+      },
+      "premise": "以下内容摘自求职者简历：\n记录采集模块编号后校准台灯",
+      "baseline": {
+        "supported": false,
+        "status": "unknown",
+        "verdict": "简历未提及",
+        "reason": "简历未提及与这项任务对应的实际动作。",
+        "profileValue": "暂无简历证据",
+        "evidenceText": "暂无简历证据",
+        "itemId": "auto-mx1hzuqi-59",
+        "itemQuote": "负责传感器联调与调试",
+        "itemValue": "传感器联调",
+        "capabilityKey": "task:sensor-debug",
+        "capabilityLabel": "传感器联调",
+        "capabilityQuote": "负责传感器联调与调试",
+        "taskKey": "sensor-debug"
+      },
+      "ruleFirst": {
+        "supported": false,
+        "verdict": "无有效证据",
+        "reason": "没有找到有效候选，或所有候选均被明确排除。",
+        "evidenceText": "",
+        "itemId": "auto-mx1hzuqi-5b",
+        "itemQuote": "负责传感器联调与调试",
+        "targetText": "传感器联调与调试",
+        "targetSource": "capability:task:sensor-debug",
+        "candidates": [
+          {
+            "text": "校准台灯",
+            "claims": [
+              {
+                "clause": "校准台灯",
+                "start": 9,
+                "end": 11,
+                "actor": "unspecified",
+                "role": "unspecified",
+                "action": "校准",
+                "object": "",
+                "qualifier": "",
+                "conditions": [],
+                "completion": "actual"
+              }
+            ],
+            "rule": {
+              "supported": false,
+              "status": "unknown",
+              "verdict": "简历未提及",
+              "reason": "简历未提及与这项任务对应的实际动作。",
+              "profileValue": "暂无简历证据",
+              "evidenceText": "暂无简历证据",
+              "itemId": "auto-mx1hzuqi-5d",
+              "itemQuote": "负责传感器联调与调试",
+              "itemValue": "传感器联调",
+              "capabilityKey": "task:sensor-debug",
+              "capabilityLabel": "传感器联调",
+              "capabilityQuote": "负责传感器联调与调试",
+              "taskKey": "sensor-debug"
+            },
+            "disposition": "excluded",
+            "reasons": [
+              "目标动作缺少岗位要求的对象"
+            ],
+            "durationMs": 0.03554199999996399
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 0.0750830000000633
+      },
+      "ruleFirstModel": {
+        "supported": false,
+        "verdict": "无有效证据",
+        "reason": "没有找到有效候选，或所有候选均被明确排除。",
+        "evidenceText": "",
+        "itemId": "auto-mx1hzuqi-5f",
+        "itemQuote": "负责传感器联调与调试",
+        "targetText": "传感器联调与调试",
+        "targetSource": "capability:task:sensor-debug",
+        "candidates": [
+          {
+            "text": "校准台灯",
+            "claims": [
+              {
+                "clause": "校准台灯",
+                "start": 9,
+                "end": 11,
+                "actor": "unspecified",
+                "role": "unspecified",
+                "action": "校准",
+                "object": "",
+                "qualifier": "",
+                "conditions": [],
+                "completion": "actual"
+              }
+            ],
+            "rule": {
+              "supported": false,
+              "status": "unknown",
+              "verdict": "简历未提及",
+              "reason": "简历未提及与这项任务对应的实际动作。",
+              "profileValue": "暂无简历证据",
+              "evidenceText": "暂无简历证据",
+              "itemId": "auto-mx1hzuqi-5h",
+              "itemQuote": "负责传感器联调与调试",
+              "itemValue": "传感器联调",
+              "capabilityKey": "task:sensor-debug",
+              "capabilityLabel": "传感器联调",
+              "capabilityQuote": "负责传感器联调与调试",
+              "taskKey": "sensor-debug"
+            },
+            "disposition": "excluded",
+            "reasons": [
+              "目标动作缺少岗位要求的对象"
+            ],
+            "durationMs": 0.02537500000005366
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 0.0574579999999969
+      },
+      "baselineCorrect": true,
+      "ruleFirstCorrect": true,
+      "ruleFirstModelCorrect": true
+    }
+  ]
+}

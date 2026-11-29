@@ -1,6 +1,7 @@
-import { useState } from 'react';
+import { useState, type FormEvent } from 'react';
 import type { Scenario } from '../types';
 import {
+  ADMIN_DEMO_PASSWORD,
   ADMIN_STORAGE_KEY,
   DEMO_CSV,
   EXPORT_BUILD_COMMAND,
@@ -12,12 +13,15 @@ import {
   commitImport,
   createTaskDraft,
   installSampleTasks,
+  isAdminAuthenticated,
   loadAdminState,
   previewImport,
   questionsForTask,
   runTrial,
   saveAdminState,
   setAdminQuestionStatus,
+  signInAdmin,
+  signOutAdmin,
   updateAdminQuestion,
   type AdminQuestion,
   type AdminQuestionStatus,
@@ -49,7 +53,71 @@ function downloadText(filename: string, text: string, type = 'application/json;c
   URL.revokeObjectURL(url);
 }
 
+function AdminLogin({ onBack, onSuccess }: { onBack: () => void; onSuccess: () => void }) {
+  const [password, setPassword] = useState('');
+  const [error, setError] = useState('');
+
+  const submit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const result = signInAdmin(password);
+    if (!result.ok) {
+      setError(result.error ?? '登录失败，请重试。');
+      return;
+    }
+    setError('');
+    onSuccess();
+  };
+
+  return (
+    <div className="admin-shell">
+      <main className="admin-page">
+        <section className="panel admin-login">
+          <button className="text-btn" onClick={onBack} type="button">
+            <IconArrowLeft /> 返回应用
+          </button>
+          <div className="admin-login-head">
+            <span className="admin-badge">仅开发模式</span>
+            <p className="eyebrow">本地维护工具</p>
+            <h2>题库工作台登录</h2>
+            <p>这是本地访问门禁，不是服务端账号认证；登录状态只在当前标签页有效。</p>
+          </div>
+          <form onSubmit={submit}>
+            <label className="field">
+              <span>访问密码</span>
+              <input
+                className="input"
+                type="password"
+                value={password}
+                onChange={(event) => {
+                  setPassword(event.target.value);
+                  setError('');
+                }}
+                placeholder="请输入演示密码"
+                autoFocus
+              />
+            </label>
+            {error ? (
+              <p className="inline-error" role="alert">
+                {error}
+              </p>
+            ) : null}
+            <div className="admin-actions-row">
+              <button className="btn btn-primary" type="submit">
+                登录
+              </button>
+            </div>
+          </form>
+          <p className="admin-muted">
+            演示密码：<code>{ADMIN_DEMO_PASSWORD}</code>。仅用于开发模式下的本地访问门禁。
+          </p>
+        </section>
+      </main>
+    </div>
+  );
+}
+
 export function AdminWorkbench({ onBack }: AdminWorkbenchProps) {
+  const [authenticated, setAuthenticated] = useState(isAdminAuthenticated);
   const [state, setState] = useState<AdminState>(loadAdminState);
   const [notice, setNotice] = useState('');
   const [direction, setDirection] = useState('全部方向');
@@ -59,6 +127,8 @@ export function AdminWorkbench({ onBack }: AdminWorkbenchProps) {
     name: '',
     directions: '',
     patterns: '',
+    evidenceObjects: '',
+    evidenceActions: '',
     source: '',
   });
   const [importText, setImportText] = useState('');
@@ -78,6 +148,15 @@ export function AdminWorkbench({ onBack }: AdminWorkbenchProps) {
   const [trialScope, setTrialScope] = useState<'official' | 'draft'>('draft');
   const [trial, setTrial] = useState<TrialResult | null>(null);
   const [exportNotice, setExportNotice] = useState('');
+
+  const handleLogout = () => {
+    signOutAdmin();
+    setAuthenticated(false);
+  };
+
+  if (!authenticated) {
+    return <AdminLogin onBack={onBack} onSuccess={() => setAuthenticated(true)} />;
+  }
 
   const commit = (next: AdminState, message: string) => {
     setState(next);
@@ -101,7 +180,7 @@ export function AdminWorkbench({ onBack }: AdminWorkbenchProps) {
     }
     commit(result.state, `已创建任务草稿：${result.task.name}`);
     setTaskError('');
-    setTaskForm({ id: '', name: '', directions: '', patterns: '', source: '' });
+    setTaskForm({ id: '', name: '', directions: '', patterns: '', evidenceObjects: '', evidenceActions: '', source: '' });
   };
 
   const addSampleTasks = () => {
@@ -182,7 +261,12 @@ export function AdminWorkbench({ onBack }: AdminWorkbenchProps) {
           <p className="eyebrow">本地维护工具</p>
           <h1>题库工作台</h1>
         </div>
-        <span className="admin-badge">仅开发模式</span>
+        <div className="admin-top-actions">
+          <span className="admin-badge">仅开发模式</span>
+          <button className="text-btn small" onClick={handleLogout} type="button">
+            退出登录
+          </button>
+        </div>
       </div>
 
       <main className="admin-page">
@@ -228,6 +312,17 @@ export function AdminWorkbench({ onBack }: AdminWorkbenchProps) {
                   ) : (
                     <p className="admin-small">由现有内置识别规则匹配。</p>
                   )}
+                  {task.builtIn ? (
+                    <p className="admin-small">简历证据：由内置证据规则判断。</p>
+                  ) : (task.evidence?.objects?.length ?? 0) > 0 || (task.evidence?.actions?.length ?? 0) > 0 ? (
+                    <p className="admin-small">
+                      简历证据：对象 {(task.evidence?.objects ?? []).join('；')}；动作 {(task.evidence?.actions ?? []).join('；')}
+                    </p>
+                  ) : (task.evidence?.patterns?.length ?? 0) > 0 ? (
+                    <p className="admin-small">简历证据（旧式规则）：{(task.evidence?.patterns ?? []).join('；')}</p>
+                  ) : (
+                    <p className="admin-small">简历证据：未配置（暂无法自动核对）。</p>
+                  )}
                   <div className="admin-linked">
                     <span>关联题目</span>
                     {linked.length > 0 ? linked.map((question) => (
@@ -242,7 +337,7 @@ export function AdminWorkbench({ onBack }: AdminWorkbenchProps) {
           <div className="admin-create-task">
             <div className="admin-subhead">
               <h3>新建任务草稿</h3>
-              <span>任务 ID 稳定后建议不要修改；匹配式可写正则。</span>
+              <span>任务 ID 稳定后建议不要修改；JD 写法与简历证据分别配置。</span>
             </div>
             <div className="admin-form-grid">
               <label className="field"><span>任务 ID</span><input className="input" value={taskForm.id} onChange={(event) => setTaskForm({ ...taskForm, id: event.target.value })} placeholder="task:sensor-debug" /></label>
@@ -252,8 +347,19 @@ export function AdminWorkbench({ onBack }: AdminWorkbenchProps) {
             </div>
             <label className="field admin-wide-field">
               <span>常见 JD 写法（每行一个，可写正则）</span>
-              <textarea className="input textarea" rows={3} value={taskForm.patterns} onChange={(event) => setTaskForm({ ...taskForm, patterns: event.target.value })} placeholder={'传感器联调\n传感器.*调试'} />
+              <textarea className="input textarea" rows={3} value={taskForm.patterns} onChange={(event) => setTaskForm({ ...taskForm, patterns: event.target.value })} placeholder={'传感器联调\n调试.{0,8}传感器'} />
             </label>
+            <div className="admin-form-grid">
+              <label className="field">
+                <span>证据对象（每行一个正则）</span>
+                <textarea className="input textarea" rows={2} value={taskForm.evidenceObjects} onChange={(event) => setTaskForm({ ...taskForm, evidenceObjects: event.target.value })} placeholder={'传感器|温湿度|采集设备'} />
+              </label>
+              <label className="field">
+                <span>证据动作（每行一个正则）</span>
+                <textarea className="input textarea" rows={2} value={taskForm.evidenceActions} onChange={(event) => setTaskForm({ ...taskForm, evidenceActions: event.target.value })} placeholder={'联调|调试|标定\n定位.{0,10}(?:故障|异常)'} />
+              </label>
+            </div>
+            <p className="admin-muted">对象和动作需在同一可分句的用户经历中同时命中才算有证据；计划、否定、他人完成和技能清单不会算。留空时该任务显示「暂无法自动核对」。</p>
             {taskError ? <p className="inline-error">{taskError}</p> : null}
             <button className="btn btn-primary btn-small" onClick={createTask}>保存任务草稿</button>
           </div>
@@ -394,6 +500,10 @@ export function AdminWorkbench({ onBack }: AdminWorkbenchProps) {
                   <div className="admin-recognized" key={task.id}>
                     <strong>{task.label}</strong>
                     <span>{task.quote}</span>
+                    <em>
+                      证据：{task.evidenceVerdict ?? '暂无判断'}
+                      {task.evidenceText ? ` · ${task.evidenceText}` : ''}
+                    </em>
                     <em>{task.scenarioTitle ? `对应题目：${task.scenarioTitle}` : '暂无对应题目'}</em>
                   </div>
                 )) : <p className="admin-muted">未识别到题库任务。</p>}

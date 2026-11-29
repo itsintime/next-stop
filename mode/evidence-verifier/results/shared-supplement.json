@@ -1,0 +1,2461 @@
+{
+  "createdAt": "2026-11-29T07:06:32.574Z",
+  "dataset": "shared",
+  "datasetFingerprint": "65c7387def55a9948b7e9aa461dd3224eb92d845207256a9d02592e1c779abc2",
+  "config": {
+    "modelId": "onnx-community/mDeBERTa-v3-base-xnli-multilingual-nli-2mil7-ONNX",
+    "modelRevision": "cdc8277b4682665e2f2e87cd83da7da07b153d75",
+    "dtype": "q8",
+    "transformersJsVersion": "4.3.2",
+    "entailmentThreshold": 0.55,
+    "marginThreshold": 0.1,
+    "maxLength": 512,
+    "device": "cpu",
+    "labelMapping": {
+      "0": "entailment",
+      "1": "neutral",
+      "2": "contradiction"
+    },
+    "input": "supplement"
+  },
+  "timing": {
+    "modelLoadMs": 479.352666,
+    "ruleMs": 22.68187499999999,
+    "modelMs": 0,
+    "totalMs": 502.034541
+  },
+  "summary": {
+    "total": 20,
+    "positives": 12,
+    "negatives": 8,
+    "baseline": {
+      "supportedPositives": 12,
+      "rejectedNegatives": 8,
+      "falsePositives": 0,
+      "falseNegatives": 0,
+      "pendingCount": 8,
+      "excludedCount": 0,
+      "modelCalls": 0
+    },
+    "ruleFirst": {
+      "supportedPositives": 12,
+      "rejectedNegatives": 8,
+      "falsePositives": 0,
+      "falseNegatives": 0,
+      "pendingCount": 0,
+      "excludedCount": 8,
+      "modelCalls": 0
+    },
+    "ruleFirstModel": {
+      "supportedPositives": 12,
+      "rejectedNegatives": 8,
+      "falsePositives": 0,
+      "falseNegatives": 0,
+      "pendingCount": 0,
+      "excludedCount": 8,
+      "modelCalls": 0
+    }
+  },
+  "byDirection": {
+    "数据分析": {
+      "positives": 6,
+      "negatives": 2,
+      "baselineSupportedPositives": 6,
+      "baselineRejectedNegatives": 2,
+      "ruleFirstSupportedPositives": 6,
+      "ruleFirstRejectedNegatives": 2,
+      "ruleFirstModelSupportedPositives": 6,
+      "ruleFirstModelRejectedNegatives": 2
+    },
+    "产品": {
+      "positives": 2,
+      "negatives": 2,
+      "baselineSupportedPositives": 2,
+      "baselineRejectedNegatives": 2,
+      "ruleFirstSupportedPositives": 2,
+      "ruleFirstRejectedNegatives": 2,
+      "ruleFirstModelSupportedPositives": 2,
+      "ruleFirstModelRejectedNegatives": 2
+    },
+    "视觉设计": {
+      "positives": 2,
+      "negatives": 2,
+      "baselineSupportedPositives": 2,
+      "baselineRejectedNegatives": 2,
+      "ruleFirstSupportedPositives": 2,
+      "ruleFirstRejectedNegatives": 2,
+      "ruleFirstModelSupportedPositives": 2,
+      "ruleFirstModelRejectedNegatives": 2
+    },
+    "电子信息": {
+      "positives": 2,
+      "negatives": 2,
+      "baselineSupportedPositives": 2,
+      "baselineRejectedNegatives": 2,
+      "ruleFirstSupportedPositives": 2,
+      "ruleFirstRejectedNegatives": 2,
+      "ruleFirstModelSupportedPositives": 2,
+      "ruleFirstModelRejectedNegatives": 2
+    }
+  },
+  "results": [
+    {
+      "case": {
+        "id": "shared-sql-join-only-join-supplement",
+        "split": "shared",
+        "direction": "数据分析",
+        "category": "混合上下文",
+        "expected": "support",
+        "jd": "必须掌握 SQL 联表查询与 SQL 去重",
+        "resultId": "cap:sql:join",
+        "candidate": "使用 SQL 联表查询活动与报名数据",
+        "hypothesis": "求职者本人使用 SQL 联表查询",
+        "quote": "使用 SQL 联表查询活动与报名数据",
+        "resumeText": "实践经历\n使用 SQL 联表查询活动与报名数据",
+        "input": "supplement"
+      },
+      "premise": "以下内容摘自求职者简历：\n使用 SQL 联表查询活动与报名数据",
+      "baseline": {
+        "supported": true,
+        "status": "meet",
+        "verdict": "有补充经历",
+        "reason": "根据用户补充（使用 SQL 联表查询活动与报名数据）：简历原句中有可归属本人且已发生的对应动作。",
+        "profileValue": "暂无简历证据",
+        "evidenceText": "使用 SQL 联表查询活动与报名数据",
+        "itemId": "auto-mx1hx4o8-1",
+        "itemQuote": "必须掌握 SQL 联表查询与 SQL 去重",
+        "itemValue": "SQL",
+        "capabilityKey": "sql:join",
+        "capabilityLabel": "SQL 多表连接",
+        "capabilityQuote": "必须掌握 SQL 联表查询与 SQL 去重",
+        "sqlType": "join"
+      },
+      "ruleFirst": {
+        "supported": true,
+        "verdict": "有经历支持",
+        "reason": "保留 1 条有效候选；0 条被排除或待核对。",
+        "evidenceText": "使用 SQL 联表查询活动与报名数据",
+        "itemId": "auto-mx1hx4oe-3",
+        "itemQuote": "必须掌握 SQL 联表查询与 SQL 去重",
+        "targetText": "SQL 联表查询",
+        "targetSource": "capability:sql:join",
+        "candidates": [
+          {
+            "text": "使用 SQL 联表查询活动与报名数据",
+            "claims": [
+              {
+                "clause": "使用 SQL 联表查询活动与报名数据",
+                "start": 7,
+                "end": 9,
+                "actor": "unspecified",
+                "role": "unspecified",
+                "action": "联表",
+                "object": "SQL",
+                "qualifier": "",
+                "conditions": [],
+                "completion": "actual"
+              }
+            ],
+            "rule": {
+              "supported": true,
+              "status": "meet",
+              "verdict": "有补充经历",
+              "reason": "根据用户补充（使用 SQL 联表查询活动与报名数据）：简历原句中有可归属本人且已发生的对应动作。",
+              "profileValue": "暂无简历证据",
+              "evidenceText": "使用 SQL 联表查询活动与报名数据",
+              "itemId": "auto-mx1hx4oh-5",
+              "itemQuote": "必须掌握 SQL 联表查询与 SQL 去重",
+              "itemValue": "SQL",
+              "capabilityKey": "sql:join",
+              "capabilityLabel": "SQL 多表连接",
+              "capabilityQuote": "必须掌握 SQL 联表查询与 SQL 去重",
+              "sqlType": "join"
+            },
+            "disposition": "retained",
+            "reasons": [
+              "目标动作、对象和完成状态明确"
+            ],
+            "durationMs": 0.30074999999999363
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 4.490792000000056
+      },
+      "ruleFirstModel": {
+        "supported": true,
+        "verdict": "有经历支持",
+        "reason": "保留 1 条有效候选；0 条被排除或待核对。",
+        "evidenceText": "使用 SQL 联表查询活动与报名数据",
+        "itemId": "auto-mx1hx4oi-7",
+        "itemQuote": "必须掌握 SQL 联表查询与 SQL 去重",
+        "targetText": "SQL 联表查询",
+        "targetSource": "capability:sql:join",
+        "candidates": [
+          {
+            "text": "使用 SQL 联表查询活动与报名数据",
+            "claims": [
+              {
+                "clause": "使用 SQL 联表查询活动与报名数据",
+                "start": 7,
+                "end": 9,
+                "actor": "unspecified",
+                "role": "unspecified",
+                "action": "联表",
+                "object": "SQL",
+                "qualifier": "",
+                "conditions": [],
+                "completion": "actual"
+              }
+            ],
+            "rule": {
+              "supported": true,
+              "status": "meet",
+              "verdict": "有补充经历",
+              "reason": "根据用户补充（使用 SQL 联表查询活动与报名数据）：简历原句中有可归属本人且已发生的对应动作。",
+              "profileValue": "暂无简历证据",
+              "evidenceText": "使用 SQL 联表查询活动与报名数据",
+              "itemId": "auto-mx1hx4oi-9",
+              "itemQuote": "必须掌握 SQL 联表查询与 SQL 去重",
+              "itemValue": "SQL",
+              "capabilityKey": "sql:join",
+              "capabilityLabel": "SQL 多表连接",
+              "capabilityQuote": "必须掌握 SQL 联表查询与 SQL 去重",
+              "sqlType": "join"
+            },
+            "disposition": "retained",
+            "reasons": [
+              "目标动作、对象和完成状态明确"
+            ],
+            "durationMs": 0.22091599999998834
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 0.8208329999999933
+      },
+      "baselineCorrect": true,
+      "ruleFirstCorrect": true,
+      "ruleFirstModelCorrect": true
+    },
+    {
+      "case": {
+        "id": "shared-sql-join-only-dedupe-supplement",
+        "split": "shared",
+        "direction": "数据分析",
+        "category": "混合上下文",
+        "expected": "reject",
+        "jd": "必须掌握 SQL 联表查询与 SQL 去重",
+        "resultId": "cap:sql:dedupe",
+        "candidate": "使用 SQL 联表查询活动与报名数据",
+        "hypothesis": "求职者本人使用 SQL 去重",
+        "quote": "使用 SQL 联表查询活动与报名数据",
+        "resumeText": "实践经历\n使用 SQL 联表查询活动与报名数据",
+        "input": "supplement"
+      },
+      "premise": "以下内容摘自求职者简历：\n使用 SQL 联表查询活动与报名数据",
+      "baseline": {
+        "supported": false,
+        "status": "info",
+        "verdict": "证据待核对",
+        "reason": "根据用户补充（使用 SQL 联表查询活动与报名数据）：简历提到 SQL，但未体现这项具体任务。",
+        "profileValue": "暂无简历证据",
+        "evidenceText": "使用 SQL 联表查询活动与报名数据",
+        "itemId": "auto-mx1hx4oi-c",
+        "itemQuote": "必须掌握 SQL 联表查询与 SQL 去重",
+        "itemValue": "SQL",
+        "capabilityKey": "sql:dedupe",
+        "capabilityLabel": "SQL 分组去重",
+        "capabilityQuote": "必须掌握 SQL 联表查询与 SQL 去重",
+        "sqlType": "dedupe"
+      },
+      "ruleFirst": {
+        "supported": false,
+        "verdict": "无有效证据",
+        "reason": "没有找到有效候选，或所有候选均被明确排除。",
+        "evidenceText": "",
+        "itemId": "auto-mx1hx4oj-e",
+        "itemQuote": "必须掌握 SQL 联表查询与 SQL 去重",
+        "targetText": "SQL 去重",
+        "targetSource": "capability:sql:dedupe",
+        "candidates": [],
+        "modelCalls": 0,
+        "durationMs": 0.16858300000001236
+      },
+      "ruleFirstModel": {
+        "supported": false,
+        "verdict": "无有效证据",
+        "reason": "没有找到有效候选，或所有候选均被明确排除。",
+        "evidenceText": "",
+        "itemId": "auto-mx1hx4oj-g",
+        "itemQuote": "必须掌握 SQL 联表查询与 SQL 去重",
+        "targetText": "SQL 去重",
+        "targetSource": "capability:sql:dedupe",
+        "candidates": [],
+        "modelCalls": 0,
+        "durationMs": 0.14999999999997726
+      },
+      "baselineCorrect": true,
+      "ruleFirstCorrect": true,
+      "ruleFirstModelCorrect": true
+    },
+    {
+      "case": {
+        "id": "shared-sql-dedupe-only-dedupe-supplement",
+        "split": "shared",
+        "direction": "数据分析",
+        "category": "混合上下文",
+        "expected": "support",
+        "jd": "必须掌握 SQL 联表查询与 SQL 去重",
+        "resultId": "cap:sql:dedupe",
+        "candidate": "使用 SQL 对报名数据去重",
+        "hypothesis": "求职者本人使用 SQL 去重",
+        "quote": "使用 SQL 对报名数据去重",
+        "resumeText": "实践经历\n使用 SQL 对报名数据去重",
+        "input": "supplement"
+      },
+      "premise": "以下内容摘自求职者简历：\n使用 SQL 对报名数据去重",
+      "baseline": {
+        "supported": true,
+        "status": "meet",
+        "verdict": "有补充经历",
+        "reason": "根据用户补充（使用 SQL 对报名数据去重）：简历原句中有可归属本人且已发生的对应动作。",
+        "profileValue": "暂无简历证据",
+        "evidenceText": "使用 SQL 对报名数据去重",
+        "itemId": "auto-mx1hx4oj-i",
+        "itemQuote": "必须掌握 SQL 联表查询与 SQL 去重",
+        "itemValue": "SQL",
+        "capabilityKey": "sql:dedupe",
+        "capabilityLabel": "SQL 分组去重",
+        "capabilityQuote": "必须掌握 SQL 联表查询与 SQL 去重",
+        "sqlType": "dedupe"
+      },
+      "ruleFirst": {
+        "supported": true,
+        "verdict": "有经历支持",
+        "reason": "保留 1 条有效候选；0 条被排除或待核对。",
+        "evidenceText": "使用 SQL 对报名数据去重",
+        "itemId": "auto-mx1hx4oj-k",
+        "itemQuote": "必须掌握 SQL 联表查询与 SQL 去重",
+        "targetText": "SQL 去重",
+        "targetSource": "capability:sql:dedupe",
+        "candidates": [
+          {
+            "text": "使用 SQL 对报名数据去重",
+            "claims": [
+              {
+                "clause": "使用 SQL 对报名数据去重",
+                "start": 12,
+                "end": 14,
+                "actor": "unspecified",
+                "role": "unspecified",
+                "action": "去重",
+                "object": "SQL",
+                "qualifier": "",
+                "conditions": [],
+                "completion": "actual"
+              }
+            ],
+            "rule": {
+              "supported": true,
+              "status": "meet",
+              "verdict": "有补充经历",
+              "reason": "根据用户补充（使用 SQL 对报名数据去重）：简历原句中有可归属本人且已发生的对应动作。",
+              "profileValue": "暂无简历证据",
+              "evidenceText": "使用 SQL 对报名数据去重",
+              "itemId": "auto-mx1hx4oj-m",
+              "itemQuote": "必须掌握 SQL 联表查询与 SQL 去重",
+              "itemValue": "SQL",
+              "capabilityKey": "sql:dedupe",
+              "capabilityLabel": "SQL 分组去重",
+              "capabilityQuote": "必须掌握 SQL 联表查询与 SQL 去重",
+              "sqlType": "dedupe"
+            },
+            "disposition": "retained",
+            "reasons": [
+              "目标动作、对象和完成状态明确"
+            ],
+            "durationMs": 0.11487499999998363
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 0.33904100000006565
+      },
+      "ruleFirstModel": {
+        "supported": true,
+        "verdict": "有经历支持",
+        "reason": "保留 1 条有效候选；0 条被排除或待核对。",
+        "evidenceText": "使用 SQL 对报名数据去重",
+        "itemId": "auto-mx1hx4oj-o",
+        "itemQuote": "必须掌握 SQL 联表查询与 SQL 去重",
+        "targetText": "SQL 去重",
+        "targetSource": "capability:sql:dedupe",
+        "candidates": [
+          {
+            "text": "使用 SQL 对报名数据去重",
+            "claims": [
+              {
+                "clause": "使用 SQL 对报名数据去重",
+                "start": 12,
+                "end": 14,
+                "actor": "unspecified",
+                "role": "unspecified",
+                "action": "去重",
+                "object": "SQL",
+                "qualifier": "",
+                "conditions": [],
+                "completion": "actual"
+              }
+            ],
+            "rule": {
+              "supported": true,
+              "status": "meet",
+              "verdict": "有补充经历",
+              "reason": "根据用户补充（使用 SQL 对报名数据去重）：简历原句中有可归属本人且已发生的对应动作。",
+              "profileValue": "暂无简历证据",
+              "evidenceText": "使用 SQL 对报名数据去重",
+              "itemId": "auto-mx1hx4ok-q",
+              "itemQuote": "必须掌握 SQL 联表查询与 SQL 去重",
+              "itemValue": "SQL",
+              "capabilityKey": "sql:dedupe",
+              "capabilityLabel": "SQL 分组去重",
+              "capabilityQuote": "必须掌握 SQL 联表查询与 SQL 去重",
+              "sqlType": "dedupe"
+            },
+            "disposition": "retained",
+            "reasons": [
+              "目标动作、对象和完成状态明确"
+            ],
+            "durationMs": 0.1119579999999587
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 0.2688339999999698
+      },
+      "baselineCorrect": true,
+      "ruleFirstCorrect": true,
+      "ruleFirstModelCorrect": true
+    },
+    {
+      "case": {
+        "id": "shared-sql-dedupe-only-join-supplement",
+        "split": "shared",
+        "direction": "数据分析",
+        "category": "混合上下文",
+        "expected": "reject",
+        "jd": "必须掌握 SQL 联表查询与 SQL 去重",
+        "resultId": "cap:sql:join",
+        "candidate": "使用 SQL 对报名数据去重",
+        "hypothesis": "求职者本人使用 SQL 联表查询",
+        "quote": "使用 SQL 对报名数据去重",
+        "resumeText": "实践经历\n使用 SQL 对报名数据去重",
+        "input": "supplement"
+      },
+      "premise": "以下内容摘自求职者简历：\n使用 SQL 对报名数据去重",
+      "baseline": {
+        "supported": false,
+        "status": "info",
+        "verdict": "证据待核对",
+        "reason": "根据用户补充（使用 SQL 对报名数据去重）：简历提到 SQL，但未体现这项具体任务。",
+        "profileValue": "暂无简历证据",
+        "evidenceText": "使用 SQL 对报名数据去重",
+        "itemId": "auto-mx1hx4ok-r",
+        "itemQuote": "必须掌握 SQL 联表查询与 SQL 去重",
+        "itemValue": "SQL",
+        "capabilityKey": "sql:join",
+        "capabilityLabel": "SQL 多表连接",
+        "capabilityQuote": "必须掌握 SQL 联表查询与 SQL 去重",
+        "sqlType": "join"
+      },
+      "ruleFirst": {
+        "supported": false,
+        "verdict": "无有效证据",
+        "reason": "没有找到有效候选，或所有候选均被明确排除。",
+        "evidenceText": "",
+        "itemId": "auto-mx1hx4ok-t",
+        "itemQuote": "必须掌握 SQL 联表查询与 SQL 去重",
+        "targetText": "SQL 联表查询",
+        "targetSource": "capability:sql:join",
+        "candidates": [],
+        "modelCalls": 0,
+        "durationMs": 0.059041999999976724
+      },
+      "ruleFirstModel": {
+        "supported": false,
+        "verdict": "无有效证据",
+        "reason": "没有找到有效候选，或所有候选均被明确排除。",
+        "evidenceText": "",
+        "itemId": "auto-mx1hx4ok-v",
+        "itemQuote": "必须掌握 SQL 联表查询与 SQL 去重",
+        "targetText": "SQL 联表查询",
+        "targetSource": "capability:sql:join",
+        "candidates": [],
+        "modelCalls": 0,
+        "durationMs": 0.0538330000000542
+      },
+      "baselineCorrect": true,
+      "ruleFirstCorrect": true,
+      "ruleFirstModelCorrect": true
+    },
+    {
+      "case": {
+        "id": "shared-sql-both-join-supplement",
+        "split": "shared",
+        "direction": "数据分析",
+        "category": "混合上下文",
+        "expected": "support",
+        "jd": "必须掌握 SQL 联表查询与 SQL 去重",
+        "resultId": "cap:sql:join",
+        "candidate": "使用 SQL 联表查询活动与报名数据",
+        "resumeText": "实践经历\n使用 SQL 联表查询活动与报名数据\n使用 SQL 对报名数据去重",
+        "hypothesis": "求职者本人使用 SQL 联表查询",
+        "quote": "使用 SQL 联表查询活动与报名数据",
+        "input": "supplement"
+      },
+      "premise": "以下内容摘自求职者简历：\n使用 SQL 联表查询活动与报名数据",
+      "baseline": {
+        "supported": true,
+        "status": "meet",
+        "verdict": "有补充经历",
+        "reason": "根据用户补充（使用 SQL 联表查询活动与报名数据）：简历原句中有可归属本人且已发生的对应动作。",
+        "profileValue": "暂无简历证据",
+        "evidenceText": "使用 SQL 联表查询活动与报名数据",
+        "itemId": "auto-mx1hx4ok-x",
+        "itemQuote": "必须掌握 SQL 联表查询与 SQL 去重",
+        "itemValue": "SQL",
+        "capabilityKey": "sql:join",
+        "capabilityLabel": "SQL 多表连接",
+        "capabilityQuote": "必须掌握 SQL 联表查询与 SQL 去重",
+        "sqlType": "join"
+      },
+      "ruleFirst": {
+        "supported": true,
+        "verdict": "有经历支持",
+        "reason": "保留 1 条有效候选；0 条被排除或待核对。",
+        "evidenceText": "使用 SQL 联表查询活动与报名数据",
+        "itemId": "auto-mx1hx4ok-z",
+        "itemQuote": "必须掌握 SQL 联表查询与 SQL 去重",
+        "targetText": "SQL 联表查询",
+        "targetSource": "capability:sql:join",
+        "candidates": [
+          {
+            "text": "使用 SQL 联表查询活动与报名数据",
+            "claims": [
+              {
+                "clause": "使用 SQL 联表查询活动与报名数据",
+                "start": 7,
+                "end": 9,
+                "actor": "unspecified",
+                "role": "unspecified",
+                "action": "联表",
+                "object": "SQL",
+                "qualifier": "",
+                "conditions": [],
+                "completion": "actual"
+              }
+            ],
+            "rule": {
+              "supported": true,
+              "status": "meet",
+              "verdict": "有补充经历",
+              "reason": "根据用户补充（使用 SQL 联表查询活动与报名数据）：简历原句中有可归属本人且已发生的对应动作。",
+              "profileValue": "暂无简历证据",
+              "evidenceText": "使用 SQL 联表查询活动与报名数据",
+              "itemId": "auto-mx1hx4op-11",
+              "itemQuote": "必须掌握 SQL 联表查询与 SQL 去重",
+              "itemValue": "SQL",
+              "capabilityKey": "sql:join",
+              "capabilityLabel": "SQL 多表连接",
+              "capabilityQuote": "必须掌握 SQL 联表查询与 SQL 去重",
+              "sqlType": "join"
+            },
+            "disposition": "retained",
+            "reasons": [
+              "目标动作、对象和完成状态明确"
+            ],
+            "durationMs": 0.13858300000003965
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 4.645750000000021
+      },
+      "ruleFirstModel": {
+        "supported": true,
+        "verdict": "有经历支持",
+        "reason": "保留 1 条有效候选；0 条被排除或待核对。",
+        "evidenceText": "使用 SQL 联表查询活动与报名数据",
+        "itemId": "auto-mx1hx4op-13",
+        "itemQuote": "必须掌握 SQL 联表查询与 SQL 去重",
+        "targetText": "SQL 联表查询",
+        "targetSource": "capability:sql:join",
+        "candidates": [
+          {
+            "text": "使用 SQL 联表查询活动与报名数据",
+            "claims": [
+              {
+                "clause": "使用 SQL 联表查询活动与报名数据",
+                "start": 7,
+                "end": 9,
+                "actor": "unspecified",
+                "role": "unspecified",
+                "action": "联表",
+                "object": "SQL",
+                "qualifier": "",
+                "conditions": [],
+                "completion": "actual"
+              }
+            ],
+            "rule": {
+              "supported": true,
+              "status": "meet",
+              "verdict": "有补充经历",
+              "reason": "根据用户补充（使用 SQL 联表查询活动与报名数据）：简历原句中有可归属本人且已发生的对应动作。",
+              "profileValue": "暂无简历证据",
+              "evidenceText": "使用 SQL 联表查询活动与报名数据",
+              "itemId": "auto-mx1hx4op-15",
+              "itemQuote": "必须掌握 SQL 联表查询与 SQL 去重",
+              "itemValue": "SQL",
+              "capabilityKey": "sql:join",
+              "capabilityLabel": "SQL 多表连接",
+              "capabilityQuote": "必须掌握 SQL 联表查询与 SQL 去重",
+              "sqlType": "join"
+            },
+            "disposition": "retained",
+            "reasons": [
+              "目标动作、对象和完成状态明确"
+            ],
+            "durationMs": 0.06000000000005912
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 0.1642499999999245
+      },
+      "baselineCorrect": true,
+      "ruleFirstCorrect": true,
+      "ruleFirstModelCorrect": true
+    },
+    {
+      "case": {
+        "id": "shared-sql-both-dedupe-supplement",
+        "split": "shared",
+        "direction": "数据分析",
+        "category": "混合上下文",
+        "expected": "support",
+        "jd": "必须掌握 SQL 联表查询与 SQL 去重",
+        "resultId": "cap:sql:dedupe",
+        "candidate": "使用 SQL 对报名数据去重",
+        "resumeText": "实践经历\n使用 SQL 联表查询活动与报名数据\n使用 SQL 对报名数据去重",
+        "hypothesis": "求职者本人使用 SQL 去重",
+        "quote": "使用 SQL 对报名数据去重",
+        "input": "supplement"
+      },
+      "premise": "以下内容摘自求职者简历：\n使用 SQL 对报名数据去重",
+      "baseline": {
+        "supported": true,
+        "status": "meet",
+        "verdict": "有补充经历",
+        "reason": "根据用户补充（使用 SQL 对报名数据去重）：简历原句中有可归属本人且已发生的对应动作。",
+        "profileValue": "暂无简历证据",
+        "evidenceText": "使用 SQL 对报名数据去重",
+        "itemId": "auto-mx1hx4op-18",
+        "itemQuote": "必须掌握 SQL 联表查询与 SQL 去重",
+        "itemValue": "SQL",
+        "capabilityKey": "sql:dedupe",
+        "capabilityLabel": "SQL 分组去重",
+        "capabilityQuote": "必须掌握 SQL 联表查询与 SQL 去重",
+        "sqlType": "dedupe"
+      },
+      "ruleFirst": {
+        "supported": true,
+        "verdict": "有经历支持",
+        "reason": "保留 1 条有效候选；0 条被排除或待核对。",
+        "evidenceText": "使用 SQL 对报名数据去重",
+        "itemId": "auto-mx1hx4op-1a",
+        "itemQuote": "必须掌握 SQL 联表查询与 SQL 去重",
+        "targetText": "SQL 去重",
+        "targetSource": "capability:sql:dedupe",
+        "candidates": [
+          {
+            "text": "使用 SQL 对报名数据去重",
+            "claims": [
+              {
+                "clause": "使用 SQL 对报名数据去重",
+                "start": 12,
+                "end": 14,
+                "actor": "unspecified",
+                "role": "unspecified",
+                "action": "去重",
+                "object": "SQL",
+                "qualifier": "",
+                "conditions": [],
+                "completion": "actual"
+              }
+            ],
+            "rule": {
+              "supported": true,
+              "status": "meet",
+              "verdict": "有补充经历",
+              "reason": "根据用户补充（使用 SQL 对报名数据去重）：简历原句中有可归属本人且已发生的对应动作。",
+              "profileValue": "暂无简历证据",
+              "evidenceText": "使用 SQL 对报名数据去重",
+              "itemId": "auto-mx1hx4op-1c",
+              "itemQuote": "必须掌握 SQL 联表查询与 SQL 去重",
+              "itemValue": "SQL",
+              "capabilityKey": "sql:dedupe",
+              "capabilityLabel": "SQL 分组去重",
+              "capabilityQuote": "必须掌握 SQL 联表查询与 SQL 去重",
+              "sqlType": "dedupe"
+            },
+            "disposition": "retained",
+            "reasons": [
+              "目标动作、对象和完成状态明确"
+            ],
+            "durationMs": 0.04920800000002146
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 0.11295799999993505
+      },
+      "ruleFirstModel": {
+        "supported": true,
+        "verdict": "有经历支持",
+        "reason": "保留 1 条有效候选；0 条被排除或待核对。",
+        "evidenceText": "使用 SQL 对报名数据去重",
+        "itemId": "auto-mx1hx4op-1e",
+        "itemQuote": "必须掌握 SQL 联表查询与 SQL 去重",
+        "targetText": "SQL 去重",
+        "targetSource": "capability:sql:dedupe",
+        "candidates": [
+          {
+            "text": "使用 SQL 对报名数据去重",
+            "claims": [
+              {
+                "clause": "使用 SQL 对报名数据去重",
+                "start": 12,
+                "end": 14,
+                "actor": "unspecified",
+                "role": "unspecified",
+                "action": "去重",
+                "object": "SQL",
+                "qualifier": "",
+                "conditions": [],
+                "completion": "actual"
+              }
+            ],
+            "rule": {
+              "supported": true,
+              "status": "meet",
+              "verdict": "有补充经历",
+              "reason": "根据用户补充（使用 SQL 对报名数据去重）：简历原句中有可归属本人且已发生的对应动作。",
+              "profileValue": "暂无简历证据",
+              "evidenceText": "使用 SQL 对报名数据去重",
+              "itemId": "auto-mx1hx4op-1g",
+              "itemQuote": "必须掌握 SQL 联表查询与 SQL 去重",
+              "itemValue": "SQL",
+              "capabilityKey": "sql:dedupe",
+              "capabilityLabel": "SQL 分组去重",
+              "capabilityQuote": "必须掌握 SQL 联表查询与 SQL 去重",
+              "sqlType": "dedupe"
+            },
+            "disposition": "retained",
+            "reasons": [
+              "目标动作、对象和完成状态明确"
+            ],
+            "durationMs": 0.04445799999996325
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 0.1037499999999909
+      },
+      "baselineCorrect": true,
+      "ruleFirstCorrect": true,
+      "ruleFirstModelCorrect": true
+    },
+    {
+      "case": {
+        "id": "shared-sql-swapped-join-supplement",
+        "split": "shared",
+        "direction": "数据分析",
+        "category": "混合上下文",
+        "expected": "support",
+        "jd": "必须掌握 SQL 去重与 SQL 联表查询",
+        "resultId": "cap:sql:join",
+        "candidate": "使用 SQL 联表查询活动与报名数据",
+        "hypothesis": "求职者本人使用 SQL 联表查询",
+        "quote": "使用 SQL 联表查询活动与报名数据",
+        "resumeText": "实践经历\n使用 SQL 联表查询活动与报名数据",
+        "input": "supplement"
+      },
+      "premise": "以下内容摘自求职者简历：\n使用 SQL 联表查询活动与报名数据",
+      "baseline": {
+        "supported": true,
+        "status": "meet",
+        "verdict": "有补充经历",
+        "reason": "根据用户补充（使用 SQL 联表查询活动与报名数据）：简历原句中有可归属本人且已发生的对应动作。",
+        "profileValue": "暂无简历证据",
+        "evidenceText": "使用 SQL 联表查询活动与报名数据",
+        "itemId": "auto-mx1hx4op-1h",
+        "itemQuote": "必须掌握 SQL 去重与 SQL 联表查询",
+        "itemValue": "SQL",
+        "capabilityKey": "sql:join",
+        "capabilityLabel": "SQL 多表连接",
+        "capabilityQuote": "必须掌握 SQL 去重与 SQL 联表查询",
+        "sqlType": "join"
+      },
+      "ruleFirst": {
+        "supported": true,
+        "verdict": "有经历支持",
+        "reason": "保留 1 条有效候选；0 条被排除或待核对。",
+        "evidenceText": "使用 SQL 联表查询活动与报名数据",
+        "itemId": "auto-mx1hx4op-1j",
+        "itemQuote": "必须掌握 SQL 去重与 SQL 联表查询",
+        "targetText": "SQL 联表查询",
+        "targetSource": "capability:sql:join",
+        "candidates": [
+          {
+            "text": "使用 SQL 联表查询活动与报名数据",
+            "claims": [
+              {
+                "clause": "使用 SQL 联表查询活动与报名数据",
+                "start": 7,
+                "end": 9,
+                "actor": "unspecified",
+                "role": "unspecified",
+                "action": "联表",
+                "object": "SQL",
+                "qualifier": "",
+                "conditions": [],
+                "completion": "actual"
+              }
+            ],
+            "rule": {
+              "supported": true,
+              "status": "meet",
+              "verdict": "有补充经历",
+              "reason": "根据用户补充（使用 SQL 联表查询活动与报名数据）：简历原句中有可归属本人且已发生的对应动作。",
+              "profileValue": "暂无简历证据",
+              "evidenceText": "使用 SQL 联表查询活动与报名数据",
+              "itemId": "auto-mx1hx4op-1l",
+              "itemQuote": "必须掌握 SQL 去重与 SQL 联表查询",
+              "itemValue": "SQL",
+              "capabilityKey": "sql:join",
+              "capabilityLabel": "SQL 多表连接",
+              "capabilityQuote": "必须掌握 SQL 去重与 SQL 联表查询",
+              "sqlType": "join"
+            },
+            "disposition": "retained",
+            "reasons": [
+              "目标动作、对象和完成状态明确"
+            ],
+            "durationMs": 0.04254200000002584
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 0.10554100000001654
+      },
+      "ruleFirstModel": {
+        "supported": true,
+        "verdict": "有经历支持",
+        "reason": "保留 1 条有效候选；0 条被排除或待核对。",
+        "evidenceText": "使用 SQL 联表查询活动与报名数据",
+        "itemId": "auto-mx1hx4op-1n",
+        "itemQuote": "必须掌握 SQL 去重与 SQL 联表查询",
+        "targetText": "SQL 联表查询",
+        "targetSource": "capability:sql:join",
+        "candidates": [
+          {
+            "text": "使用 SQL 联表查询活动与报名数据",
+            "claims": [
+              {
+                "clause": "使用 SQL 联表查询活动与报名数据",
+                "start": 7,
+                "end": 9,
+                "actor": "unspecified",
+                "role": "unspecified",
+                "action": "联表",
+                "object": "SQL",
+                "qualifier": "",
+                "conditions": [],
+                "completion": "actual"
+              }
+            ],
+            "rule": {
+              "supported": true,
+              "status": "meet",
+              "verdict": "有补充经历",
+              "reason": "根据用户补充（使用 SQL 联表查询活动与报名数据）：简历原句中有可归属本人且已发生的对应动作。",
+              "profileValue": "暂无简历证据",
+              "evidenceText": "使用 SQL 联表查询活动与报名数据",
+              "itemId": "auto-mx1hx4op-1p",
+              "itemQuote": "必须掌握 SQL 去重与 SQL 联表查询",
+              "itemValue": "SQL",
+              "capabilityKey": "sql:join",
+              "capabilityLabel": "SQL 多表连接",
+              "capabilityQuote": "必须掌握 SQL 去重与 SQL 联表查询",
+              "sqlType": "join"
+            },
+            "disposition": "retained",
+            "reasons": [
+              "目标动作、对象和完成状态明确"
+            ],
+            "durationMs": 0.040916000000038366
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 0.09887499999990723
+      },
+      "baselineCorrect": true,
+      "ruleFirstCorrect": true,
+      "ruleFirstModelCorrect": true
+    },
+    {
+      "case": {
+        "id": "shared-sql-swapped-dedupe-supplement",
+        "split": "shared",
+        "direction": "数据分析",
+        "category": "混合上下文",
+        "expected": "support",
+        "jd": "必须掌握 SQL 去重与 SQL 联表查询",
+        "resultId": "cap:sql:dedupe",
+        "candidate": "使用 SQL 对报名数据去重",
+        "hypothesis": "求职者本人使用 SQL 去重",
+        "quote": "使用 SQL 对报名数据去重",
+        "resumeText": "实践经历\n使用 SQL 对报名数据去重",
+        "input": "supplement"
+      },
+      "premise": "以下内容摘自求职者简历：\n使用 SQL 对报名数据去重",
+      "baseline": {
+        "supported": true,
+        "status": "meet",
+        "verdict": "有补充经历",
+        "reason": "根据用户补充（使用 SQL 对报名数据去重）：简历原句中有可归属本人且已发生的对应动作。",
+        "profileValue": "暂无简历证据",
+        "evidenceText": "使用 SQL 对报名数据去重",
+        "itemId": "auto-mx1hx4op-1s",
+        "itemQuote": "必须掌握 SQL 去重与 SQL 联表查询",
+        "itemValue": "SQL",
+        "capabilityKey": "sql:dedupe",
+        "capabilityLabel": "SQL 分组去重",
+        "capabilityQuote": "必须掌握 SQL 去重与 SQL 联表查询",
+        "sqlType": "dedupe"
+      },
+      "ruleFirst": {
+        "supported": true,
+        "verdict": "有经历支持",
+        "reason": "保留 1 条有效候选；0 条被排除或待核对。",
+        "evidenceText": "使用 SQL 对报名数据去重",
+        "itemId": "auto-mx1hx4op-1u",
+        "itemQuote": "必须掌握 SQL 去重与 SQL 联表查询",
+        "targetText": "SQL 去重",
+        "targetSource": "capability:sql:dedupe",
+        "candidates": [
+          {
+            "text": "使用 SQL 对报名数据去重",
+            "claims": [
+              {
+                "clause": "使用 SQL 对报名数据去重",
+                "start": 12,
+                "end": 14,
+                "actor": "unspecified",
+                "role": "unspecified",
+                "action": "去重",
+                "object": "SQL",
+                "qualifier": "",
+                "conditions": [],
+                "completion": "actual"
+              }
+            ],
+            "rule": {
+              "supported": true,
+              "status": "meet",
+              "verdict": "有补充经历",
+              "reason": "根据用户补充（使用 SQL 对报名数据去重）：简历原句中有可归属本人且已发生的对应动作。",
+              "profileValue": "暂无简历证据",
+              "evidenceText": "使用 SQL 对报名数据去重",
+              "itemId": "auto-mx1hx4op-1w",
+              "itemQuote": "必须掌握 SQL 去重与 SQL 联表查询",
+              "itemValue": "SQL",
+              "capabilityKey": "sql:dedupe",
+              "capabilityLabel": "SQL 分组去重",
+              "capabilityQuote": "必须掌握 SQL 去重与 SQL 联表查询",
+              "sqlType": "dedupe"
+            },
+            "disposition": "retained",
+            "reasons": [
+              "目标动作、对象和完成状态明确"
+            ],
+            "durationMs": 0.039292000000045846
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 0.09041700000000219
+      },
+      "ruleFirstModel": {
+        "supported": true,
+        "verdict": "有经历支持",
+        "reason": "保留 1 条有效候选；0 条被排除或待核对。",
+        "evidenceText": "使用 SQL 对报名数据去重",
+        "itemId": "auto-mx1hx4op-1y",
+        "itemQuote": "必须掌握 SQL 去重与 SQL 联表查询",
+        "targetText": "SQL 去重",
+        "targetSource": "capability:sql:dedupe",
+        "candidates": [
+          {
+            "text": "使用 SQL 对报名数据去重",
+            "claims": [
+              {
+                "clause": "使用 SQL 对报名数据去重",
+                "start": 12,
+                "end": 14,
+                "actor": "unspecified",
+                "role": "unspecified",
+                "action": "去重",
+                "object": "SQL",
+                "qualifier": "",
+                "conditions": [],
+                "completion": "actual"
+              }
+            ],
+            "rule": {
+              "supported": true,
+              "status": "meet",
+              "verdict": "有补充经历",
+              "reason": "根据用户补充（使用 SQL 对报名数据去重）：简历原句中有可归属本人且已发生的对应动作。",
+              "profileValue": "暂无简历证据",
+              "evidenceText": "使用 SQL 对报名数据去重",
+              "itemId": "auto-mx1hx4oq-20",
+              "itemQuote": "必须掌握 SQL 去重与 SQL 联表查询",
+              "itemValue": "SQL",
+              "capabilityKey": "sql:dedupe",
+              "capabilityLabel": "SQL 分组去重",
+              "capabilityQuote": "必须掌握 SQL 去重与 SQL 联表查询",
+              "sqlType": "dedupe"
+            },
+            "disposition": "retained",
+            "reasons": [
+              "目标动作、对象和完成状态明确"
+            ],
+            "durationMs": 0.03933300000005602
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 0.08533299999999144
+      },
+      "baselineCorrect": true,
+      "ruleFirstCorrect": true,
+      "ruleFirstModelCorrect": true
+    },
+    {
+      "case": {
+        "id": "shared-product-first-first-supplement",
+        "split": "shared",
+        "direction": "产品",
+        "category": "混合上下文",
+        "expected": "support",
+        "jd": "负责需求优先级排序，并根据用户反馈迭代原型",
+        "resultId": "cap:task:requirement-priority",
+        "candidate": "完成需求优先级排序，明确先做报名修复",
+        "hypothesis": "求职者本人完成需求优先级排序",
+        "quote": "完成需求优先级排序",
+        "resumeText": "实践经历\n完成需求优先级排序，明确先做报名修复",
+        "input": "supplement"
+      },
+      "premise": "以下内容摘自求职者简历：\n完成需求优先级排序，明确先做报名修复",
+      "baseline": {
+        "supported": true,
+        "status": "meet",
+        "verdict": "有补充经历",
+        "reason": "根据用户补充（完成需求优先级排序，明确先做报名修复）：简历原句中有可归属本人且已发生的对应动作。",
+        "profileValue": "暂无简历证据",
+        "evidenceText": "完成需求优先级排序，明确先做报名修复",
+        "itemId": "auto-mx1hx4oq-21",
+        "itemQuote": "负责需求优先级排序，并根据用户反馈迭代原型",
+        "itemValue": "需求排序",
+        "capabilityKey": "task:requirement-priority",
+        "capabilityLabel": "需求排序",
+        "capabilityQuote": "负责需求优先级排序，并根据用户反馈迭代原型",
+        "taskKey": "requirement-priority"
+      },
+      "ruleFirst": {
+        "supported": true,
+        "verdict": "有经历支持",
+        "reason": "保留 1 条有效候选；0 条被排除或待核对。",
+        "evidenceText": "完成需求优先级排序",
+        "itemId": "auto-mx1hx4oq-24",
+        "itemQuote": "负责需求优先级排序，并根据用户反馈迭代原型",
+        "targetText": "需求优先级排序",
+        "targetSource": "capability:task:requirement-priority",
+        "candidates": [
+          {
+            "text": "完成需求优先级排序",
+            "claims": [
+              {
+                "clause": "完成需求优先级排序",
+                "start": 4,
+                "end": 7,
+                "actor": "unspecified",
+                "role": "owner",
+                "action": "优先级",
+                "object": "需求",
+                "qualifier": "",
+                "conditions": [],
+                "completion": "completed"
+              },
+              {
+                "clause": "完成需求优先级排序",
+                "start": 7,
+                "end": 9,
+                "actor": "unspecified",
+                "role": "owner",
+                "action": "排序",
+                "object": "需求",
+                "qualifier": "",
+                "conditions": [],
+                "completion": "completed"
+              }
+            ],
+            "rule": {
+              "supported": true,
+              "status": "meet",
+              "verdict": "有补充经历",
+              "reason": "根据用户补充（完成需求优先级排序）：简历原句中有可归属本人且已发生的对应动作。",
+              "profileValue": "暂无简历证据",
+              "evidenceText": "完成需求优先级排序",
+              "itemId": "auto-mx1hx4oq-27",
+              "itemQuote": "负责需求优先级排序，并根据用户反馈迭代原型",
+              "itemValue": "需求排序",
+              "capabilityKey": "task:requirement-priority",
+              "capabilityLabel": "需求排序",
+              "capabilityQuote": "负责需求优先级排序，并根据用户反馈迭代原型",
+              "taskKey": "requirement-priority"
+            },
+            "disposition": "retained",
+            "reasons": [
+              "目标动作、对象和完成状态明确"
+            ],
+            "durationMs": 0.0637499999999136
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 0.32999999999992724
+      },
+      "ruleFirstModel": {
+        "supported": true,
+        "verdict": "有经历支持",
+        "reason": "保留 1 条有效候选；0 条被排除或待核对。",
+        "evidenceText": "完成需求优先级排序",
+        "itemId": "auto-mx1hx4oq-2a",
+        "itemQuote": "负责需求优先级排序，并根据用户反馈迭代原型",
+        "targetText": "需求优先级排序",
+        "targetSource": "capability:task:requirement-priority",
+        "candidates": [
+          {
+            "text": "完成需求优先级排序",
+            "claims": [
+              {
+                "clause": "完成需求优先级排序",
+                "start": 4,
+                "end": 7,
+                "actor": "unspecified",
+                "role": "owner",
+                "action": "优先级",
+                "object": "需求",
+                "qualifier": "",
+                "conditions": [],
+                "completion": "completed"
+              },
+              {
+                "clause": "完成需求优先级排序",
+                "start": 7,
+                "end": 9,
+                "actor": "unspecified",
+                "role": "owner",
+                "action": "排序",
+                "object": "需求",
+                "qualifier": "",
+                "conditions": [],
+                "completion": "completed"
+              }
+            ],
+            "rule": {
+              "supported": true,
+              "status": "meet",
+              "verdict": "有补充经历",
+              "reason": "根据用户补充（完成需求优先级排序）：简历原句中有可归属本人且已发生的对应动作。",
+              "profileValue": "暂无简历证据",
+              "evidenceText": "完成需求优先级排序",
+              "itemId": "auto-mx1hx4oq-2d",
+              "itemQuote": "负责需求优先级排序，并根据用户反馈迭代原型",
+              "itemValue": "需求排序",
+              "capabilityKey": "task:requirement-priority",
+              "capabilityLabel": "需求排序",
+              "capabilityQuote": "负责需求优先级排序，并根据用户反馈迭代原型",
+              "taskKey": "requirement-priority"
+            },
+            "disposition": "retained",
+            "reasons": [
+              "目标动作、对象和完成状态明确"
+            ],
+            "durationMs": 0.048833000000058746
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 0.14237500000001546
+      },
+      "baselineCorrect": true,
+      "ruleFirstCorrect": true,
+      "ruleFirstModelCorrect": true
+    },
+    {
+      "case": {
+        "id": "shared-product-first-second-supplement",
+        "split": "shared",
+        "direction": "产品",
+        "category": "混合上下文",
+        "expected": "reject",
+        "jd": "负责需求优先级排序，并根据用户反馈迭代原型",
+        "resultId": "cap:task:prototype-iteration",
+        "candidate": "完成需求优先级排序，明确先做报名修复",
+        "hypothesis": "求职者本人迭代原型",
+        "quote": "完成需求优先级排序",
+        "resumeText": "实践经历\n完成需求优先级排序，明确先做报名修复",
+        "input": "supplement"
+      },
+      "premise": "以下内容摘自求职者简历：\n完成需求优先级排序，明确先做报名修复",
+      "baseline": {
+        "supported": false,
+        "status": "info",
+        "verdict": "证据待核对",
+        "reason": "根据用户补充（完成需求优先级排序，明确先做报名修复）：还没有形成可核对的具体经历。",
+        "profileValue": "暂无简历证据",
+        "evidenceText": "完成需求优先级排序，明确先做报名修复",
+        "itemId": "auto-mx1hx4or-2h",
+        "itemQuote": "负责需求优先级排序，并根据用户反馈迭代原型",
+        "itemValue": "根据反馈迭代原型",
+        "capabilityKey": "task:prototype-iteration",
+        "capabilityLabel": "根据反馈迭代原型",
+        "capabilityQuote": "负责需求优先级排序，并根据用户反馈迭代原型",
+        "taskKey": "prototype-iteration"
+      },
+      "ruleFirst": {
+        "supported": false,
+        "verdict": "无有效证据",
+        "reason": "没有找到有效候选，或所有候选均被明确排除。",
+        "evidenceText": "",
+        "itemId": "auto-mx1hx4or-2k",
+        "itemQuote": "负责需求优先级排序，并根据用户反馈迭代原型",
+        "targetText": "根据用户反馈迭代原型",
+        "targetSource": "capability:task:prototype-iteration",
+        "candidates": [],
+        "modelCalls": 0,
+        "durationMs": 0.11083300000007057
+      },
+      "ruleFirstModel": {
+        "supported": false,
+        "verdict": "无有效证据",
+        "reason": "没有找到有效候选，或所有候选均被明确排除。",
+        "evidenceText": "",
+        "itemId": "auto-mx1hx4or-2n",
+        "itemQuote": "负责需求优先级排序，并根据用户反馈迭代原型",
+        "targetText": "根据用户反馈迭代原型",
+        "targetSource": "capability:task:prototype-iteration",
+        "candidates": [],
+        "modelCalls": 0,
+        "durationMs": 0.059959000000048945
+      },
+      "baselineCorrect": true,
+      "ruleFirstCorrect": true,
+      "ruleFirstModelCorrect": true
+    },
+    {
+      "case": {
+        "id": "shared-product-second-second-supplement",
+        "split": "shared",
+        "direction": "产品",
+        "category": "混合上下文",
+        "expected": "support",
+        "jd": "负责需求优先级排序，并根据用户反馈迭代原型",
+        "resultId": "cap:task:prototype-iteration",
+        "candidate": "根据用户反馈调整原型登录提示",
+        "hypothesis": "求职者本人调整原型",
+        "quote": "根据用户反馈调整原型登录提示",
+        "resumeText": "实践经历\n根据用户反馈调整原型登录提示",
+        "input": "supplement"
+      },
+      "premise": "以下内容摘自求职者简历：\n根据用户反馈调整原型登录提示",
+      "baseline": {
+        "supported": true,
+        "status": "meet",
+        "verdict": "有补充经历",
+        "reason": "根据用户补充（根据用户反馈调整原型登录提示）：简历原句中有可归属本人且已发生的对应动作。",
+        "profileValue": "暂无简历证据",
+        "evidenceText": "根据用户反馈调整原型登录提示",
+        "itemId": "auto-mx1hx4or-2q",
+        "itemQuote": "负责需求优先级排序，并根据用户反馈迭代原型",
+        "itemValue": "根据反馈迭代原型",
+        "capabilityKey": "task:prototype-iteration",
+        "capabilityLabel": "根据反馈迭代原型",
+        "capabilityQuote": "负责需求优先级排序，并根据用户反馈迭代原型",
+        "taskKey": "prototype-iteration"
+      },
+      "ruleFirst": {
+        "supported": true,
+        "verdict": "有经历支持",
+        "reason": "保留 1 条有效候选；0 条被排除或待核对。",
+        "evidenceText": "根据用户反馈调整原型登录提示",
+        "itemId": "auto-mx1hx4or-2t",
+        "itemQuote": "负责需求优先级排序，并根据用户反馈迭代原型",
+        "targetText": "根据用户反馈迭代原型",
+        "targetSource": "capability:task:prototype-iteration",
+        "candidates": [
+          {
+            "text": "根据用户反馈调整原型登录提示",
+            "claims": [
+              {
+                "clause": "根据用户反馈调整原型登录提示",
+                "start": 6,
+                "end": 8,
+                "actor": "unspecified",
+                "role": "unspecified",
+                "action": "调整",
+                "object": "原型",
+                "qualifier": "",
+                "conditions": [
+                  {
+                    "label": "用户反馈或用户研究",
+                    "status": "met"
+                  }
+                ],
+                "completion": "actual"
+              }
+            ],
+            "rule": {
+              "supported": true,
+              "status": "meet",
+              "verdict": "有补充经历",
+              "reason": "根据用户补充（根据用户反馈调整原型登录提示）：简历原句中有可归属本人且已发生的对应动作。",
+              "profileValue": "暂无简历证据",
+              "evidenceText": "根据用户反馈调整原型登录提示",
+              "itemId": "auto-mx1hx4or-2w",
+              "itemQuote": "负责需求优先级排序，并根据用户反馈迭代原型",
+              "itemValue": "根据反馈迭代原型",
+              "capabilityKey": "task:prototype-iteration",
+              "capabilityLabel": "根据反馈迭代原型",
+              "capabilityQuote": "负责需求优先级排序，并根据用户反馈迭代原型",
+              "taskKey": "prototype-iteration"
+            },
+            "disposition": "retained",
+            "reasons": [
+              "目标动作、对象和完成状态明确"
+            ],
+            "durationMs": 0.04654199999993125
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 0.13979199999994307
+      },
+      "ruleFirstModel": {
+        "supported": true,
+        "verdict": "有经历支持",
+        "reason": "保留 1 条有效候选；0 条被排除或待核对。",
+        "evidenceText": "根据用户反馈调整原型登录提示",
+        "itemId": "auto-mx1hx4or-2z",
+        "itemQuote": "负责需求优先级排序，并根据用户反馈迭代原型",
+        "targetText": "根据用户反馈迭代原型",
+        "targetSource": "capability:task:prototype-iteration",
+        "candidates": [
+          {
+            "text": "根据用户反馈调整原型登录提示",
+            "claims": [
+              {
+                "clause": "根据用户反馈调整原型登录提示",
+                "start": 6,
+                "end": 8,
+                "actor": "unspecified",
+                "role": "unspecified",
+                "action": "调整",
+                "object": "原型",
+                "qualifier": "",
+                "conditions": [
+                  {
+                    "label": "用户反馈或用户研究",
+                    "status": "met"
+                  }
+                ],
+                "completion": "actual"
+              }
+            ],
+            "rule": {
+              "supported": true,
+              "status": "meet",
+              "verdict": "有补充经历",
+              "reason": "根据用户补充（根据用户反馈调整原型登录提示）：简历原句中有可归属本人且已发生的对应动作。",
+              "profileValue": "暂无简历证据",
+              "evidenceText": "根据用户反馈调整原型登录提示",
+              "itemId": "auto-mx1hx4or-32",
+              "itemQuote": "负责需求优先级排序，并根据用户反馈迭代原型",
+              "itemValue": "根据反馈迭代原型",
+              "capabilityKey": "task:prototype-iteration",
+              "capabilityLabel": "根据反馈迭代原型",
+              "capabilityQuote": "负责需求优先级排序，并根据用户反馈迭代原型",
+              "taskKey": "prototype-iteration"
+            },
+            "disposition": "retained",
+            "reasons": [
+              "目标动作、对象和完成状态明确"
+            ],
+            "durationMs": 0.04399999999998272
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 0.12141699999995126
+      },
+      "baselineCorrect": true,
+      "ruleFirstCorrect": true,
+      "ruleFirstModelCorrect": true
+    },
+    {
+      "case": {
+        "id": "shared-product-second-first-supplement",
+        "split": "shared",
+        "direction": "产品",
+        "category": "混合上下文",
+        "expected": "reject",
+        "jd": "负责需求优先级排序，并根据用户反馈迭代原型",
+        "resultId": "cap:task:requirement-priority",
+        "candidate": "根据用户反馈调整原型登录提示",
+        "hypothesis": "求职者本人完成需求优先级排序",
+        "quote": "根据用户反馈调整原型登录提示",
+        "resumeText": "实践经历\n根据用户反馈调整原型登录提示",
+        "input": "supplement"
+      },
+      "premise": "以下内容摘自求职者简历：\n根据用户反馈调整原型登录提示",
+      "baseline": {
+        "supported": false,
+        "status": "info",
+        "verdict": "证据待核对",
+        "reason": "根据用户补充（根据用户反馈调整原型登录提示）：还没有形成可核对的具体经历。",
+        "profileValue": "暂无简历证据",
+        "evidenceText": "根据用户反馈调整原型登录提示",
+        "itemId": "auto-mx1hx4or-34",
+        "itemQuote": "负责需求优先级排序，并根据用户反馈迭代原型",
+        "itemValue": "需求排序",
+        "capabilityKey": "task:requirement-priority",
+        "capabilityLabel": "需求排序",
+        "capabilityQuote": "负责需求优先级排序，并根据用户反馈迭代原型",
+        "taskKey": "requirement-priority"
+      },
+      "ruleFirst": {
+        "supported": false,
+        "verdict": "无有效证据",
+        "reason": "没有找到有效候选，或所有候选均被明确排除。",
+        "evidenceText": "",
+        "itemId": "auto-mx1hx4or-37",
+        "itemQuote": "负责需求优先级排序，并根据用户反馈迭代原型",
+        "targetText": "需求优先级排序",
+        "targetSource": "capability:task:requirement-priority",
+        "candidates": [],
+        "modelCalls": 0,
+        "durationMs": 0.038041000000021086
+      },
+      "ruleFirstModel": {
+        "supported": false,
+        "verdict": "无有效证据",
+        "reason": "没有找到有效候选，或所有候选均被明确排除。",
+        "evidenceText": "",
+        "itemId": "auto-mx1hx4or-3a",
+        "itemQuote": "负责需求优先级排序，并根据用户反馈迭代原型",
+        "targetText": "需求优先级排序",
+        "targetSource": "capability:task:requirement-priority",
+        "candidates": [],
+        "modelCalls": 0,
+        "durationMs": 0.036417000000028565
+      },
+      "baselineCorrect": true,
+      "ruleFirstCorrect": true,
+      "ruleFirstModelCorrect": true
+    },
+    {
+      "case": {
+        "id": "shared-visual-first-first-supplement",
+        "split": "shared",
+        "direction": "视觉设计",
+        "category": "混合上下文",
+        "expected": "support",
+        "jd": "负责移动端信息层级设计，并根据用户反馈迭代原型",
+        "resultId": "cap:task:mobile-hierarchy",
+        "candidate": "优化手机端活动页的信息层级",
+        "hypothesis": "求职者本人优化移动端信息层级",
+        "quote": "优化手机端活动页的信息层级",
+        "resumeText": "实践经历\n优化手机端活动页的信息层级",
+        "input": "supplement"
+      },
+      "premise": "以下内容摘自求职者简历：\n优化手机端活动页的信息层级",
+      "baseline": {
+        "supported": true,
+        "status": "meet",
+        "verdict": "有补充经历",
+        "reason": "根据用户补充（优化手机端活动页的信息层级）：简历原句中有可归属本人且已发生的对应动作。",
+        "profileValue": "暂无简历证据",
+        "evidenceText": "优化手机端活动页的信息层级",
+        "itemId": "auto-mx1hx4or-3e",
+        "itemQuote": "负责移动端信息层级设计，并根据用户反馈迭代原型",
+        "itemValue": "移动端信息层级设计",
+        "capabilityKey": "task:mobile-hierarchy",
+        "capabilityLabel": "移动端信息层级设计",
+        "capabilityQuote": "负责移动端信息层级设计，并根据用户反馈迭代原型",
+        "taskKey": "mobile-hierarchy"
+      },
+      "ruleFirst": {
+        "supported": true,
+        "verdict": "有经历支持",
+        "reason": "保留 1 条有效候选；0 条被排除或待核对。",
+        "evidenceText": "优化手机端活动页的信息层级",
+        "itemId": "auto-mx1hx4or-3h",
+        "itemQuote": "负责移动端信息层级设计，并根据用户反馈迭代原型",
+        "targetText": "移动端信息层级设计",
+        "targetSource": "capability:mobile-hierarchy+item",
+        "candidates": [
+          {
+            "text": "优化手机端活动页的信息层级",
+            "claims": [
+              {
+                "clause": "优化手机端活动页的信息层级",
+                "start": 0,
+                "end": 2,
+                "actor": "unspecified",
+                "role": "unspecified",
+                "action": "优化",
+                "object": "信息层级",
+                "qualifier": "手机端",
+                "conditions": [
+                  {
+                    "label": "移动端",
+                    "status": "met"
+                  }
+                ],
+                "completion": "actual"
+              }
+            ],
+            "rule": {
+              "supported": true,
+              "status": "meet",
+              "verdict": "有补充经历",
+              "reason": "根据用户补充（优化手机端活动页的信息层级）：简历原句中有可归属本人且已发生的对应动作。",
+              "profileValue": "暂无简历证据",
+              "evidenceText": "优化手机端活动页的信息层级",
+              "itemId": "auto-mx1hx4os-3k",
+              "itemQuote": "负责移动端信息层级设计，并根据用户反馈迭代原型",
+              "itemValue": "移动端信息层级设计",
+              "capabilityKey": "task:mobile-hierarchy",
+              "capabilityLabel": "移动端信息层级设计",
+              "capabilityQuote": "负责移动端信息层级设计，并根据用户反馈迭代原型",
+              "taskKey": "mobile-hierarchy"
+            },
+            "disposition": "retained",
+            "reasons": [
+              "目标动作、对象和完成状态明确"
+            ],
+            "durationMs": 0.04704100000003564
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 0.2380000000000564
+      },
+      "ruleFirstModel": {
+        "supported": true,
+        "verdict": "有经历支持",
+        "reason": "保留 1 条有效候选；0 条被排除或待核对。",
+        "evidenceText": "优化手机端活动页的信息层级",
+        "itemId": "auto-mx1hx4os-3n",
+        "itemQuote": "负责移动端信息层级设计，并根据用户反馈迭代原型",
+        "targetText": "移动端信息层级设计",
+        "targetSource": "capability:mobile-hierarchy+item",
+        "candidates": [
+          {
+            "text": "优化手机端活动页的信息层级",
+            "claims": [
+              {
+                "clause": "优化手机端活动页的信息层级",
+                "start": 0,
+                "end": 2,
+                "actor": "unspecified",
+                "role": "unspecified",
+                "action": "优化",
+                "object": "信息层级",
+                "qualifier": "手机端",
+                "conditions": [
+                  {
+                    "label": "移动端",
+                    "status": "met"
+                  }
+                ],
+                "completion": "actual"
+              }
+            ],
+            "rule": {
+              "supported": true,
+              "status": "meet",
+              "verdict": "有补充经历",
+              "reason": "根据用户补充（优化手机端活动页的信息层级）：简历原句中有可归属本人且已发生的对应动作。",
+              "profileValue": "暂无简历证据",
+              "evidenceText": "优化手机端活动页的信息层级",
+              "itemId": "auto-mx1hx4os-3q",
+              "itemQuote": "负责移动端信息层级设计，并根据用户反馈迭代原型",
+              "itemValue": "移动端信息层级设计",
+              "capabilityKey": "task:mobile-hierarchy",
+              "capabilityLabel": "移动端信息层级设计",
+              "capabilityQuote": "负责移动端信息层级设计，并根据用户反馈迭代原型",
+              "taskKey": "mobile-hierarchy"
+            },
+            "disposition": "retained",
+            "reasons": [
+              "目标动作、对象和完成状态明确"
+            ],
+            "durationMs": 0.04512499999998454
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 0.12083400000005895
+      },
+      "baselineCorrect": true,
+      "ruleFirstCorrect": true,
+      "ruleFirstModelCorrect": true
+    },
+    {
+      "case": {
+        "id": "shared-visual-first-second-supplement",
+        "split": "shared",
+        "direction": "视觉设计",
+        "category": "混合上下文",
+        "expected": "reject",
+        "jd": "负责移动端信息层级设计，并根据用户反馈迭代原型",
+        "resultId": "cap:task:prototype-iteration",
+        "candidate": "优化手机端活动页的信息层级",
+        "hypothesis": "求职者本人迭代原型",
+        "quote": "优化手机端活动页的信息层级",
+        "resumeText": "实践经历\n优化手机端活动页的信息层级",
+        "input": "supplement"
+      },
+      "premise": "以下内容摘自求职者简历：\n优化手机端活动页的信息层级",
+      "baseline": {
+        "supported": false,
+        "status": "info",
+        "verdict": "证据待核对",
+        "reason": "根据用户补充（优化手机端活动页的信息层级）：还没有形成可核对的具体经历。",
+        "profileValue": "暂无简历证据",
+        "evidenceText": "优化手机端活动页的信息层级",
+        "itemId": "auto-mx1hx4os-3s",
+        "itemQuote": "负责移动端信息层级设计，并根据用户反馈迭代原型",
+        "itemValue": "根据反馈迭代原型",
+        "capabilityKey": "task:prototype-iteration",
+        "capabilityLabel": "根据反馈迭代原型",
+        "capabilityQuote": "负责移动端信息层级设计，并根据用户反馈迭代原型",
+        "taskKey": "prototype-iteration"
+      },
+      "ruleFirst": {
+        "supported": false,
+        "verdict": "无有效证据",
+        "reason": "没有找到有效候选，或所有候选均被明确排除。",
+        "evidenceText": "",
+        "itemId": "auto-mx1hx4os-3v",
+        "itemQuote": "负责移动端信息层级设计，并根据用户反馈迭代原型",
+        "targetText": "根据用户反馈迭代原型",
+        "targetSource": "capability:task:prototype-iteration",
+        "candidates": [
+          {
+            "text": "优化手机端活动页的信息层级",
+            "claims": [
+              {
+                "clause": "优化手机端活动页的信息层级",
+                "start": 0,
+                "end": 2,
+                "actor": "unspecified",
+                "role": "unspecified",
+                "action": "优化",
+                "object": "",
+                "qualifier": "",
+                "conditions": [
+                  {
+                    "label": "用户反馈或用户研究",
+                    "status": "missing"
+                  }
+                ],
+                "completion": "actual"
+              }
+            ],
+            "rule": {
+              "supported": false,
+              "status": "info",
+              "verdict": "证据待核对",
+              "reason": "根据用户补充（优化手机端活动页的信息层级）：还没有形成可核对的具体经历。",
+              "profileValue": "暂无简历证据",
+              "evidenceText": "优化手机端活动页的信息层级",
+              "itemId": "auto-mx1hx4os-3y",
+              "itemQuote": "负责移动端信息层级设计，并根据用户反馈迭代原型",
+              "itemValue": "根据反馈迭代原型",
+              "capabilityKey": "task:prototype-iteration",
+              "capabilityLabel": "根据反馈迭代原型",
+              "capabilityQuote": "负责移动端信息层级设计，并根据用户反馈迭代原型",
+              "taskKey": "prototype-iteration"
+            },
+            "disposition": "excluded",
+            "reasons": [
+              "目标动作缺少岗位要求的对象"
+            ],
+            "durationMs": 0.0428749999999809
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 0.09183299999995143
+      },
+      "ruleFirstModel": {
+        "supported": false,
+        "verdict": "无有效证据",
+        "reason": "没有找到有效候选，或所有候选均被明确排除。",
+        "evidenceText": "",
+        "itemId": "auto-mx1hx4os-41",
+        "itemQuote": "负责移动端信息层级设计，并根据用户反馈迭代原型",
+        "targetText": "根据用户反馈迭代原型",
+        "targetSource": "capability:task:prototype-iteration",
+        "candidates": [
+          {
+            "text": "优化手机端活动页的信息层级",
+            "claims": [
+              {
+                "clause": "优化手机端活动页的信息层级",
+                "start": 0,
+                "end": 2,
+                "actor": "unspecified",
+                "role": "unspecified",
+                "action": "优化",
+                "object": "",
+                "qualifier": "",
+                "conditions": [
+                  {
+                    "label": "用户反馈或用户研究",
+                    "status": "missing"
+                  }
+                ],
+                "completion": "actual"
+              }
+            ],
+            "rule": {
+              "supported": false,
+              "status": "info",
+              "verdict": "证据待核对",
+              "reason": "根据用户补充（优化手机端活动页的信息层级）：还没有形成可核对的具体经历。",
+              "profileValue": "暂无简历证据",
+              "evidenceText": "优化手机端活动页的信息层级",
+              "itemId": "auto-mx1hx4os-44",
+              "itemQuote": "负责移动端信息层级设计，并根据用户反馈迭代原型",
+              "itemValue": "根据反馈迭代原型",
+              "capabilityKey": "task:prototype-iteration",
+              "capabilityLabel": "根据反馈迭代原型",
+              "capabilityQuote": "负责移动端信息层级设计，并根据用户反馈迭代原型",
+              "taskKey": "prototype-iteration"
+            },
+            "disposition": "excluded",
+            "reasons": [
+              "目标动作缺少岗位要求的对象"
+            ],
+            "durationMs": 0.034708999999907064
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 0.08299999999996999
+      },
+      "baselineCorrect": true,
+      "ruleFirstCorrect": true,
+      "ruleFirstModelCorrect": true
+    },
+    {
+      "case": {
+        "id": "shared-visual-second-second-supplement",
+        "split": "shared",
+        "direction": "视觉设计",
+        "category": "混合上下文",
+        "expected": "support",
+        "jd": "负责移动端信息层级设计，并根据用户反馈迭代原型",
+        "resultId": "cap:task:prototype-iteration",
+        "candidate": "根据用户反馈调整原型登录提示",
+        "hypothesis": "求职者本人调整原型",
+        "quote": "根据用户反馈调整原型登录提示",
+        "resumeText": "实践经历\n根据用户反馈调整原型登录提示",
+        "input": "supplement"
+      },
+      "premise": "以下内容摘自求职者简历：\n根据用户反馈调整原型登录提示",
+      "baseline": {
+        "supported": true,
+        "status": "meet",
+        "verdict": "有补充经历",
+        "reason": "根据用户补充（根据用户反馈调整原型登录提示）：简历原句中有可归属本人且已发生的对应动作。",
+        "profileValue": "暂无简历证据",
+        "evidenceText": "根据用户反馈调整原型登录提示",
+        "itemId": "auto-mx1hx4os-47",
+        "itemQuote": "负责移动端信息层级设计，并根据用户反馈迭代原型",
+        "itemValue": "根据反馈迭代原型",
+        "capabilityKey": "task:prototype-iteration",
+        "capabilityLabel": "根据反馈迭代原型",
+        "capabilityQuote": "负责移动端信息层级设计，并根据用户反馈迭代原型",
+        "taskKey": "prototype-iteration"
+      },
+      "ruleFirst": {
+        "supported": true,
+        "verdict": "有经历支持",
+        "reason": "保留 1 条有效候选；0 条被排除或待核对。",
+        "evidenceText": "根据用户反馈调整原型登录提示",
+        "itemId": "auto-mx1hx4os-4a",
+        "itemQuote": "负责移动端信息层级设计，并根据用户反馈迭代原型",
+        "targetText": "根据用户反馈迭代原型",
+        "targetSource": "capability:task:prototype-iteration",
+        "candidates": [
+          {
+            "text": "根据用户反馈调整原型登录提示",
+            "claims": [
+              {
+                "clause": "根据用户反馈调整原型登录提示",
+                "start": 6,
+                "end": 8,
+                "actor": "unspecified",
+                "role": "unspecified",
+                "action": "调整",
+                "object": "原型",
+                "qualifier": "",
+                "conditions": [
+                  {
+                    "label": "用户反馈或用户研究",
+                    "status": "met"
+                  }
+                ],
+                "completion": "actual"
+              }
+            ],
+            "rule": {
+              "supported": true,
+              "status": "meet",
+              "verdict": "有补充经历",
+              "reason": "根据用户补充（根据用户反馈调整原型登录提示）：简历原句中有可归属本人且已发生的对应动作。",
+              "profileValue": "暂无简历证据",
+              "evidenceText": "根据用户反馈调整原型登录提示",
+              "itemId": "auto-mx1hx4os-4d",
+              "itemQuote": "负责移动端信息层级设计，并根据用户反馈迭代原型",
+              "itemValue": "根据反馈迭代原型",
+              "capabilityKey": "task:prototype-iteration",
+              "capabilityLabel": "根据反馈迭代原型",
+              "capabilityQuote": "负责移动端信息层级设计，并根据用户反馈迭代原型",
+              "taskKey": "prototype-iteration"
+            },
+            "disposition": "retained",
+            "reasons": [
+              "目标动作、对象和完成状态明确"
+            ],
+            "durationMs": 0.04179199999998673
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 0.09241700000006858
+      },
+      "ruleFirstModel": {
+        "supported": true,
+        "verdict": "有经历支持",
+        "reason": "保留 1 条有效候选；0 条被排除或待核对。",
+        "evidenceText": "根据用户反馈调整原型登录提示",
+        "itemId": "auto-mx1hx4os-4g",
+        "itemQuote": "负责移动端信息层级设计，并根据用户反馈迭代原型",
+        "targetText": "根据用户反馈迭代原型",
+        "targetSource": "capability:task:prototype-iteration",
+        "candidates": [
+          {
+            "text": "根据用户反馈调整原型登录提示",
+            "claims": [
+              {
+                "clause": "根据用户反馈调整原型登录提示",
+                "start": 6,
+                "end": 8,
+                "actor": "unspecified",
+                "role": "unspecified",
+                "action": "调整",
+                "object": "原型",
+                "qualifier": "",
+                "conditions": [
+                  {
+                    "label": "用户反馈或用户研究",
+                    "status": "met"
+                  }
+                ],
+                "completion": "actual"
+              }
+            ],
+            "rule": {
+              "supported": true,
+              "status": "meet",
+              "verdict": "有补充经历",
+              "reason": "根据用户补充（根据用户反馈调整原型登录提示）：简历原句中有可归属本人且已发生的对应动作。",
+              "profileValue": "暂无简历证据",
+              "evidenceText": "根据用户反馈调整原型登录提示",
+              "itemId": "auto-mx1hx4os-4j",
+              "itemQuote": "负责移动端信息层级设计，并根据用户反馈迭代原型",
+              "itemValue": "根据反馈迭代原型",
+              "capabilityKey": "task:prototype-iteration",
+              "capabilityLabel": "根据反馈迭代原型",
+              "capabilityQuote": "负责移动端信息层级设计，并根据用户反馈迭代原型",
+              "taskKey": "prototype-iteration"
+            },
+            "disposition": "retained",
+            "reasons": [
+              "目标动作、对象和完成状态明确"
+            ],
+            "durationMs": 0.03920800000003055
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 0.08945800000003601
+      },
+      "baselineCorrect": true,
+      "ruleFirstCorrect": true,
+      "ruleFirstModelCorrect": true
+    },
+    {
+      "case": {
+        "id": "shared-visual-second-first-supplement",
+        "split": "shared",
+        "direction": "视觉设计",
+        "category": "混合上下文",
+        "expected": "reject",
+        "jd": "负责移动端信息层级设计，并根据用户反馈迭代原型",
+        "resultId": "cap:task:mobile-hierarchy",
+        "candidate": "根据用户反馈调整原型登录提示",
+        "hypothesis": "求职者本人优化移动端信息层级",
+        "quote": "根据用户反馈调整原型登录提示",
+        "resumeText": "实践经历\n根据用户反馈调整原型登录提示",
+        "input": "supplement"
+      },
+      "premise": "以下内容摘自求职者简历：\n根据用户反馈调整原型登录提示",
+      "baseline": {
+        "supported": false,
+        "status": "info",
+        "verdict": "证据待核对",
+        "reason": "根据用户补充（根据用户反馈调整原型登录提示）：还没有形成可核对的具体经历。",
+        "profileValue": "暂无简历证据",
+        "evidenceText": "根据用户反馈调整原型登录提示",
+        "itemId": "auto-mx1hx4os-4n",
+        "itemQuote": "负责移动端信息层级设计，并根据用户反馈迭代原型",
+        "itemValue": "移动端信息层级设计",
+        "capabilityKey": "task:mobile-hierarchy",
+        "capabilityLabel": "移动端信息层级设计",
+        "capabilityQuote": "负责移动端信息层级设计，并根据用户反馈迭代原型",
+        "taskKey": "mobile-hierarchy"
+      },
+      "ruleFirst": {
+        "supported": false,
+        "verdict": "无有效证据",
+        "reason": "没有找到有效候选，或所有候选均被明确排除。",
+        "evidenceText": "",
+        "itemId": "auto-mx1hx4os-4q",
+        "itemQuote": "负责移动端信息层级设计，并根据用户反馈迭代原型",
+        "targetText": "移动端信息层级设计",
+        "targetSource": "capability:mobile-hierarchy+item",
+        "candidates": [
+          {
+            "text": "根据用户反馈调整原型登录提示",
+            "claims": [
+              {
+                "clause": "根据用户反馈调整原型登录提示",
+                "start": 6,
+                "end": 8,
+                "actor": "unspecified",
+                "role": "unspecified",
+                "action": "调整",
+                "object": "",
+                "qualifier": "",
+                "conditions": [
+                  {
+                    "label": "移动端",
+                    "status": "missing"
+                  }
+                ],
+                "completion": "actual"
+              }
+            ],
+            "rule": {
+              "supported": false,
+              "status": "info",
+              "verdict": "证据待核对",
+              "reason": "根据用户补充（根据用户反馈调整原型登录提示）：还没有形成可核对的具体经历。",
+              "profileValue": "暂无简历证据",
+              "evidenceText": "根据用户反馈调整原型登录提示",
+              "itemId": "auto-mx1hx4os-4t",
+              "itemQuote": "负责移动端信息层级设计，并根据用户反馈迭代原型",
+              "itemValue": "移动端信息层级设计",
+              "capabilityKey": "task:mobile-hierarchy",
+              "capabilityLabel": "移动端信息层级设计",
+              "capabilityQuote": "负责移动端信息层级设计，并根据用户反馈迭代原型",
+              "taskKey": "mobile-hierarchy"
+            },
+            "disposition": "excluded",
+            "reasons": [
+              "目标动作缺少岗位要求的对象"
+            ],
+            "durationMs": 0.03508400000009715
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 0.09199999999998454
+      },
+      "ruleFirstModel": {
+        "supported": false,
+        "verdict": "无有效证据",
+        "reason": "没有找到有效候选，或所有候选均被明确排除。",
+        "evidenceText": "",
+        "itemId": "auto-mx1hx4os-4w",
+        "itemQuote": "负责移动端信息层级设计，并根据用户反馈迭代原型",
+        "targetText": "移动端信息层级设计",
+        "targetSource": "capability:mobile-hierarchy+item",
+        "candidates": [
+          {
+            "text": "根据用户反馈调整原型登录提示",
+            "claims": [
+              {
+                "clause": "根据用户反馈调整原型登录提示",
+                "start": 6,
+                "end": 8,
+                "actor": "unspecified",
+                "role": "unspecified",
+                "action": "调整",
+                "object": "",
+                "qualifier": "",
+                "conditions": [
+                  {
+                    "label": "移动端",
+                    "status": "missing"
+                  }
+                ],
+                "completion": "actual"
+              }
+            ],
+            "rule": {
+              "supported": false,
+              "status": "info",
+              "verdict": "证据待核对",
+              "reason": "根据用户补充（根据用户反馈调整原型登录提示）：还没有形成可核对的具体经历。",
+              "profileValue": "暂无简历证据",
+              "evidenceText": "根据用户反馈调整原型登录提示",
+              "itemId": "auto-mx1hx4os-4z",
+              "itemQuote": "负责移动端信息层级设计，并根据用户反馈迭代原型",
+              "itemValue": "移动端信息层级设计",
+              "capabilityKey": "task:mobile-hierarchy",
+              "capabilityLabel": "移动端信息层级设计",
+              "capabilityQuote": "负责移动端信息层级设计，并根据用户反馈迭代原型",
+              "taskKey": "mobile-hierarchy"
+            },
+            "disposition": "excluded",
+            "reasons": [
+              "目标动作缺少岗位要求的对象"
+            ],
+            "durationMs": 0.03475000000003092
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 0.08862499999997908
+      },
+      "baselineCorrect": true,
+      "ruleFirstCorrect": true,
+      "ruleFirstModelCorrect": true
+    },
+    {
+      "case": {
+        "id": "shared-electronic-first-first-supplement",
+        "split": "shared",
+        "direction": "电子信息",
+        "category": "混合上下文",
+        "expected": "support",
+        "jd": "负责传感器联调与调试，并搭建业务指标体系",
+        "resultId": "cap:task:sensor-debug",
+        "candidate": "完成传感器调试并恢复通信",
+        "hypothesis": "求职者本人完成传感器调试",
+        "quote": "完成传感器调试并恢复通信",
+        "resumeText": "实践经历\n完成传感器调试并恢复通信",
+        "input": "supplement"
+      },
+      "premise": "以下内容摘自求职者简历：\n完成传感器调试并恢复通信",
+      "baseline": {
+        "supported": true,
+        "status": "meet",
+        "verdict": "有补充经历",
+        "reason": "根据用户补充（完成传感器调试并恢复通信）：简历原句中有可归属本人且已发生的对应动作。",
+        "profileValue": "暂无简历证据",
+        "evidenceText": "完成传感器调试并恢复通信",
+        "itemId": "auto-mx1hx4ot-52",
+        "itemQuote": "负责传感器联调与调试，并搭建业务指标体系",
+        "itemValue": "传感器联调",
+        "capabilityKey": "task:sensor-debug",
+        "capabilityLabel": "传感器联调",
+        "capabilityQuote": "负责传感器联调与调试，并搭建业务指标体系",
+        "taskKey": "sensor-debug"
+      },
+      "ruleFirst": {
+        "supported": true,
+        "verdict": "有经历支持",
+        "reason": "保留 1 条有效候选；0 条被排除或待核对。",
+        "evidenceText": "完成传感器调试并恢复通信",
+        "itemId": "auto-mx1hx4ot-56",
+        "itemQuote": "负责传感器联调与调试，并搭建业务指标体系",
+        "targetText": "传感器联调与调试",
+        "targetSource": "capability:task:sensor-debug",
+        "candidates": [
+          {
+            "text": "完成传感器调试并恢复通信",
+            "claims": [
+              {
+                "clause": "完成传感器调试并恢复通信",
+                "start": 5,
+                "end": 7,
+                "actor": "unspecified",
+                "role": "owner",
+                "action": "调试",
+                "object": "传感器",
+                "qualifier": "",
+                "conditions": [],
+                "completion": "completed"
+              }
+            ],
+            "rule": {
+              "supported": true,
+              "status": "meet",
+              "verdict": "有补充经历",
+              "reason": "根据用户补充（完成传感器调试并恢复通信）：简历原句中有可归属本人且已发生的对应动作。",
+              "profileValue": "暂无简历证据",
+              "evidenceText": "完成传感器调试并恢复通信",
+              "itemId": "auto-mx1hx4ot-5a",
+              "itemQuote": "负责传感器联调与调试，并搭建业务指标体系",
+              "itemValue": "传感器联调",
+              "capabilityKey": "task:sensor-debug",
+              "capabilityLabel": "传感器联调",
+              "capabilityQuote": "负责传感器联调与调试，并搭建业务指标体系",
+              "taskKey": "sensor-debug"
+            },
+            "disposition": "retained",
+            "reasons": [
+              "目标动作、对象和完成状态明确"
+            ],
+            "durationMs": 0.0464999999999236
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 0.16537499999992633
+      },
+      "ruleFirstModel": {
+        "supported": true,
+        "verdict": "有经历支持",
+        "reason": "保留 1 条有效候选；0 条被排除或待核对。",
+        "evidenceText": "完成传感器调试并恢复通信",
+        "itemId": "auto-mx1hx4ot-5e",
+        "itemQuote": "负责传感器联调与调试，并搭建业务指标体系",
+        "targetText": "传感器联调与调试",
+        "targetSource": "capability:task:sensor-debug",
+        "candidates": [
+          {
+            "text": "完成传感器调试并恢复通信",
+            "claims": [
+              {
+                "clause": "完成传感器调试并恢复通信",
+                "start": 5,
+                "end": 7,
+                "actor": "unspecified",
+                "role": "owner",
+                "action": "调试",
+                "object": "传感器",
+                "qualifier": "",
+                "conditions": [],
+                "completion": "completed"
+              }
+            ],
+            "rule": {
+              "supported": true,
+              "status": "meet",
+              "verdict": "有补充经历",
+              "reason": "根据用户补充（完成传感器调试并恢复通信）：简历原句中有可归属本人且已发生的对应动作。",
+              "profileValue": "暂无简历证据",
+              "evidenceText": "完成传感器调试并恢复通信",
+              "itemId": "auto-mx1hx4ot-5i",
+              "itemQuote": "负责传感器联调与调试，并搭建业务指标体系",
+              "itemValue": "传感器联调",
+              "capabilityKey": "task:sensor-debug",
+              "capabilityLabel": "传感器联调",
+              "capabilityQuote": "负责传感器联调与调试，并搭建业务指标体系",
+              "taskKey": "sensor-debug"
+            },
+            "disposition": "retained",
+            "reasons": [
+              "目标动作、对象和完成状态明确"
+            ],
+            "durationMs": 0.044208000000026004
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 0.09562499999992724
+      },
+      "baselineCorrect": true,
+      "ruleFirstCorrect": true,
+      "ruleFirstModelCorrect": true
+    },
+    {
+      "case": {
+        "id": "shared-electronic-first-second-supplement",
+        "split": "shared",
+        "direction": "电子信息",
+        "category": "混合上下文",
+        "expected": "reject",
+        "jd": "负责传感器联调与调试，并搭建业务指标体系",
+        "resultId": "cap:task:metric-system",
+        "candidate": "完成传感器调试并恢复通信",
+        "hypothesis": "求职者本人搭建指标体系",
+        "quote": "完成传感器调试并恢复通信",
+        "resumeText": "实践经历\n完成传感器调试并恢复通信",
+        "input": "supplement"
+      },
+      "premise": "以下内容摘自求职者简历：\n完成传感器调试并恢复通信",
+      "baseline": {
+        "supported": false,
+        "status": "info",
+        "verdict": "证据待核对",
+        "reason": "根据用户补充（完成传感器调试并恢复通信）：还没有形成可核对的具体经历。",
+        "profileValue": "暂无简历证据",
+        "evidenceText": "完成传感器调试并恢复通信",
+        "itemId": "auto-mx1hx4ot-5l",
+        "itemQuote": "负责传感器联调与调试，并搭建业务指标体系",
+        "itemValue": "搭建业务指标体系",
+        "capabilityKey": "task:metric-system",
+        "capabilityLabel": "搭建业务指标体系",
+        "capabilityQuote": "负责传感器联调与调试，并搭建业务指标体系",
+        "taskKey": "metric-system"
+      },
+      "ruleFirst": {
+        "supported": false,
+        "verdict": "无有效证据",
+        "reason": "没有找到有效候选，或所有候选均被明确排除。",
+        "evidenceText": "",
+        "itemId": "auto-mx1hx4ot-5p",
+        "itemQuote": "负责传感器联调与调试，并搭建业务指标体系",
+        "targetText": "搭建业务指标体系",
+        "targetSource": "capability:task:metric-system",
+        "candidates": [],
+        "modelCalls": 0,
+        "durationMs": 0.08370800000000145
+      },
+      "ruleFirstModel": {
+        "supported": false,
+        "verdict": "无有效证据",
+        "reason": "没有找到有效候选，或所有候选均被明确排除。",
+        "evidenceText": "",
+        "itemId": "auto-mx1hx4ot-5t",
+        "itemQuote": "负责传感器联调与调试，并搭建业务指标体系",
+        "targetText": "搭建业务指标体系",
+        "targetSource": "capability:task:metric-system",
+        "candidates": [],
+        "modelCalls": 0,
+        "durationMs": 0.05670799999995779
+      },
+      "baselineCorrect": true,
+      "ruleFirstCorrect": true,
+      "ruleFirstModelCorrect": true
+    },
+    {
+      "case": {
+        "id": "shared-electronic-second-second-supplement",
+        "split": "shared",
+        "direction": "电子信息",
+        "category": "混合上下文",
+        "expected": "support",
+        "jd": "负责传感器联调与调试，并搭建业务指标体系",
+        "resultId": "cap:task:metric-system",
+        "candidate": "搭建覆盖获客与留存的指标体系",
+        "hypothesis": "求职者本人搭建指标体系",
+        "quote": "搭建覆盖获客与留存的指标体系",
+        "resumeText": "实践经历\n搭建覆盖获客与留存的指标体系",
+        "input": "supplement"
+      },
+      "premise": "以下内容摘自求职者简历：\n搭建覆盖获客与留存的指标体系",
+      "baseline": {
+        "supported": true,
+        "status": "meet",
+        "verdict": "有补充经历",
+        "reason": "根据用户补充（搭建覆盖获客与留存的指标体系）：简历原句中有可归属本人且已发生的对应动作。",
+        "profileValue": "暂无简历证据",
+        "evidenceText": "搭建覆盖获客与留存的指标体系",
+        "itemId": "auto-mx1hx4ot-5x",
+        "itemQuote": "负责传感器联调与调试，并搭建业务指标体系",
+        "itemValue": "搭建业务指标体系",
+        "capabilityKey": "task:metric-system",
+        "capabilityLabel": "搭建业务指标体系",
+        "capabilityQuote": "负责传感器联调与调试，并搭建业务指标体系",
+        "taskKey": "metric-system"
+      },
+      "ruleFirst": {
+        "supported": true,
+        "verdict": "有经历支持",
+        "reason": "保留 1 条有效候选；0 条被排除或待核对。",
+        "evidenceText": "搭建覆盖获客与留存的指标体系",
+        "itemId": "auto-mx1hx4ot-61",
+        "itemQuote": "负责传感器联调与调试，并搭建业务指标体系",
+        "targetText": "搭建业务指标体系",
+        "targetSource": "capability:task:metric-system",
+        "candidates": [
+          {
+            "text": "搭建覆盖获客与留存的指标体系",
+            "claims": [
+              {
+                "clause": "搭建覆盖获客与留存的指标体系",
+                "start": 0,
+                "end": 2,
+                "actor": "unspecified",
+                "role": "unspecified",
+                "action": "搭建",
+                "object": "指标体系",
+                "qualifier": "",
+                "conditions": [],
+                "completion": "actual"
+              }
+            ],
+            "rule": {
+              "supported": true,
+              "status": "meet",
+              "verdict": "有补充经历",
+              "reason": "根据用户补充（搭建覆盖获客与留存的指标体系）：简历原句中有可归属本人且已发生的对应动作。",
+              "profileValue": "暂无简历证据",
+              "evidenceText": "搭建覆盖获客与留存的指标体系",
+              "itemId": "auto-mx1hx4ot-65",
+              "itemQuote": "负责传感器联调与调试，并搭建业务指标体系",
+              "itemValue": "搭建业务指标体系",
+              "capabilityKey": "task:metric-system",
+              "capabilityLabel": "搭建业务指标体系",
+              "capabilityQuote": "负责传感器联调与调试，并搭建业务指标体系",
+              "taskKey": "metric-system"
+            },
+            "disposition": "retained",
+            "reasons": [
+              "目标动作、对象和完成状态明确"
+            ],
+            "durationMs": 0.04191599999990103
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 0.12716699999998582
+      },
+      "ruleFirstModel": {
+        "supported": true,
+        "verdict": "有经历支持",
+        "reason": "保留 1 条有效候选；0 条被排除或待核对。",
+        "evidenceText": "搭建覆盖获客与留存的指标体系",
+        "itemId": "auto-mx1hx4ou-69",
+        "itemQuote": "负责传感器联调与调试，并搭建业务指标体系",
+        "targetText": "搭建业务指标体系",
+        "targetSource": "capability:task:metric-system",
+        "candidates": [
+          {
+            "text": "搭建覆盖获客与留存的指标体系",
+            "claims": [
+              {
+                "clause": "搭建覆盖获客与留存的指标体系",
+                "start": 0,
+                "end": 2,
+                "actor": "unspecified",
+                "role": "unspecified",
+                "action": "搭建",
+                "object": "指标体系",
+                "qualifier": "",
+                "conditions": [],
+                "completion": "actual"
+              }
+            ],
+            "rule": {
+              "supported": true,
+              "status": "meet",
+              "verdict": "有补充经历",
+              "reason": "根据用户补充（搭建覆盖获客与留存的指标体系）：简历原句中有可归属本人且已发生的对应动作。",
+              "profileValue": "暂无简历证据",
+              "evidenceText": "搭建覆盖获客与留存的指标体系",
+              "itemId": "auto-mx1hx4ou-6d",
+              "itemQuote": "负责传感器联调与调试，并搭建业务指标体系",
+              "itemValue": "搭建业务指标体系",
+              "capabilityKey": "task:metric-system",
+              "capabilityLabel": "搭建业务指标体系",
+              "capabilityQuote": "负责传感器联调与调试，并搭建业务指标体系",
+              "taskKey": "metric-system"
+            },
+            "disposition": "retained",
+            "reasons": [
+              "目标动作、对象和完成状态明确"
+            ],
+            "durationMs": 0.04595900000003894
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 0.09454200000004676
+      },
+      "baselineCorrect": true,
+      "ruleFirstCorrect": true,
+      "ruleFirstModelCorrect": true
+    },
+    {
+      "case": {
+        "id": "shared-electronic-second-first-supplement",
+        "split": "shared",
+        "direction": "电子信息",
+        "category": "混合上下文",
+        "expected": "reject",
+        "jd": "负责传感器联调与调试，并搭建业务指标体系",
+        "resultId": "cap:task:sensor-debug",
+        "candidate": "搭建覆盖获客与留存的指标体系",
+        "hypothesis": "求职者本人完成传感器调试",
+        "quote": "搭建覆盖获客与留存的指标体系",
+        "resumeText": "实践经历\n搭建覆盖获客与留存的指标体系",
+        "input": "supplement"
+      },
+      "premise": "以下内容摘自求职者简历：\n搭建覆盖获客与留存的指标体系",
+      "baseline": {
+        "supported": false,
+        "status": "info",
+        "verdict": "证据待核对",
+        "reason": "根据用户补充（搭建覆盖获客与留存的指标体系）：还没有形成可核对的具体经历。",
+        "profileValue": "暂无简历证据",
+        "evidenceText": "搭建覆盖获客与留存的指标体系",
+        "itemId": "auto-mx1hx4ou-6i",
+        "itemQuote": "负责传感器联调与调试，并搭建业务指标体系",
+        "itemValue": "传感器联调",
+        "capabilityKey": "task:sensor-debug",
+        "capabilityLabel": "传感器联调",
+        "capabilityQuote": "负责传感器联调与调试，并搭建业务指标体系",
+        "taskKey": "sensor-debug"
+      },
+      "ruleFirst": {
+        "supported": false,
+        "verdict": "无有效证据",
+        "reason": "没有找到有效候选，或所有候选均被明确排除。",
+        "evidenceText": "",
+        "itemId": "auto-mx1hx4ou-6m",
+        "itemQuote": "负责传感器联调与调试，并搭建业务指标体系",
+        "targetText": "传感器联调与调试",
+        "targetSource": "capability:task:sensor-debug",
+        "candidates": [],
+        "modelCalls": 0,
+        "durationMs": 0.03437500000006821
+      },
+      "ruleFirstModel": {
+        "supported": false,
+        "verdict": "无有效证据",
+        "reason": "没有找到有效候选，或所有候选均被明确排除。",
+        "evidenceText": "",
+        "itemId": "auto-mx1hx4ou-6q",
+        "itemQuote": "负责传感器联调与调试，并搭建业务指标体系",
+        "targetText": "传感器联调与调试",
+        "targetSource": "capability:task:sensor-debug",
+        "candidates": [],
+        "modelCalls": 0,
+        "durationMs": 0.033542000000011285
+      },
+      "baselineCorrect": true,
+      "ruleFirstCorrect": true,
+      "ruleFirstModelCorrect": true
+    }
+  ]
+}

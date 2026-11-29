@@ -1,4 +1,5 @@
 import type { FitEvaluation, FitResult, Job } from '../../src/types';
+import { UNVERIFIABLE_VERDICT } from '../resume-match';
 
 export interface EvidenceAdvice {
   coreCount: number;
@@ -14,7 +15,7 @@ export function getEvidenceAdvice(job: Job, evaluation: FitEvaluation): Evidence
   const core = evaluation.results.filter(row => {
     const item = row.itemId ? items.get(row.itemId) : undefined;
     if (!item || item.uncertain || item.requirement === 'preferred' || row.group === 'bonus') return false;
-    if (row.verdict === '待人工核对' || row.verdict === '无法确认') return false;
+    if (row.verdict === '待人工核对' || row.verdict === '无法确认' || row.verdict === UNVERIFIABLE_VERDICT) return false;
     return row.group === 'hard' || item.field === 'major' || item.field === 'task'
       || (item.field === 'skill' && item.requirement === 'required');
   });

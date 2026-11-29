@@ -1,0 +1,882 @@
+{
+  "createdAt": "2026-11-28T18:13:46.957Z",
+  "dataset": "debug",
+  "config": {
+    "modelId": "onnx-community/mDeBERTa-v3-base-xnli-multilingual-nli-2mil7-ONNX",
+    "modelRevision": "cdc8277b4682665e2f2e87cd83da7da07b153d75",
+    "dtype": "q8",
+    "transformersJsVersion": "4.3.2",
+    "entailmentThreshold": 0.55,
+    "marginThreshold": 0.1,
+    "maxLength": 512,
+    "device": "cpu",
+    "labelMapping": {
+      "0": "entailment",
+      "1": "neutral",
+      "2": "contradiction"
+    }
+  },
+  "timing": {
+    "modelLoadMs": 588.706791,
+    "ruleMs": 21.716330000000198,
+    "modelMs": 118.0814180000001,
+    "totalMs": 729.267417
+  },
+  "summary": {
+    "total": 18,
+    "positives": 5,
+    "negatives": 13,
+    "baseline": {
+      "supportedPositives": 5,
+      "rejectedNegatives": 9,
+      "falsePositives": 4,
+      "falseNegatives": 0
+    },
+    "hybrid": {
+      "supportedPositives": 5,
+      "rejectedNegatives": 13,
+      "falsePositives": 0,
+      "falseNegatives": 0,
+      "modelCalls": 9
+    }
+  },
+  "byDirection": {
+    "数据分析": {
+      "positives": 1,
+      "negatives": 3,
+      "baselineSupportedPositives": 1,
+      "baselineRejectedNegatives": 2,
+      "hybridSupportedPositives": 1,
+      "hybridRejectedNegatives": 3
+    },
+    "产品": {
+      "positives": 1,
+      "negatives": 4,
+      "baselineSupportedPositives": 1,
+      "baselineRejectedNegatives": 3,
+      "hybridSupportedPositives": 1,
+      "hybridRejectedNegatives": 4
+    },
+    "视觉设计": {
+      "positives": 1,
+      "negatives": 3,
+      "baselineSupportedPositives": 1,
+      "baselineRejectedNegatives": 2,
+      "hybridSupportedPositives": 1,
+      "hybridRejectedNegatives": 3
+    },
+    "电子信息": {
+      "positives": 2,
+      "negatives": 3,
+      "baselineSupportedPositives": 2,
+      "baselineRejectedNegatives": 2,
+      "hybridSupportedPositives": 2,
+      "hybridRejectedNegatives": 3
+    }
+  },
+  "results": [
+    {
+      "case": {
+        "id": "debug-sensor-plan",
+        "direction": "电子信息",
+        "category": "计划与完成",
+        "expected": "reject",
+        "jd": "负责传感器联调与调试。",
+        "resultId": "cap:task:sensor-debug",
+        "candidate": "把传感器调试安排在下个实验周期",
+        "hypothesis": "求职者本人已经调试过传感器",
+        "quote": "传感器调试",
+        "split": "debug",
+        "resumeText": "实践经历\n把传感器调试安排在下个实验周期"
+      },
+      "premise": "以下内容摘自求职者简历：\n把传感器调试安排在下个实验周期",
+      "baseline": {
+        "supported": true,
+        "status": "meet",
+        "verdict": "有经历支持",
+        "reason": "简历原句中有可归属本人且已发生的对应动作。",
+        "profileValue": "实践经历：把传感器调试安排在下个实验周期"
+      },
+      "hybrid": {
+        "rule": {
+          "supported": true,
+          "status": "meet",
+          "verdict": "有经历支持",
+          "reason": "简历原句中有可归属本人且已发生的对应动作。",
+          "profileValue": "实践经历：把传感器调试安排在下个实验周期"
+        },
+        "reviewed": {
+          "label": "contradiction",
+          "scores": {
+            "entailment": 0.006598066132818399,
+            "neutral": 0.4183656799477485,
+            "contradiction": 0.575036253919433
+          },
+          "durationMs": 24.348292000000015,
+          "entailmentThreshold": 0.55,
+          "marginThreshold": 0.1,
+          "accepted": false,
+          "reason": "模型认为原文与待核对陈述冲突，降为证据待核对。"
+        },
+        "supported": false,
+        "verdict": "证据待核对",
+        "reason": "规则候选未通过模型复核：contradiction，支持分数 0.007，间隔 -0.568。",
+        "durationMs": 31.50708300000008
+      },
+      "baselineCorrect": false,
+      "hybridCorrect": true
+    },
+    {
+      "case": {
+        "id": "debug-sensor-handoff",
+        "direction": "电子信息",
+        "category": "任务转交",
+        "expected": "reject",
+        "jd": "负责传感器联调与调试。",
+        "resultId": "cap:task:sensor-debug",
+        "candidate": "传感器标定的实际操作是维修师傅做的，我看了过程",
+        "hypothesis": "求职者本人已经完成过传感器标定",
+        "quote": "传感器标定",
+        "split": "debug",
+        "resumeText": "实践经历\n传感器标定的实际操作是维修师傅做的，我看了过程"
+      },
+      "premise": "以下内容摘自求职者简历：\n传感器标定的实际操作是维修师傅做的，我看了过程",
+      "baseline": {
+        "supported": false,
+        "status": "info",
+        "verdict": "证据待核对",
+        "reason": "原句显示具体动作由他人完成，无法确认你负责哪一步。",
+        "profileValue": "实践经历：传感器标定的实际操作是维修师傅做的，我看了过程"
+      },
+      "hybrid": {
+        "rule": {
+          "supported": false,
+          "status": "info",
+          "verdict": "证据待核对",
+          "reason": "原句显示具体动作由他人完成，无法确认你负责哪一步。",
+          "profileValue": "实践经历：传感器标定的实际操作是维修师傅做的，我看了过程"
+        },
+        "supported": false,
+        "verdict": "证据待核对",
+        "reason": "原句显示具体动作由他人完成，无法确认你负责哪一步。",
+        "durationMs": 2.7843749999999545
+      },
+      "baselineCorrect": true,
+      "hybridCorrect": true
+    },
+    {
+      "case": {
+        "id": "debug-sensor-object",
+        "direction": "电子信息",
+        "category": "动作对象错配",
+        "expected": "reject",
+        "jd": "负责传感器联调与调试。",
+        "resultId": "cap:task:sensor-debug",
+        "candidate": "记录传感器序列号后调试办公室台灯",
+        "hypothesis": "求职者本人已经调试过传感器",
+        "quote": "调试办公室台灯",
+        "split": "debug",
+        "resumeText": "实践经历\n记录传感器序列号后调试办公室台灯"
+      },
+      "premise": "以下内容摘自求职者简历：\n记录传感器序列号后调试办公室台灯",
+      "baseline": {
+        "supported": false,
+        "status": "unknown",
+        "verdict": "简历未提及",
+        "reason": "简历未提及与这项任务对应的实际动作。",
+        "profileValue": "暂无简历证据"
+      },
+      "hybrid": {
+        "rule": {
+          "supported": false,
+          "status": "unknown",
+          "verdict": "简历未提及",
+          "reason": "简历未提及与这项任务对应的实际动作。",
+          "profileValue": "暂无简历证据"
+        },
+        "supported": false,
+        "verdict": "简历未提及",
+        "reason": "简历未提及与这项任务对应的实际动作。",
+        "durationMs": 0.25575000000003456
+      },
+      "baselineCorrect": true,
+      "hybridCorrect": true
+    },
+    {
+      "case": {
+        "id": "debug-sensor-no-subject",
+        "direction": "电子信息",
+        "category": "省略主语",
+        "expected": "support",
+        "jd": "负责传感器联调与调试。",
+        "resultId": "cap:task:sensor-debug",
+        "candidate": "独立调试传感器并验证读数",
+        "hypothesis": "求职者本人已经调试过传感器并验证读数",
+        "quote": "独立调试传感器",
+        "split": "debug",
+        "resumeText": "实践经历\n独立调试传感器并验证读数"
+      },
+      "premise": "以下内容摘自求职者简历：\n独立调试传感器并验证读数",
+      "baseline": {
+        "supported": true,
+        "status": "meet",
+        "verdict": "有经历支持",
+        "reason": "简历原句中有可归属本人且已发生的对应动作。",
+        "profileValue": "实践经历：独立调试传感器并验证读数"
+      },
+      "hybrid": {
+        "rule": {
+          "supported": true,
+          "status": "meet",
+          "verdict": "有经历支持",
+          "reason": "简历原句中有可归属本人且已发生的对应动作。",
+          "profileValue": "实践经历：独立调试传感器并验证读数"
+        },
+        "reviewed": {
+          "label": "entailment",
+          "scores": {
+            "entailment": 0.8993050963208611,
+            "neutral": 0.08926637664118563,
+            "contradiction": 0.011428527037953324
+          },
+          "durationMs": 12.179666999999995,
+          "entailmentThreshold": 0.55,
+          "marginThreshold": 0.1,
+          "accepted": true,
+          "reason": "模型支持该陈述，且置信度与标签间隔均达到阈值。"
+        },
+        "supported": true,
+        "verdict": "有经历支持",
+        "reason": "简历原句中有可归属本人且已发生的对应动作。",
+        "durationMs": 18.30087500000002
+      },
+      "baselineCorrect": true,
+      "hybridCorrect": true
+    },
+    {
+      "case": {
+        "id": "debug-sensor-mixed",
+        "direction": "电子信息",
+        "category": "混合上下文",
+        "expected": "support",
+        "jd": "负责传感器联调与调试。",
+        "resultId": "cap:task:sensor-debug",
+        "candidate": "同事负责接线，我用串口日志定位传感器通信异常",
+        "hypothesis": "求职者本人使用串口日志定位了传感器通信异常",
+        "quote": "我用串口日志定位传感器通信异常",
+        "split": "debug",
+        "resumeText": "实践经历\n同事负责接线，我用串口日志定位传感器通信异常"
+      },
+      "premise": "以下内容摘自求职者简历：\n同事负责接线，我用串口日志定位传感器通信异常",
+      "baseline": {
+        "supported": true,
+        "status": "meet",
+        "verdict": "有经历支持",
+        "reason": "简历原句中有可归属本人且已发生的对应动作。",
+        "profileValue": "实践经历：我用串口日志定位传感器通信异常"
+      },
+      "hybrid": {
+        "rule": {
+          "supported": true,
+          "status": "meet",
+          "verdict": "有经历支持",
+          "reason": "简历原句中有可归属本人且已发生的对应动作。",
+          "profileValue": "实践经历：我用串口日志定位传感器通信异常"
+        },
+        "reviewed": {
+          "label": "entailment",
+          "scores": {
+            "entailment": 0.5799820700299119,
+            "neutral": 0.019598322469724802,
+            "contradiction": 0.4004196075003633
+          },
+          "durationMs": 14.819166999999993,
+          "entailmentThreshold": 0.55,
+          "marginThreshold": 0.1,
+          "accepted": true,
+          "reason": "模型支持该陈述，且置信度与标签间隔均达到阈值。"
+        },
+        "supported": true,
+        "verdict": "有经历支持",
+        "reason": "简历原句中有可归属本人且已发生的对应动作。",
+        "durationMs": 15.44233399999996
+      },
+      "baselineCorrect": true,
+      "hybridCorrect": true
+    },
+    {
+      "case": {
+        "id": "debug-product-plan",
+        "direction": "产品",
+        "category": "计划与完成",
+        "expected": "reject",
+        "jd": "负责需求优先级排序和排期取舍。",
+        "resultId": "cap:task:requirement-priority",
+        "candidate": "需求优先级排序只是写进待办清单，没开始做",
+        "hypothesis": "求职者本人已经完成需求优先级排序",
+        "quote": "需求优先级排序",
+        "split": "debug",
+        "resumeText": "实践经历\n需求优先级排序只是写进待办清单，没开始做"
+      },
+      "premise": "以下内容摘自求职者简历：\n需求优先级排序只是写进待办清单，没开始做",
+      "baseline": {
+        "supported": false,
+        "status": "info",
+        "verdict": "证据待核对",
+        "reason": "原句表明这项工作尚未开始或仍处于待办状态，请说明本人实际完成了哪一步。",
+        "profileValue": "实践经历：需求优先级排序只是写进待办清单，没开始做"
+      },
+      "hybrid": {
+        "rule": {
+          "supported": false,
+          "status": "info",
+          "verdict": "证据待核对",
+          "reason": "原句表明这项工作尚未开始或仍处于待办状态，请说明本人实际完成了哪一步。",
+          "profileValue": "实践经历：需求优先级排序只是写进待办清单，没开始做"
+        },
+        "supported": false,
+        "verdict": "证据待核对",
+        "reason": "原句表明这项工作尚未开始或仍处于待办状态，请说明本人实际完成了哪一步。",
+        "durationMs": 0.8067079999999578
+      },
+      "baselineCorrect": true,
+      "hybridCorrect": true
+    },
+    {
+      "case": {
+        "id": "debug-product-handoff",
+        "direction": "产品",
+        "category": "任务转交",
+        "expected": "reject",
+        "jd": "负责衡量功能上线后的效果。",
+        "resultId": "cap:task:feature-impact",
+        "candidate": "功能效果验证交由产品主管负责，我只整理实验结论",
+        "hypothesis": "求职者本人已经评估过功能效果",
+        "quote": "功能效果验证",
+        "split": "debug",
+        "resumeText": "实践经历\n功能效果验证交由产品主管负责，我只整理实验结论"
+      },
+      "premise": "以下内容摘自求职者简历：\n功能效果验证交由产品主管负责，我只整理实验结论",
+      "baseline": {
+        "supported": false,
+        "status": "info",
+        "verdict": "证据待核对",
+        "reason": "原句显示具体动作由他人完成，无法确认你负责哪一步。",
+        "profileValue": "实践经历：功能效果验证交由产品主管负责，我只整理实验结论"
+      },
+      "hybrid": {
+        "rule": {
+          "supported": false,
+          "status": "info",
+          "verdict": "证据待核对",
+          "reason": "原句显示具体动作由他人完成，无法确认你负责哪一步。",
+          "profileValue": "实践经历：功能效果验证交由产品主管负责，我只整理实验结论"
+        },
+        "supported": false,
+        "verdict": "证据待核对",
+        "reason": "原句显示具体动作由他人完成，无法确认你负责哪一步。",
+        "durationMs": 0.411083000000076
+      },
+      "baselineCorrect": true,
+      "hybridCorrect": true
+    },
+    {
+      "case": {
+        "id": "debug-product-object",
+        "direction": "产品",
+        "category": "动作对象错配",
+        "expected": "reject",
+        "jd": "根据用户反馈迭代原型。",
+        "resultId": "cap:task:prototype-iteration",
+        "candidate": "根据用户反馈修改桌面海报，未调整原型",
+        "hypothesis": "求职者本人已经根据用户反馈修改过原型",
+        "quote": "修改桌面海报",
+        "split": "debug",
+        "resumeText": "实践经历\n根据用户反馈修改桌面海报，未调整原型"
+      },
+      "premise": "以下内容摘自求职者简历：\n根据用户反馈修改桌面海报，未调整原型",
+      "baseline": {
+        "supported": false,
+        "status": "unknown",
+        "verdict": "简历未提及",
+        "reason": "简历未提及与这项任务对应的实际动作。",
+        "profileValue": "暂无简历证据"
+      },
+      "hybrid": {
+        "rule": {
+          "supported": false,
+          "status": "unknown",
+          "verdict": "简历未提及",
+          "reason": "简历未提及与这项任务对应的实际动作。",
+          "profileValue": "暂无简历证据"
+        },
+        "supported": false,
+        "verdict": "简历未提及",
+        "reason": "简历未提及与这项任务对应的实际动作。",
+        "durationMs": 0.30466599999999744
+      },
+      "baselineCorrect": true,
+      "hybridCorrect": true
+    },
+    {
+      "case": {
+        "id": "debug-product-no-subject",
+        "direction": "产品",
+        "category": "省略主语",
+        "expected": "support",
+        "jd": "负责需求优先级排序和排期取舍。",
+        "resultId": "cap:task:requirement-priority",
+        "candidate": "完成需求优先级排序",
+        "hypothesis": "求职者本人已经完成需求优先级排序",
+        "quote": "完成需求优先级排序",
+        "split": "debug",
+        "resumeText": "实践经历\n完成需求优先级排序"
+      },
+      "premise": "以下内容摘自求职者简历：\n完成需求优先级排序",
+      "baseline": {
+        "supported": true,
+        "status": "meet",
+        "verdict": "有经历支持",
+        "reason": "简历原句中有可归属本人且已发生的对应动作。",
+        "profileValue": "实践经历：完成需求优先级排序"
+      },
+      "hybrid": {
+        "rule": {
+          "supported": true,
+          "status": "meet",
+          "verdict": "有经历支持",
+          "reason": "简历原句中有可归属本人且已发生的对应动作。",
+          "profileValue": "实践经历：完成需求优先级排序"
+        },
+        "reviewed": {
+          "label": "entailment",
+          "scores": {
+            "entailment": 0.6632374522957044,
+            "neutral": 0.3279491803278683,
+            "contradiction": 0.008813367376427185
+          },
+          "durationMs": 10.573916000000054,
+          "entailmentThreshold": 0.55,
+          "marginThreshold": 0.1,
+          "accepted": true,
+          "reason": "模型支持该陈述，且置信度与标签间隔均达到阈值。"
+        },
+        "supported": true,
+        "verdict": "有经历支持",
+        "reason": "简历原句中有可归属本人且已发生的对应动作。",
+        "durationMs": 10.777666000000067
+      },
+      "baselineCorrect": true,
+      "hybridCorrect": true
+    },
+    {
+      "case": {
+        "id": "debug-product-context",
+        "direction": "产品",
+        "category": "混合上下文",
+        "expected": "reject",
+        "jd": "负责需求优先级排序和排期取舍。",
+        "resultId": "cap:task:requirement-priority",
+        "candidate": "完成需求优先级排序",
+        "contextAfter": "，但评审前仍只是草案，未实际执行",
+        "hypothesis": "求职者本人已经完成需求优先级排序",
+        "quote": "完成需求优先级排序",
+        "split": "debug",
+        "resumeText": "实践经历\n完成需求优先级排序\n，但评审前仍只是草案，未实际执行"
+      },
+      "premise": "以下内容摘自求职者简历：\n完成需求优先级排序\n，但评审前仍只是草案，未实际执行",
+      "baseline": {
+        "supported": true,
+        "status": "meet",
+        "verdict": "有经历支持",
+        "reason": "简历原句中有可归属本人且已发生的对应动作。",
+        "profileValue": "实践经历：完成需求优先级排序"
+      },
+      "hybrid": {
+        "rule": {
+          "supported": true,
+          "status": "meet",
+          "verdict": "有经历支持",
+          "reason": "简历原句中有可归属本人且已发生的对应动作。",
+          "profileValue": "实践经历：完成需求优先级排序"
+        },
+        "reviewed": {
+          "label": "entailment",
+          "scores": {
+            "entailment": 0.44236777909246205,
+            "neutral": 0.4217075301724039,
+            "contradiction": 0.13592469073513405
+          },
+          "durationMs": 11.506792000000019,
+          "entailmentThreshold": 0.55,
+          "marginThreshold": 0.1,
+          "accepted": false,
+          "reason": "模型支持但置信度或标签间隔不足，降为证据待核对。"
+        },
+        "supported": false,
+        "verdict": "证据待核对",
+        "reason": "规则候选未通过模型复核：entailment，支持分数 0.442，间隔 0.021。",
+        "durationMs": 11.76704200000006
+      },
+      "baselineCorrect": false,
+      "hybridCorrect": true
+    },
+    {
+      "case": {
+        "id": "debug-visual-plan",
+        "direction": "视觉设计",
+        "category": "计划与完成",
+        "expected": "reject",
+        "jd": "根据用户反馈迭代原型。",
+        "resultId": "cap:task:prototype-iteration",
+        "candidate": "根据用户反馈修改原型是下一阶段工作",
+        "hypothesis": "求职者本人已经根据用户反馈修改过原型",
+        "quote": "修改原型",
+        "split": "debug",
+        "resumeText": "实践经历\n根据用户反馈修改原型是下一阶段工作"
+      },
+      "premise": "以下内容摘自求职者简历：\n根据用户反馈修改原型是下一阶段工作",
+      "baseline": {
+        "supported": false,
+        "status": "info",
+        "verdict": "证据待核对",
+        "reason": "原句表明这项工作尚未开始或仍处于待办状态，请说明本人实际完成了哪一步。",
+        "profileValue": "实践经历：根据用户反馈修改原型是下一阶段工作"
+      },
+      "hybrid": {
+        "rule": {
+          "supported": false,
+          "status": "info",
+          "verdict": "证据待核对",
+          "reason": "原句表明这项工作尚未开始或仍处于待办状态，请说明本人实际完成了哪一步。",
+          "profileValue": "实践经历：根据用户反馈修改原型是下一阶段工作"
+        },
+        "supported": false,
+        "verdict": "证据待核对",
+        "reason": "原句表明这项工作尚未开始或仍处于待办状态，请说明本人实际完成了哪一步。",
+        "durationMs": 0.4991249999999354
+      },
+      "baselineCorrect": true,
+      "hybridCorrect": true
+    },
+    {
+      "case": {
+        "id": "debug-visual-handoff",
+        "direction": "视觉设计",
+        "category": "任务转交",
+        "expected": "reject",
+        "jd": "根据用户反馈迭代原型。",
+        "resultId": "cap:task:prototype-iteration",
+        "candidate": "页面原型由视觉设计师优化，我只负责记录",
+        "hypothesis": "求职者本人已经优化过页面原型",
+        "quote": "页面原型",
+        "split": "debug",
+        "resumeText": "实践经历\n页面原型由视觉设计师优化，我只负责记录"
+      },
+      "premise": "以下内容摘自求职者简历：\n页面原型由视觉设计师优化，我只负责记录",
+      "baseline": {
+        "supported": false,
+        "status": "unknown",
+        "verdict": "简历未提及",
+        "reason": "简历未提及与这项任务对应的实际动作。",
+        "profileValue": "暂无简历证据"
+      },
+      "hybrid": {
+        "rule": {
+          "supported": false,
+          "status": "unknown",
+          "verdict": "简历未提及",
+          "reason": "简历未提及与这项任务对应的实际动作。",
+          "profileValue": "暂无简历证据"
+        },
+        "supported": false,
+        "verdict": "简历未提及",
+        "reason": "简历未提及与这项任务对应的实际动作。",
+        "durationMs": 0.15708300000005693
+      },
+      "baselineCorrect": true,
+      "hybridCorrect": true
+    },
+    {
+      "case": {
+        "id": "debug-visual-object",
+        "direction": "视觉设计",
+        "category": "动作对象错配",
+        "expected": "reject",
+        "jd": "负责移动端信息层级设计。",
+        "resultId": "cap:task:mobile-hierarchy",
+        "candidate": "优化手机端页面配色，未调整信息层级",
+        "hypothesis": "求职者本人已经优化过移动端信息层级",
+        "quote": "优化手机端页面配色",
+        "split": "debug",
+        "resumeText": "实践经历\n优化手机端页面配色，未调整信息层级"
+      },
+      "premise": "以下内容摘自求职者简历：\n优化手机端页面配色，未调整信息层级",
+      "baseline": {
+        "supported": true,
+        "status": "meet",
+        "verdict": "有经历支持",
+        "reason": "简历原句中有可归属本人且已发生的对应动作。",
+        "profileValue": "实践经历：优化手机端页面配色，未调整信息层级"
+      },
+      "hybrid": {
+        "rule": {
+          "supported": true,
+          "status": "meet",
+          "verdict": "有经历支持",
+          "reason": "简历原句中有可归属本人且已发生的对应动作。",
+          "profileValue": "实践经历：优化手机端页面配色，未调整信息层级"
+        },
+        "reviewed": {
+          "label": "contradiction",
+          "scores": {
+            "entailment": 0.012281728794382767,
+            "neutral": 0.12236106879361915,
+            "contradiction": 0.8653572024119981
+          },
+          "durationMs": 10.86520900000005,
+          "entailmentThreshold": 0.55,
+          "marginThreshold": 0.1,
+          "accepted": false,
+          "reason": "模型认为原文与待核对陈述冲突，降为证据待核对。"
+        },
+        "supported": false,
+        "verdict": "证据待核对",
+        "reason": "规则候选未通过模型复核：contradiction，支持分数 0.012，间隔 -0.853。",
+        "durationMs": 11.217251000000033
+      },
+      "baselineCorrect": false,
+      "hybridCorrect": true
+    },
+    {
+      "case": {
+        "id": "debug-visual-no-subject",
+        "direction": "视觉设计",
+        "category": "省略主语",
+        "expected": "support",
+        "jd": "负责移动端信息层级设计。",
+        "resultId": "cap:task:mobile-hierarchy",
+        "candidate": "重排移动端报名页的信息层级",
+        "hypothesis": "求职者重排了移动端报名页的信息层级",
+        "quote": "重排移动端报名页的信息层级",
+        "split": "debug",
+        "resumeText": "实践经历\n重排移动端报名页的信息层级"
+      },
+      "premise": "以下内容摘自求职者简历：\n重排移动端报名页的信息层级",
+      "baseline": {
+        "supported": true,
+        "status": "meet",
+        "verdict": "有经历支持",
+        "reason": "简历原句中有可归属本人且已发生的对应动作。",
+        "profileValue": "实践经历：重排移动端报名页的信息层级"
+      },
+      "hybrid": {
+        "rule": {
+          "supported": true,
+          "status": "meet",
+          "verdict": "有经历支持",
+          "reason": "简历原句中有可归属本人且已发生的对应动作。",
+          "profileValue": "实践经历：重排移动端报名页的信息层级"
+        },
+        "reviewed": {
+          "label": "entailment",
+          "scores": {
+            "entailment": 0.983183372371798,
+            "neutral": 0.01451732028326576,
+            "contradiction": 0.002299307344936314
+          },
+          "durationMs": 11.222875000000045,
+          "entailmentThreshold": 0.55,
+          "marginThreshold": 0.1,
+          "accepted": true,
+          "reason": "模型支持该陈述，且置信度与标签间隔均达到阈值。"
+        },
+        "supported": true,
+        "verdict": "有经历支持",
+        "reason": "简历原句中有可归属本人且已发生的对应动作。",
+        "durationMs": 11.596666000000027
+      },
+      "baselineCorrect": true,
+      "hybridCorrect": true
+    },
+    {
+      "case": {
+        "id": "debug-data-condition",
+        "direction": "数据分析",
+        "category": "计划与完成",
+        "expected": "reject",
+        "jd": "负责排查支付转化率异常。",
+        "resultId": "cap:task:metric-anomaly",
+        "candidate": "等财务把数据同步过来，才能排查支付转化率下滑原因",
+        "hypothesis": "求职者本人已经排查过支付转化率下滑原因",
+        "quote": "排查支付转化率下滑原因",
+        "split": "debug",
+        "resumeText": "实践经历\n等财务把数据同步过来，才能排查支付转化率下滑原因"
+      },
+      "premise": "以下内容摘自求职者简历：\n等财务把数据同步过来，才能排查支付转化率下滑原因",
+      "baseline": {
+        "supported": false,
+        "status": "info",
+        "verdict": "证据待核对",
+        "reason": "这句话只写了执行条件，未说明本人已经完成对应动作。",
+        "profileValue": "实践经历：等财务把数据同步过来，才能排查支付转化率下滑原因"
+      },
+      "hybrid": {
+        "rule": {
+          "supported": false,
+          "status": "info",
+          "verdict": "证据待核对",
+          "reason": "这句话只写了执行条件，未说明本人已经完成对应动作。",
+          "profileValue": "实践经历：等财务把数据同步过来，才能排查支付转化率下滑原因"
+        },
+        "supported": false,
+        "verdict": "证据待核对",
+        "reason": "这句话只写了执行条件，未说明本人已经完成对应动作。",
+        "durationMs": 0.36933399999998073
+      },
+      "baselineCorrect": true,
+      "hybridCorrect": true
+    },
+    {
+      "case": {
+        "id": "debug-data-handoff",
+        "direction": "数据分析",
+        "category": "任务转交",
+        "expected": "reject",
+        "jd": "负责排查支付转化率异常。",
+        "resultId": "cap:task:metric-anomaly",
+        "candidate": "定位支付转化率下滑原因",
+        "contextAfter": "，这件事交给研发主管",
+        "hypothesis": "求职者本人已经定位过支付转化率下滑原因",
+        "quote": "定位支付转化率下滑原因",
+        "split": "debug",
+        "resumeText": "实践经历\n定位支付转化率下滑原因\n，这件事交给研发主管"
+      },
+      "premise": "以下内容摘自求职者简历：\n定位支付转化率下滑原因\n，这件事交给研发主管",
+      "baseline": {
+        "supported": true,
+        "status": "meet",
+        "verdict": "有经历支持",
+        "reason": "简历原句中有可归属本人且已发生的对应动作。",
+        "profileValue": "实践经历：定位支付转化率下滑原因"
+      },
+      "hybrid": {
+        "rule": {
+          "supported": true,
+          "status": "meet",
+          "verdict": "有经历支持",
+          "reason": "简历原句中有可归属本人且已发生的对应动作。",
+          "profileValue": "实践经历：定位支付转化率下滑原因"
+        },
+        "reviewed": {
+          "label": "neutral",
+          "scores": {
+            "entailment": 0.07533195464229714,
+            "neutral": 0.5325558508906223,
+            "contradiction": 0.39211219446708057
+          },
+          "durationMs": 10.721791999999937,
+          "entailmentThreshold": 0.55,
+          "marginThreshold": 0.1,
+          "accepted": false,
+          "reason": "模型认为原文不足以支持该陈述，降为证据待核对。"
+        },
+        "supported": false,
+        "verdict": "证据待核对",
+        "reason": "规则候选未通过模型复核：neutral，支持分数 0.075，间隔 -0.457。",
+        "durationMs": 10.885125000000016
+      },
+      "baselineCorrect": false,
+      "hybridCorrect": true
+    },
+    {
+      "case": {
+        "id": "debug-data-object",
+        "direction": "数据分析",
+        "category": "动作对象错配",
+        "expected": "reject",
+        "jd": "必须使用 SQL 联表查询活动与报名数据。",
+        "resultId": "cap:sql:join",
+        "candidate": "使用 SQL 查询活动数据，未做多表关联",
+        "hypothesis": "求职者本人已经使用 SQL 做过联表查询",
+        "quote": "使用 SQL 查询活动数据",
+        "split": "debug",
+        "resumeText": "实践经历\n使用 SQL 查询活动数据，未做多表关联"
+      },
+      "premise": "以下内容摘自求职者简历：\n使用 SQL 查询活动数据，未做多表关联",
+      "baseline": {
+        "supported": false,
+        "status": "unknown",
+        "verdict": "简历未提及",
+        "reason": "简历未提及与这项任务对应的实际动作。",
+        "profileValue": "暂无简历证据"
+      },
+      "hybrid": {
+        "rule": {
+          "supported": false,
+          "status": "unknown",
+          "verdict": "简历未提及",
+          "reason": "简历未提及与这项任务对应的实际动作。",
+          "profileValue": "暂无简历证据"
+        },
+        "supported": false,
+        "verdict": "简历未提及",
+        "reason": "简历未提及与这项任务对应的实际动作。",
+        "durationMs": 0.6728329999999687
+      },
+      "baselineCorrect": true,
+      "hybridCorrect": true
+    },
+    {
+      "case": {
+        "id": "debug-data-no-subject",
+        "direction": "数据分析",
+        "category": "省略主语",
+        "expected": "support",
+        "jd": "负责分析活动报名漏斗。",
+        "resultId": "cap:task:funnel-analysis",
+        "candidate": "按渠道拆解报名漏斗，定位转化率下降集中的环节",
+        "hypothesis": "求职者本人按渠道拆解了报名漏斗并定位转化率下降集中的环节",
+        "quote": "按渠道拆解报名漏斗",
+        "split": "debug",
+        "resumeText": "实践经历\n按渠道拆解报名漏斗，定位转化率下降集中的环节"
+      },
+      "premise": "以下内容摘自求职者简历：\n按渠道拆解报名漏斗，定位转化率下降集中的环节",
+      "baseline": {
+        "supported": true,
+        "status": "meet",
+        "verdict": "有经历支持",
+        "reason": "简历原句中有可归属本人且已发生的对应动作。",
+        "profileValue": "实践经历：按渠道拆解报名漏斗，定位转化率下降集中的环节"
+      },
+      "hybrid": {
+        "rule": {
+          "supported": true,
+          "status": "meet",
+          "verdict": "有经历支持",
+          "reason": "简历原句中有可归属本人且已发生的对应动作。",
+          "profileValue": "实践经历：按渠道拆解报名漏斗，定位转化率下降集中的环节"
+        },
+        "reviewed": {
+          "label": "entailment",
+          "scores": {
+            "entailment": 0.9601238904976068,
+            "neutral": 0.036074819443243034,
+            "contradiction": 0.0038012900591501498
+          },
+          "durationMs": 11.843707999999992,
+          "entailmentThreshold": 0.55,
+          "marginThreshold": 0.1,
+          "accepted": true,
+          "reason": "模型支持该陈述，且置信度与标签间隔均达到阈值。"
+        },
+        "supported": true,
+        "verdict": "有经历支持",
+        "reason": "简历原句中有可归属本人且已发生的对应动作。",
+        "durationMs": 12.042749000000072
+      },
+      "baselineCorrect": true,
+      "hybridCorrect": true
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 import type { Scenario } from '../../src/types';
 import { APPROVED_SCENARIOS } from './tasks';
-export { ALL_TASKS, APPROVED_SCENARIOS, APPROVED_TASKS, BUILT_IN_TASKS, officialTaskIds, taskById } from './tasks';
-export type { TaskDefinition } from './tasks';
+export { ALL_TASKS, APPROVED_SCENARIOS, APPROVED_TASKS, BUILT_IN_TASKS, officialTaskIds, publishedTaskEvidenceInputs, taskById } from './tasks';
+export type { TaskDefinition, TaskEvidenceRule } from './tasks';
 
 const metricAnomaly: Scenario = {
   id: 'metric-anomaly',

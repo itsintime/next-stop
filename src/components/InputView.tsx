@@ -1,55 +1,41 @@
 import { useState } from 'react';
 import type { Job } from '../types';
 import { createSampleJobs } from '../data/samples';
+import { hasDraftContent, type JobDraft } from '../job-draft';
 import { normalizeName, uid } from '../utils';
 import { ConfirmDialog } from './Modal';
 import { IconArrowLeft, IconArrowRight, IconEdit, IconLink, IconSpark } from './Icons';
 
 interface InputViewProps {
-  initialJob: Job | null;
-  editing: boolean;
+  draft: JobDraft;
   resumeName?: string;
   onBack: () => void;
+  onDraftChange: (patch: Partial<Job>) => void;
+  onDiscard: () => void;
   onAnalyze: (job: Job) => void;
   onEditResume: () => void;
   showToast: (message: string) => void;
 }
 
-function createEmptyJob(): Job {
-  return {
-    id: uid('job'),
-    name: '',
-    link: '',
-    rawText: '',
-    extraction: 'pending',
-    items: [],
-  };
-}
-
-function cloneJob(job: Job): Job {
-  return {
-    ...job,
-    items: job.items.map((item) => ({ ...item })),
-  };
-}
-
 export function InputView({
-  initialJob,
-  editing,
+  draft,
   resumeName,
   onBack,
+  onDraftChange,
+  onDiscard,
   onAnalyze,
   onEditResume,
   showToast,
 }: InputViewProps) {
-  const [job, setJob] = useState<Job>(() => (initialJob ? cloneJob(initialJob) : createEmptyJob()));
   const [inlineError, setInlineError] = useState('');
   const [pendingSample, setPendingSample] = useState<number | null>(null);
-  const isEditing = editing;
+  const [discardConfirm, setDiscardConfirm] = useState(false);
+  const job = draft.job;
+  const isEditing = draft.editing;
 
   const update = (patch: Partial<Job>) => {
     setInlineError('');
-    setJob((prev) => ({ ...prev, ...patch }));
+    onDraftChange(patch);
   };
 
   const analyze = () => {
@@ -73,9 +59,10 @@ export function InputView({
   const loadSample = (index: number) => {
     const sample = createSampleJobs()[index];
     if (!sample) return;
-    setJob({
-      ...cloneJob(sample),
-      id: uid('job'),
+    onDraftChange({
+      ...sample,
+      id: isEditing ? job.id : uid('job'),
+      items: sample.items.map((item) => ({ ...item })),
       isSample: true,
     });
     setInlineError('');
@@ -84,11 +71,19 @@ export function InputView({
   };
 
   const requestSample = (index: number) => {
-    if (job.rawText.trim()) {
+    if (hasDraftContent(job)) {
       setPendingSample(index);
       return;
     }
     loadSample(index);
+  };
+
+  const requestDiscard = () => {
+    if (hasDraftContent(job)) {
+      setDiscardConfirm(true);
+      return;
+    }
+    onDiscard();
   };
 
   return (
@@ -180,13 +175,18 @@ export function InputView({
         ) : null}
 
         <div className="input-analyze-row">
-          <div className="sample-links">
-            <span>没有现成 JD？</span>
-            <button className="text-btn small" onClick={() => requestSample(0)}>
-              <IconSpark size={12} /> 载入示例 A
-            </button>
-            <button className="text-btn small" onClick={() => requestSample(1)}>
-              载入示例 B
+          <div className="input-footer-left">
+            <div className="sample-links">
+              <span>没有现成 JD？</span>
+              <button className="text-btn small" onClick={() => requestSample(0)}>
+                <IconSpark size={12} /> 载入示例 A
+              </button>
+              <button className="text-btn small" onClick={() => requestSample(1)}>
+                载入示例 B
+              </button>
+            </div>
+            <button className="text-btn small discard-draft-btn" onClick={requestDiscard}>
+              放弃草稿
             </button>
           </div>
           <button className="btn btn-primary btn-large" onClick={analyze}>
@@ -206,6 +206,20 @@ export function InputView({
             const index = pendingSample;
             setPendingSample(null);
             loadSample(index);
+          }}
+        />
+      ) : null}
+
+      {discardConfirm ? (
+        <ConfirmDialog
+          title="放弃这份草稿？"
+          body="当前未提交的岗位名称、JD 正文和来源链接将被清除。"
+          confirmLabel="放弃草稿"
+          danger
+          onCancel={() => setDiscardConfirm(false)}
+          onConfirm={() => {
+            setDiscardConfirm(false);
+            onDiscard();
           }}
         />
       ) : null}

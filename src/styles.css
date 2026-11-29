@@ -565,6 +565,15 @@ select.input {
   font-size: 14px;
 }
 
+.draft-banner {
+  border-color: rgba(176, 126, 53, 0.28);
+  background: rgba(247, 236, 210, 0.62);
+}
+
+.draft-banner .saved-label {
+  color: #916522;
+}
+
 .hero-visual {
   position: relative;
   min-height: 470px;
@@ -3220,6 +3229,17 @@ select.input {
   font-size: 12px;
 }
 
+.input-footer-left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+}
+
+.discard-draft-btn {
+  color: var(--red);
+}
+
 .input-analyze-row {
   display: flex;
   align-items: center;
@@ -3363,6 +3383,35 @@ select.input {
   gap: 5px;
   color: var(--muted-2);
   font-size: 10.5px;
+}
+
+.demo-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+  padding: 12px 15px;
+  border: 1px solid rgba(46, 94, 134, 0.22);
+  border-left: 3px solid var(--blue);
+  border-radius: 12px;
+  background: linear-gradient(90deg, rgba(232, 241, 248, 0.94), rgba(255, 253, 248, 0.88));
+  color: var(--blue);
+}
+
+.demo-banner div {
+  display: grid;
+  gap: 3px;
+}
+
+.demo-banner strong {
+  font-size: 12px;
+}
+
+.demo-banner span {
+  color: var(--muted);
+  font-size: 10.5px;
+  line-height: 1.5;
 }
 
 .analysis-head {
@@ -5420,6 +5469,11 @@ button.overview-metric.zero {
     padding: 12px;
   }
 
+  .demo-banner {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
   .advice-copy {
     flex-basis: calc(100% - 40px);
   }
@@ -5641,6 +5695,48 @@ button.overview-metric.zero {
   font-size: 9px;
   font-weight: 700;
   white-space: nowrap;
+}
+
+.admin-top-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-self: end;
+}
+
+.admin-login {
+  width: min(460px, 100%);
+  margin: 56px auto 0;
+  padding: 26px;
+  display: grid;
+  gap: 14px;
+}
+
+.admin-login-head {
+  display: grid;
+  gap: 6px;
+}
+
+.admin-login-head .admin-badge {
+  justify-self: start;
+  align-self: center;
+}
+
+.admin-login h2 {
+  font-family: var(--font-serif);
+  font-size: 24px;
+  line-height: 1.25;
+}
+
+.admin-login p {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.admin-login code {
+  font-family: var(--font-mono);
+  font-size: 10px;
 }
 
 .admin-page {

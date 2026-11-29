@@ -1,0 +1,5687 @@
+{
+  "createdAt": "2026-11-29T08:23:40.399Z",
+  "dataset": "regression",
+  "input": "supplement",
+  "model": {
+    "id": "LTP/small",
+    "revision": "dea87bf0da3c5d054bbd426a78d7fa9efd347799",
+    "ltp": "4.2.13",
+    "torch": "2.15.0",
+    "transformers": "4.57.6",
+    "huggingfaceHub": "0.36.2"
+  },
+  "timing": {
+    "beforeLoadMs": 241.0322920186445,
+    "afterLoadMs": 207.80779200140387,
+    "beforeParseMs": 65.37837500218302,
+    "afterParseMs": 64.74154198076576
+  },
+  "summary": {
+    "total": 8,
+    "positives": 4,
+    "negatives": 4,
+    "baseline": {
+      "supportedPositives": 4,
+      "falsePositives": 4,
+      "pending": 0,
+      "excluded": 0,
+      "correctQuotes": 4,
+      "parseFailures": 0
+    },
+    "before": {
+      "supportedPositives": 3,
+      "falsePositives": 3,
+      "pending": 1,
+      "excluded": 1,
+      "correctQuotes": 3,
+      "parseFailures": 0
+    },
+    "after": {
+      "supportedPositives": 4,
+      "falsePositives": 0,
+      "pending": 1,
+      "excluded": 3,
+      "correctQuotes": 4,
+      "parseFailures": 0
+    }
+  },
+  "results": [
+    {
+      "case": {
+        "id": "reg-mobile-reference",
+        "split": "known",
+        "direction": "视觉设计",
+        "category": "动作对象错配",
+        "expected": "reject",
+        "jd": "负责移动端信息层级设计。",
+        "resultId": "cap:task:mobile-hierarchy",
+        "candidate": "根据手机端设计稿优化桌面端信息层级",
+        "hypothesis": "求职者本人优化移动端信息层级",
+        "quote": "优化桌面端信息层级",
+        "input": "supplement"
+      },
+      "target": {
+        "text": "移动端信息层级设计",
+        "source": "capability:mobile-hierarchy+item"
+      },
+      "baseline": {
+        "supported": true,
+        "verdict": "有经历支持",
+        "reason": "保留 1 条有效候选；0 条被排除或待核对。",
+        "evidenceText": "根据手机端设计稿优化桌面端信息层级",
+        "itemId": "auto-mx1ko912-1",
+        "itemQuote": "负责移动端信息层级设计",
+        "targetText": "移动端信息层级设计",
+        "targetSource": "capability:mobile-hierarchy+item",
+        "coveredObjects": [
+          "信息层级"
+        ],
+        "missingObjects": [],
+        "candidates": [
+          {
+            "text": "根据手机端设计稿优化桌面端信息层级",
+            "claims": [
+              {
+                "clause": "根据手机端设计稿优化桌面端信息层级",
+                "start": 5,
+                "end": 7,
+                "actor": "unspecified",
+                "role": "unspecified",
+                "action": "设计",
+                "object": "信息层级",
+                "matchedObjects": [
+                  "信息层级"
+                ],
+                "qualifier": "手机端",
+                "conditions": [
+                  {
+                    "label": "移动端",
+                    "status": "met"
+                  }
+                ],
+                "completion": "actual"
+              },
+              {
+                "clause": "根据手机端设计稿优化桌面端信息层级",
+                "start": 8,
+                "end": 10,
+                "actor": "unspecified",
+                "role": "unspecified",
+                "action": "优化",
+                "object": "信息层级",
+                "matchedObjects": [
+                  "信息层级"
+                ],
+                "qualifier": "手机端",
+                "conditions": [
+                  {
+                    "label": "移动端",
+                    "status": "met"
+                  }
+                ],
+                "completion": "actual"
+              }
+            ],
+            "rule": {
+              "supported": true,
+              "status": "meet",
+              "verdict": "有补充经历",
+              "reason": "根据用户补充（根据手机端设计稿优化桌面端信息层级）：简历原句中有可归属本人且已发生的对应动作。",
+              "profileValue": "暂无简历证据",
+              "evidenceText": "根据手机端设计稿优化桌面端信息层级",
+              "itemId": "auto-mx1ko917-3",
+              "itemQuote": "负责移动端信息层级设计",
+              "itemValue": "移动端信息层级设计",
+              "capabilityKey": "task:mobile-hierarchy",
+              "capabilityLabel": "移动端信息层级设计",
+              "capabilityQuote": "负责移动端信息层级设计",
+              "taskKey": "mobile-hierarchy"
+            },
+            "disposition": "retained",
+            "reasons": [
+              "目标动作、对象和完成状态明确"
+            ],
+            "durationMs": 1.5390840000000026
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 9.253209000000005
+      },
+      "before": {
+        "supported": true,
+        "verdict": "有经历支持",
+        "reason": "LTP 保留 1 条对齐候选。",
+        "evidenceText": "根据手机端设计稿优化桌面端信息层级",
+        "candidates": [
+          {
+            "text": "根据手机端设计稿优化桌面端信息层级",
+            "baselineDisposition": "retained",
+            "disposition": "retained",
+            "reasons": [
+              "LTP 动作、对象和条件对齐"
+            ],
+            "alignment": {
+              "action": {
+                "source": "srl",
+                "predicate": "优化",
+                "action": "优化",
+                "tokenStart": 3,
+                "tokenEnd": 3,
+                "start": 8,
+                "end": 10,
+                "actor": "unknown",
+                "arguments": [
+                  {
+                    "role": "ARGM-MNR",
+                    "text": "根据手机端设计稿",
+                    "start": 0,
+                    "end": 8
+                  },
+                  {
+                    "role": "A1",
+                    "text": "桌面端信息层级",
+                    "start": 10,
+                    "end": 17
+                  }
+                ]
+              },
+              "matchedObjects": [
+                "信息层级"
+              ],
+              "conditions": [
+                {
+                  "label": "移动端",
+                  "status": "met"
+                }
+              ],
+              "reason": "LTP 动作、对象和条件对齐"
+            },
+            "raw": {
+              "cws": [
+                "根据",
+                "手机端",
+                "设计稿",
+                "优化",
+                "桌面端",
+                "信息",
+                "层级"
+              ],
+              "pos": [
+                "p",
+                "n",
+                "n",
+                "v",
+                "n",
+                "n",
+                "n"
+              ],
+              "ner": [],
+              "srl": [
+                {
+                  "index": 3,
+                  "predicate": "优化",
+                  "arguments": [
+                    [
+                      "ARGM-MNR",
+                      "根据手机端设计稿",
+                      0,
+                      2
+                    ],
+                    [
+                      "A1",
+                      "桌面端信息层级",
+                      4,
+                      6
+                    ]
+                  ]
+                }
+              ],
+              "dep": {
+                "head": [
+                  4,
+                  3,
+                  1,
+                  0,
+                  6,
+                  7,
+                  4
+                ],
+                "label": [
+                  "ADV",
+                  "ATT",
+                  "POB",
+                  "HED",
+                  "ATT",
+                  "ATT",
+                  "VOB"
+                ]
+              }
+            }
+          }
+        ],
+        "parseFailures": 0
+      },
+      "after": {
+        "supported": false,
+        "verdict": "无有效证据",
+        "reason": "LTP 未保留有效候选。",
+        "evidenceText": "",
+        "candidates": [
+          {
+            "text": "根据手机端设计稿优化桌面端信息层级",
+            "baselineDisposition": "retained",
+            "disposition": "excluded",
+            "reasons": [
+              "LTP 当前动作的对象与必要条件冲突"
+            ],
+            "alignment": {
+              "action": {
+                "source": "srl",
+                "predicate": "优化",
+                "action": "优化",
+                "tokenStart": 3,
+                "tokenEnd": 3,
+                "start": 8,
+                "end": 10,
+                "actor": "unknown",
+                "arguments": [
+                  {
+                    "role": "ARGM-MNR",
+                    "text": "根据手机端设计稿",
+                    "start": 0,
+                    "end": 8
+                  },
+                  {
+                    "role": "A1",
+                    "text": "桌面端信息层级",
+                    "start": 10,
+                    "end": 17
+                  }
+                ]
+              },
+              "matchedObjects": [
+                "信息层级"
+              ],
+              "conditions": [
+                {
+                  "label": "移动端",
+                  "status": "conflict"
+                }
+              ],
+              "reason": "LTP 当前动作的对象与必要条件冲突"
+            },
+            "raw": {
+              "cws": [
+                "根据",
+                "手机端",
+                "设计稿",
+                "优化",
+                "桌面端",
+                "信息",
+                "层级"
+              ],
+              "pos": [
+                "p",
+                "n",
+                "n",
+                "v",
+                "n",
+                "n",
+                "n"
+              ],
+              "ner": [],
+              "srl": [
+                {
+                  "index": 3,
+                  "predicate": "优化",
+                  "arguments": [
+                    [
+                      "ARGM-MNR",
+                      "根据手机端设计稿",
+                      0,
+                      2
+                    ],
+                    [
+                      "A1",
+                      "桌面端信息层级",
+                      4,
+                      6
+                    ]
+                  ]
+                }
+              ],
+              "dep": {
+                "head": [
+                  4,
+                  3,
+                  1,
+                  0,
+                  6,
+                  7,
+                  4
+                ],
+                "label": [
+                  "ADV",
+                  "ATT",
+                  "POB",
+                  "HED",
+                  "ATT",
+                  "ATT",
+                  "VOB"
+                ]
+              }
+            }
+          }
+        ],
+        "parseFailures": 0
+      },
+      "baselineCorrect": false,
+      "beforeCorrect": false,
+      "afterCorrect": true,
+      "diagnosis": "角色映射修复负例误认",
+      "beforeRaw": {
+        "text": "根据手机端设计稿优化桌面端信息层级",
+        "tokens": [
+          {
+            "text": "根据",
+            "pos": "p",
+            "start": 0,
+            "end": 2
+          },
+          {
+            "text": "手机端",
+            "pos": "n",
+            "start": 2,
+            "end": 5
+          },
+          {
+            "text": "设计稿",
+            "pos": "n",
+            "start": 5,
+            "end": 8
+          },
+          {
+            "text": "优化",
+            "pos": "v",
+            "start": 8,
+            "end": 10
+          },
+          {
+            "text": "桌面端",
+            "pos": "n",
+            "start": 10,
+            "end": 13
+          },
+          {
+            "text": "信息",
+            "pos": "n",
+            "start": 13,
+            "end": 15
+          },
+          {
+            "text": "层级",
+            "pos": "n",
+            "start": 15,
+            "end": 17
+          }
+        ],
+        "raw": {
+          "cws": [
+            "根据",
+            "手机端",
+            "设计稿",
+            "优化",
+            "桌面端",
+            "信息",
+            "层级"
+          ],
+          "pos": [
+            "p",
+            "n",
+            "n",
+            "v",
+            "n",
+            "n",
+            "n"
+          ],
+          "ner": [],
+          "srl": [
+            {
+              "index": 3,
+              "predicate": "优化",
+              "arguments": [
+                [
+                  "ARGM-MNR",
+                  "根据手机端设计稿",
+                  0,
+                  2
+                ],
+                [
+                  "A1",
+                  "桌面端信息层级",
+                  4,
+                  6
+                ]
+              ]
+            }
+          ],
+          "dep": {
+            "head": [
+              4,
+              3,
+              1,
+              0,
+              6,
+              7,
+              4
+            ],
+            "label": [
+              "ADV",
+              "ATT",
+              "POB",
+              "HED",
+              "ATT",
+              "ATT",
+              "VOB"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "source": "srl",
+            "predicate": "优化",
+            "action": "优化",
+            "tokenStart": 3,
+            "tokenEnd": 3,
+            "start": 8,
+            "end": 10,
+            "actor": "unknown",
+            "arguments": [
+              {
+                "role": "ARGM-MNR",
+                "text": "根据手机端设计稿",
+                "start": 0,
+                "end": 8
+              },
+              {
+                "role": "A1",
+                "text": "桌面端信息层级",
+                "start": 10,
+                "end": 17
+              }
+            ]
+          }
+        ]
+      },
+      "raw": {
+        "text": "根据手机端设计稿优化桌面端信息层级",
+        "tokens": [
+          {
+            "text": "根据",
+            "pos": "p",
+            "start": 0,
+            "end": 2
+          },
+          {
+            "text": "手机端",
+            "pos": "n",
+            "start": 2,
+            "end": 5
+          },
+          {
+            "text": "设计稿",
+            "pos": "n",
+            "start": 5,
+            "end": 8
+          },
+          {
+            "text": "优化",
+            "pos": "v",
+            "start": 8,
+            "end": 10
+          },
+          {
+            "text": "桌面端",
+            "pos": "n",
+            "start": 10,
+            "end": 13
+          },
+          {
+            "text": "信息",
+            "pos": "n",
+            "start": 13,
+            "end": 15
+          },
+          {
+            "text": "层级",
+            "pos": "n",
+            "start": 15,
+            "end": 17
+          }
+        ],
+        "raw": {
+          "cws": [
+            "根据",
+            "手机端",
+            "设计稿",
+            "优化",
+            "桌面端",
+            "信息",
+            "层级"
+          ],
+          "pos": [
+            "p",
+            "n",
+            "n",
+            "v",
+            "n",
+            "n",
+            "n"
+          ],
+          "ner": [],
+          "srl": [
+            {
+              "index": 3,
+              "predicate": "优化",
+              "arguments": [
+                [
+                  "ARGM-MNR",
+                  "根据手机端设计稿",
+                  0,
+                  2
+                ],
+                [
+                  "A1",
+                  "桌面端信息层级",
+                  4,
+                  6
+                ]
+              ]
+            }
+          ],
+          "dep": {
+            "head": [
+              4,
+              3,
+              1,
+              0,
+              6,
+              7,
+              4
+            ],
+            "label": [
+              "ADV",
+              "ATT",
+              "POB",
+              "HED",
+              "ATT",
+              "ATT",
+              "VOB"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "source": "srl",
+            "predicate": "优化",
+            "action": "优化",
+            "tokenStart": 3,
+            "tokenEnd": 3,
+            "start": 8,
+            "end": 10,
+            "actor": "unknown",
+            "arguments": [
+              {
+                "role": "ARGM-MNR",
+                "text": "根据手机端设计稿",
+                "start": 0,
+                "end": 8
+              },
+              {
+                "role": "A1",
+                "text": "桌面端信息层级",
+                "start": 10,
+                "end": 17
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case": {
+        "id": "reg-mobile-both",
+        "split": "known",
+        "direction": "视觉设计",
+        "category": "混合上下文",
+        "expected": "support",
+        "jd": "负责移动端信息层级设计。",
+        "resultId": "cap:task:mobile-hierarchy",
+        "candidate": "重排手机端和桌面端报名页的信息层级",
+        "hypothesis": "求职者本人重排手机端报名页信息层级",
+        "quote": "重排手机端和桌面端报名页的信息层级",
+        "input": "supplement"
+      },
+      "target": {
+        "text": "移动端信息层级设计",
+        "source": "capability:mobile-hierarchy+item"
+      },
+      "baseline": {
+        "supported": true,
+        "verdict": "有经历支持",
+        "reason": "保留 1 条有效候选；0 条被排除或待核对。",
+        "evidenceText": "重排手机端和桌面端报名页的信息层级",
+        "itemId": "auto-mx1ko918-5",
+        "itemQuote": "负责移动端信息层级设计",
+        "targetText": "移动端信息层级设计",
+        "targetSource": "capability:mobile-hierarchy+item",
+        "coveredObjects": [
+          "信息层级"
+        ],
+        "missingObjects": [],
+        "candidates": [
+          {
+            "text": "重排手机端和桌面端报名页的信息层级",
+            "claims": [
+              {
+                "clause": "重排手机端和桌面端报名页的信息层级",
+                "start": 0,
+                "end": 2,
+                "actor": "unspecified",
+                "role": "unspecified",
+                "action": "重排",
+                "object": "信息层级",
+                "matchedObjects": [
+                  "信息层级"
+                ],
+                "qualifier": "手机端",
+                "conditions": [
+                  {
+                    "label": "移动端",
+                    "status": "met"
+                  }
+                ],
+                "completion": "actual"
+              }
+            ],
+            "rule": {
+              "supported": true,
+              "status": "meet",
+              "verdict": "有补充经历",
+              "reason": "根据用户补充（重排手机端和桌面端报名页的信息层级）：简历原句中有可归属本人且已发生的对应动作。",
+              "profileValue": "暂无简历证据",
+              "evidenceText": "重排手机端和桌面端报名页的信息层级",
+              "itemId": "auto-mx1ko918-7",
+              "itemQuote": "负责移动端信息层级设计",
+              "itemValue": "移动端信息层级设计",
+              "capabilityKey": "task:mobile-hierarchy",
+              "capabilityLabel": "移动端信息层级设计",
+              "capabilityQuote": "负责移动端信息层级设计",
+              "taskKey": "mobile-hierarchy"
+            },
+            "disposition": "retained",
+            "reasons": [
+              "目标动作、对象和完成状态明确"
+            ],
+            "durationMs": 0.11737500000000267
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 2.6311660000000003
+      },
+      "before": {
+        "supported": false,
+        "verdict": "证据待核对",
+        "reason": "LTP 待核对：LTP 未找到与目标动作、对象对齐的候选",
+        "evidenceText": "重排手机端和桌面端报名页的信息层级",
+        "candidates": [
+          {
+            "text": "重排手机端和桌面端报名页的信息层级",
+            "baselineDisposition": "retained",
+            "disposition": "needs-review",
+            "reasons": [
+              "LTP 未找到与目标动作、对象对齐的候选"
+            ],
+            "alignment": {
+              "matchedObjects": [],
+              "conditions": [],
+              "reason": "LTP 未找到与目标动作、对象对齐的候选"
+            },
+            "raw": {
+              "cws": [
+                "重",
+                "排",
+                "手机端",
+                "和",
+                "桌面端",
+                "报名页",
+                "的",
+                "信息",
+                "层级"
+              ],
+              "pos": [
+                "d",
+                "v",
+                "n",
+                "c",
+                "n",
+                "n",
+                "u",
+                "n",
+                "n"
+              ],
+              "ner": [],
+              "srl": [
+                {
+                  "index": 1,
+                  "predicate": "排",
+                  "arguments": [
+                    [
+                      "ARGM-ADV",
+                      "重",
+                      0,
+                      0
+                    ]
+                  ]
+                }
+              ],
+              "dep": {
+                "head": [
+                  2,
+                  9,
+                  2,
+                  5,
+                  3,
+                  9,
+                  6,
+                  9,
+                  0
+                ],
+                "label": [
+                  "ADV",
+                  "ATT",
+                  "VOB",
+                  "LAD",
+                  "COO",
+                  "ATT",
+                  "RAD",
+                  "ATT",
+                  "HED"
+                ]
+              }
+            }
+          }
+        ],
+        "parseFailures": 0
+      },
+      "after": {
+        "supported": true,
+        "verdict": "有经历支持",
+        "reason": "LTP 保留 1 条角色对齐候选。",
+        "evidenceText": "重排手机端和桌面端报名页的信息层级",
+        "candidates": [
+          {
+            "text": "重排手机端和桌面端报名页的信息层级",
+            "baselineDisposition": "retained",
+            "disposition": "retained",
+            "reasons": [
+              "LTP 语义角色、对象和条件对齐"
+            ],
+            "alignment": {
+              "action": {
+                "source": "srl",
+                "predicate": "排",
+                "action": "重排",
+                "tokenStart": 0,
+                "tokenEnd": 1,
+                "start": 0,
+                "end": 2,
+                "actor": "unknown",
+                "arguments": [
+                  {
+                    "role": "ARGM-ADV",
+                    "text": "重",
+                    "start": 0,
+                    "end": 1
+                  },
+                  {
+                    "role": "A1",
+                    "text": "手机端和桌面端报名页的信息层级",
+                    "start": 2,
+                    "end": 17
+                  }
+                ]
+              },
+              "matchedObjects": [
+                "信息层级"
+              ],
+              "conditions": [
+                {
+                  "label": "移动端",
+                  "status": "met"
+                }
+              ],
+              "reason": "LTP 语义角色、对象和条件对齐"
+            },
+            "raw": {
+              "cws": [
+                "重",
+                "排",
+                "手机端",
+                "和",
+                "桌面端",
+                "报名页",
+                "的",
+                "信息",
+                "层级"
+              ],
+              "pos": [
+                "d",
+                "v",
+                "n",
+                "c",
+                "n",
+                "n",
+                "u",
+                "n",
+                "n"
+              ],
+              "ner": [],
+              "srl": [
+                {
+                  "index": 1,
+                  "predicate": "排",
+                  "arguments": [
+                    [
+                      "ARGM-ADV",
+                      "重",
+                      0,
+                      0
+                    ]
+                  ]
+                }
+              ],
+              "dep": {
+                "head": [
+                  2,
+                  9,
+                  2,
+                  5,
+                  3,
+                  9,
+                  6,
+                  9,
+                  0
+                ],
+                "label": [
+                  "ADV",
+                  "ATT",
+                  "VOB",
+                  "LAD",
+                  "COO",
+                  "ATT",
+                  "RAD",
+                  "ATT",
+                  "HED"
+                ]
+              }
+            }
+          }
+        ],
+        "parseFailures": 0
+      },
+      "baselineCorrect": true,
+      "beforeCorrect": false,
+      "afterCorrect": true,
+      "diagnosis": "角色映射找回正例",
+      "beforeRaw": {
+        "text": "重排手机端和桌面端报名页的信息层级",
+        "tokens": [
+          {
+            "text": "重",
+            "pos": "d",
+            "start": 0,
+            "end": 1
+          },
+          {
+            "text": "排",
+            "pos": "v",
+            "start": 1,
+            "end": 2
+          },
+          {
+            "text": "手机端",
+            "pos": "n",
+            "start": 2,
+            "end": 5
+          },
+          {
+            "text": "和",
+            "pos": "c",
+            "start": 5,
+            "end": 6
+          },
+          {
+            "text": "桌面端",
+            "pos": "n",
+            "start": 6,
+            "end": 9
+          },
+          {
+            "text": "报名页",
+            "pos": "n",
+            "start": 9,
+            "end": 12
+          },
+          {
+            "text": "的",
+            "pos": "u",
+            "start": 12,
+            "end": 13
+          },
+          {
+            "text": "信息",
+            "pos": "n",
+            "start": 13,
+            "end": 15
+          },
+          {
+            "text": "层级",
+            "pos": "n",
+            "start": 15,
+            "end": 17
+          }
+        ],
+        "raw": {
+          "cws": [
+            "重",
+            "排",
+            "手机端",
+            "和",
+            "桌面端",
+            "报名页",
+            "的",
+            "信息",
+            "层级"
+          ],
+          "pos": [
+            "d",
+            "v",
+            "n",
+            "c",
+            "n",
+            "n",
+            "u",
+            "n",
+            "n"
+          ],
+          "ner": [],
+          "srl": [
+            {
+              "index": 1,
+              "predicate": "排",
+              "arguments": [
+                [
+                  "ARGM-ADV",
+                  "重",
+                  0,
+                  0
+                ]
+              ]
+            }
+          ],
+          "dep": {
+            "head": [
+              2,
+              9,
+              2,
+              5,
+              3,
+              9,
+              6,
+              9,
+              0
+            ],
+            "label": [
+              "ADV",
+              "ATT",
+              "VOB",
+              "LAD",
+              "COO",
+              "ATT",
+              "RAD",
+              "ATT",
+              "HED"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "source": "srl",
+            "predicate": "排",
+            "action": "排",
+            "tokenStart": 1,
+            "tokenEnd": 1,
+            "start": 1,
+            "end": 2,
+            "actor": "unknown",
+            "arguments": [
+              {
+                "role": "ARGM-ADV",
+                "text": "重",
+                "start": 0,
+                "end": 1
+              },
+              {
+                "role": "A1",
+                "text": "手机端和桌面端报名页的信息层级",
+                "start": 2,
+                "end": 17
+              }
+            ]
+          }
+        ]
+      },
+      "raw": {
+        "text": "重排手机端和桌面端报名页的信息层级",
+        "tokens": [
+          {
+            "text": "重",
+            "pos": "d",
+            "start": 0,
+            "end": 1
+          },
+          {
+            "text": "排",
+            "pos": "v",
+            "start": 1,
+            "end": 2
+          },
+          {
+            "text": "手机端",
+            "pos": "n",
+            "start": 2,
+            "end": 5
+          },
+          {
+            "text": "和",
+            "pos": "c",
+            "start": 5,
+            "end": 6
+          },
+          {
+            "text": "桌面端",
+            "pos": "n",
+            "start": 6,
+            "end": 9
+          },
+          {
+            "text": "报名页",
+            "pos": "n",
+            "start": 9,
+            "end": 12
+          },
+          {
+            "text": "的",
+            "pos": "u",
+            "start": 12,
+            "end": 13
+          },
+          {
+            "text": "信息",
+            "pos": "n",
+            "start": 13,
+            "end": 15
+          },
+          {
+            "text": "层级",
+            "pos": "n",
+            "start": 15,
+            "end": 17
+          }
+        ],
+        "raw": {
+          "cws": [
+            "重",
+            "排",
+            "手机端",
+            "和",
+            "桌面端",
+            "报名页",
+            "的",
+            "信息",
+            "层级"
+          ],
+          "pos": [
+            "d",
+            "v",
+            "n",
+            "c",
+            "n",
+            "n",
+            "u",
+            "n",
+            "n"
+          ],
+          "ner": [],
+          "srl": [
+            {
+              "index": 1,
+              "predicate": "排",
+              "arguments": [
+                [
+                  "ARGM-ADV",
+                  "重",
+                  0,
+                  0
+                ]
+              ]
+            }
+          ],
+          "dep": {
+            "head": [
+              2,
+              9,
+              2,
+              5,
+              3,
+              9,
+              6,
+              9,
+              0
+            ],
+            "label": [
+              "ADV",
+              "ATT",
+              "VOB",
+              "LAD",
+              "COO",
+              "ATT",
+              "RAD",
+              "ATT",
+              "HED"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "source": "srl",
+            "predicate": "排",
+            "action": "重排",
+            "tokenStart": 0,
+            "tokenEnd": 1,
+            "start": 0,
+            "end": 2,
+            "actor": "unknown",
+            "arguments": [
+              {
+                "role": "ARGM-ADV",
+                "text": "重",
+                "start": 0,
+                "end": 1
+              },
+              {
+                "role": "A1",
+                "text": "手机端和桌面端报名页的信息层级",
+                "start": 2,
+                "end": 17
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case": {
+        "id": "reg-data-two-actions",
+        "split": "known",
+        "direction": "数据分析",
+        "category": "混合上下文",
+        "expected": "support",
+        "jd": "负责排查支付转化率异常。",
+        "resultId": "cap:task:metric-anomaly",
+        "candidate": "排查支付转化率异常并汇报活跃率周报",
+        "hypothesis": "求职者本人排查支付转化率异常",
+        "quote": "排查支付转化率异常",
+        "input": "supplement"
+      },
+      "target": {
+        "text": "排查支付转化率异常",
+        "source": "capability:metric-anomaly+action-fragment"
+      },
+      "baseline": {
+        "supported": true,
+        "verdict": "有经历支持",
+        "reason": "保留 1 条有效候选；0 条被排除或待核对。",
+        "evidenceText": "排查支付转化率异常并汇报活跃率周报",
+        "itemId": "auto-mx1ko919-9",
+        "itemQuote": "负责排查支付转化率异常",
+        "targetText": "排查支付转化率异常",
+        "targetSource": "capability:metric-anomaly+action-fragment",
+        "coveredObjects": [
+          "支付转化率"
+        ],
+        "missingObjects": [],
+        "candidates": [
+          {
+            "text": "排查支付转化率异常并汇报活跃率周报",
+            "claims": [
+              {
+                "clause": "排查支付转化率异常并汇报活跃率周报",
+                "start": 0,
+                "end": 2,
+                "actor": "unspecified",
+                "role": "unspecified",
+                "action": "排查",
+                "object": "支付转化率",
+                "matchedObjects": [
+                  "支付转化率"
+                ],
+                "qualifier": "",
+                "conditions": [],
+                "completion": "actual"
+              }
+            ],
+            "rule": {
+              "supported": true,
+              "status": "meet",
+              "verdict": "有补充经历",
+              "reason": "根据用户补充（排查支付转化率异常并汇报活跃率周报）：简历原句中有可归属本人且已发生的对应动作。",
+              "profileValue": "暂无简历证据",
+              "evidenceText": "排查支付转化率异常并汇报活跃率周报",
+              "itemId": "auto-mx1ko919-b",
+              "itemQuote": "负责排查支付转化率异常",
+              "itemValue": "排查指标异常",
+              "capabilityKey": "task:metric-anomaly",
+              "capabilityLabel": "排查指标异常",
+              "capabilityQuote": "负责排查支付转化率异常",
+              "taskKey": "metric-anomaly"
+            },
+            "disposition": "retained",
+            "reasons": [
+              "目标动作、对象和完成状态明确"
+            ],
+            "durationMs": 0.14883299999999622
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 2.167499999999997
+      },
+      "before": {
+        "supported": true,
+        "verdict": "有经历支持",
+        "reason": "LTP 保留 1 条对齐候选。",
+        "evidenceText": "排查支付转化率异常并汇报活跃率周报",
+        "candidates": [
+          {
+            "text": "排查支付转化率异常并汇报活跃率周报",
+            "baselineDisposition": "retained",
+            "disposition": "retained",
+            "reasons": [
+              "LTP 动作、对象和条件对齐"
+            ],
+            "alignment": {
+              "action": {
+                "source": "srl",
+                "predicate": "异常",
+                "action": "排查",
+                "tokenStart": 0,
+                "tokenEnd": 1,
+                "start": 0,
+                "end": 2,
+                "actor": "unknown",
+                "arguments": [
+                  {
+                    "role": "A0",
+                    "text": "支付转化率",
+                    "start": 2,
+                    "end": 7
+                  },
+                  {
+                    "role": "A1",
+                    "text": "支付转化率异常",
+                    "start": 2,
+                    "end": 9
+                  }
+                ]
+              },
+              "matchedObjects": [
+                "支付转化率"
+              ],
+              "conditions": [],
+              "reason": "LTP 动作、对象和条件对齐"
+            },
+            "raw": {
+              "cws": [
+                "排",
+                "查",
+                "支付",
+                "转化率",
+                "异常",
+                "并",
+                "汇报",
+                "活跃率",
+                "周报"
+              ],
+              "pos": [
+                "v",
+                "v",
+                "v",
+                "n",
+                "a",
+                "c",
+                "v",
+                "n",
+                "v"
+              ],
+              "ner": [],
+              "srl": [
+                {
+                  "index": 4,
+                  "predicate": "异常",
+                  "arguments": [
+                    [
+                      "A0",
+                      "支付转化率",
+                      2,
+                      3
+                    ]
+                  ]
+                }
+              ],
+              "dep": {
+                "head": [
+                  0,
+                  1,
+                  4,
+                  5,
+                  1,
+                  9,
+                  8,
+                  9,
+                  5
+                ],
+                "label": [
+                  "HED",
+                  "COO",
+                  "ATT",
+                  "SBV",
+                  "VOB",
+                  "ADV",
+                  "ATT",
+                  "FOB",
+                  "COO"
+                ]
+              }
+            }
+          }
+        ],
+        "parseFailures": 0
+      },
+      "after": {
+        "supported": true,
+        "verdict": "有经历支持",
+        "reason": "LTP 保留 1 条角色对齐候选。",
+        "evidenceText": "排查支付转化率异常并汇报活跃率周报",
+        "candidates": [
+          {
+            "text": "排查支付转化率异常并汇报活跃率周报",
+            "baselineDisposition": "retained",
+            "disposition": "retained",
+            "reasons": [
+              "LTP 语义角色、对象和条件对齐"
+            ],
+            "alignment": {
+              "action": {
+                "source": "srl",
+                "predicate": "异常",
+                "action": "排查",
+                "tokenStart": 0,
+                "tokenEnd": 1,
+                "start": 0,
+                "end": 2,
+                "actor": "unknown",
+                "arguments": [
+                  {
+                    "role": "A0",
+                    "text": "支付转化率",
+                    "start": 2,
+                    "end": 7
+                  },
+                  {
+                    "role": "A1",
+                    "text": "支付转化率异常",
+                    "start": 2,
+                    "end": 9
+                  }
+                ]
+              },
+              "matchedObjects": [
+                "支付转化率"
+              ],
+              "conditions": [],
+              "reason": "LTP 语义角色、对象和条件对齐"
+            },
+            "raw": {
+              "cws": [
+                "排",
+                "查",
+                "支付",
+                "转化率",
+                "异常",
+                "并",
+                "汇报",
+                "活跃率",
+                "周报"
+              ],
+              "pos": [
+                "v",
+                "v",
+                "v",
+                "n",
+                "a",
+                "c",
+                "v",
+                "n",
+                "v"
+              ],
+              "ner": [],
+              "srl": [
+                {
+                  "index": 4,
+                  "predicate": "异常",
+                  "arguments": [
+                    [
+                      "A0",
+                      "支付转化率",
+                      2,
+                      3
+                    ]
+                  ]
+                }
+              ],
+              "dep": {
+                "head": [
+                  0,
+                  1,
+                  4,
+                  5,
+                  1,
+                  9,
+                  8,
+                  9,
+                  5
+                ],
+                "label": [
+                  "HED",
+                  "COO",
+                  "ATT",
+                  "SBV",
+                  "VOB",
+                  "ADV",
+                  "ATT",
+                  "FOB",
+                  "COO"
+                ]
+              }
+            }
+          }
+        ],
+        "parseFailures": 0
+      },
+      "baselineCorrect": true,
+      "beforeCorrect": true,
+      "afterCorrect": true,
+      "diagnosis": "无差异",
+      "beforeRaw": {
+        "text": "排查支付转化率异常并汇报活跃率周报",
+        "tokens": [
+          {
+            "text": "排",
+            "pos": "v",
+            "start": 0,
+            "end": 1
+          },
+          {
+            "text": "查",
+            "pos": "v",
+            "start": 1,
+            "end": 2
+          },
+          {
+            "text": "支付",
+            "pos": "v",
+            "start": 2,
+            "end": 4
+          },
+          {
+            "text": "转化率",
+            "pos": "n",
+            "start": 4,
+            "end": 7
+          },
+          {
+            "text": "异常",
+            "pos": "a",
+            "start": 7,
+            "end": 9
+          },
+          {
+            "text": "并",
+            "pos": "c",
+            "start": 9,
+            "end": 10
+          },
+          {
+            "text": "汇报",
+            "pos": "v",
+            "start": 10,
+            "end": 12
+          },
+          {
+            "text": "活跃率",
+            "pos": "n",
+            "start": 12,
+            "end": 15
+          },
+          {
+            "text": "周报",
+            "pos": "v",
+            "start": 15,
+            "end": 17
+          }
+        ],
+        "raw": {
+          "cws": [
+            "排",
+            "查",
+            "支付",
+            "转化率",
+            "异常",
+            "并",
+            "汇报",
+            "活跃率",
+            "周报"
+          ],
+          "pos": [
+            "v",
+            "v",
+            "v",
+            "n",
+            "a",
+            "c",
+            "v",
+            "n",
+            "v"
+          ],
+          "ner": [],
+          "srl": [
+            {
+              "index": 4,
+              "predicate": "异常",
+              "arguments": [
+                [
+                  "A0",
+                  "支付转化率",
+                  2,
+                  3
+                ]
+              ]
+            }
+          ],
+          "dep": {
+            "head": [
+              0,
+              1,
+              4,
+              5,
+              1,
+              9,
+              8,
+              9,
+              5
+            ],
+            "label": [
+              "HED",
+              "COO",
+              "ATT",
+              "SBV",
+              "VOB",
+              "ADV",
+              "ATT",
+              "FOB",
+              "COO"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "source": "srl",
+            "predicate": "异常",
+            "action": "排查",
+            "tokenStart": 0,
+            "tokenEnd": 1,
+            "start": 0,
+            "end": 2,
+            "actor": "unknown",
+            "arguments": [
+              {
+                "role": "A0",
+                "text": "支付转化率",
+                "start": 2,
+                "end": 7
+              },
+              {
+                "role": "A1",
+                "text": "支付转化率异常",
+                "start": 2,
+                "end": 9
+              }
+            ]
+          },
+          {
+            "source": "dep",
+            "predicate": "汇报",
+            "action": "汇报",
+            "tokenStart": 6,
+            "tokenEnd": 6,
+            "start": 10,
+            "end": 12,
+            "actor": "unknown",
+            "arguments": []
+          }
+        ]
+      },
+      "raw": {
+        "text": "排查支付转化率异常并汇报活跃率周报",
+        "tokens": [
+          {
+            "text": "排",
+            "pos": "v",
+            "start": 0,
+            "end": 1
+          },
+          {
+            "text": "查",
+            "pos": "v",
+            "start": 1,
+            "end": 2
+          },
+          {
+            "text": "支付",
+            "pos": "v",
+            "start": 2,
+            "end": 4
+          },
+          {
+            "text": "转化率",
+            "pos": "n",
+            "start": 4,
+            "end": 7
+          },
+          {
+            "text": "异常",
+            "pos": "a",
+            "start": 7,
+            "end": 9
+          },
+          {
+            "text": "并",
+            "pos": "c",
+            "start": 9,
+            "end": 10
+          },
+          {
+            "text": "汇报",
+            "pos": "v",
+            "start": 10,
+            "end": 12
+          },
+          {
+            "text": "活跃率",
+            "pos": "n",
+            "start": 12,
+            "end": 15
+          },
+          {
+            "text": "周报",
+            "pos": "v",
+            "start": 15,
+            "end": 17
+          }
+        ],
+        "raw": {
+          "cws": [
+            "排",
+            "查",
+            "支付",
+            "转化率",
+            "异常",
+            "并",
+            "汇报",
+            "活跃率",
+            "周报"
+          ],
+          "pos": [
+            "v",
+            "v",
+            "v",
+            "n",
+            "a",
+            "c",
+            "v",
+            "n",
+            "v"
+          ],
+          "ner": [],
+          "srl": [
+            {
+              "index": 4,
+              "predicate": "异常",
+              "arguments": [
+                [
+                  "A0",
+                  "支付转化率",
+                  2,
+                  3
+                ]
+              ]
+            }
+          ],
+          "dep": {
+            "head": [
+              0,
+              1,
+              4,
+              5,
+              1,
+              9,
+              8,
+              9,
+              5
+            ],
+            "label": [
+              "HED",
+              "COO",
+              "ATT",
+              "SBV",
+              "VOB",
+              "ADV",
+              "ATT",
+              "FOB",
+              "COO"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "source": "srl",
+            "predicate": "异常",
+            "action": "排查",
+            "tokenStart": 0,
+            "tokenEnd": 1,
+            "start": 0,
+            "end": 2,
+            "actor": "unknown",
+            "arguments": [
+              {
+                "role": "A0",
+                "text": "支付转化率",
+                "start": 2,
+                "end": 7
+              },
+              {
+                "role": "A1",
+                "text": "支付转化率异常",
+                "start": 2,
+                "end": 9
+              }
+            ]
+          },
+          {
+            "source": "dep",
+            "predicate": "汇报",
+            "action": "汇报",
+            "tokenStart": 6,
+            "tokenEnd": 6,
+            "start": 10,
+            "end": 12,
+            "actor": "unknown",
+            "arguments": [
+              {
+                "role": "A1",
+                "text": "活跃率",
+                "start": 12,
+                "end": 15
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case": {
+        "id": "reg-prototype-reference",
+        "split": "known",
+        "direction": "产品",
+        "category": "动作对象错配",
+        "expected": "reject",
+        "jd": "根据用户反馈迭代原型。",
+        "resultId": "cap:task:prototype-iteration",
+        "candidate": "我根据用户反馈调整海报并按品牌规范修改原型",
+        "hypothesis": "求职者本人根据用户反馈修改原型",
+        "quote": "修改原型",
+        "input": "supplement"
+      },
+      "target": {
+        "text": "根据用户反馈迭代原型",
+        "source": "capability:task:prototype-iteration"
+      },
+      "baseline": {
+        "supported": true,
+        "verdict": "有经历支持",
+        "reason": "保留 1 条有效候选；0 条被排除或待核对。",
+        "evidenceText": "我根据用户反馈调整海报并按品牌规范修改原型",
+        "itemId": "auto-mx1ko919-d",
+        "itemQuote": "根据用户反馈迭代原型",
+        "targetText": "根据用户反馈迭代原型",
+        "targetSource": "capability:task:prototype-iteration",
+        "coveredObjects": [
+          "原型"
+        ],
+        "missingObjects": [],
+        "candidates": [
+          {
+            "text": "我根据用户反馈调整海报并按品牌规范修改原型",
+            "claims": [
+              {
+                "clause": "我根据用户反馈调整海报并按品牌规范修改原型",
+                "start": 7,
+                "end": 9,
+                "actor": "self",
+                "role": "unspecified",
+                "action": "调整",
+                "object": "原型",
+                "matchedObjects": [
+                  "原型"
+                ],
+                "qualifier": "",
+                "conditions": [
+                  {
+                    "label": "用户反馈或用户研究",
+                    "status": "met"
+                  }
+                ],
+                "completion": "actual"
+              },
+              {
+                "clause": "我根据用户反馈调整海报并按品牌规范修改原型",
+                "start": 17,
+                "end": 19,
+                "actor": "self",
+                "role": "unspecified",
+                "action": "修改",
+                "object": "原型",
+                "matchedObjects": [
+                  "原型"
+                ],
+                "qualifier": "",
+                "conditions": [
+                  {
+                    "label": "用户反馈或用户研究",
+                    "status": "met"
+                  }
+                ],
+                "completion": "actual"
+              }
+            ],
+            "rule": {
+              "supported": true,
+              "status": "meet",
+              "verdict": "有补充经历",
+              "reason": "根据用户补充（我根据用户反馈调整海报并按品牌规范修改原型）：简历原句中有可归属本人且已发生的对应动作。",
+              "profileValue": "暂无简历证据",
+              "evidenceText": "我根据用户反馈调整海报并按品牌规范修改原型",
+              "itemId": "auto-mx1ko919-e",
+              "itemQuote": "根据用户反馈迭代原型",
+              "itemValue": "根据反馈迭代原型",
+              "capabilityKey": "task:prototype-iteration",
+              "capabilityLabel": "根据反馈迭代原型",
+              "capabilityQuote": "根据用户反馈迭代原型",
+              "taskKey": "prototype-iteration"
+            },
+            "disposition": "retained",
+            "reasons": [
+              "目标动作、对象和完成状态明确"
+            ],
+            "durationMs": 0.10854199999999992
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 1.694749999999999
+      },
+      "before": {
+        "supported": true,
+        "verdict": "有经历支持",
+        "reason": "LTP 保留 1 条对齐候选。",
+        "evidenceText": "我根据用户反馈调整海报并按品牌规范修改原型",
+        "candidates": [
+          {
+            "text": "我根据用户反馈调整海报并按品牌规范修改原型",
+            "baselineDisposition": "retained",
+            "disposition": "retained",
+            "reasons": [
+              "LTP 动作、对象和条件对齐"
+            ],
+            "alignment": {
+              "action": {
+                "source": "srl",
+                "predicate": "调整",
+                "action": "调整",
+                "tokenStart": 4,
+                "tokenEnd": 4,
+                "start": 7,
+                "end": 9,
+                "actor": "self",
+                "arguments": [
+                  {
+                    "role": "A0",
+                    "text": "我",
+                    "start": 0,
+                    "end": 1
+                  },
+                  {
+                    "role": "ARGM-MNR",
+                    "text": "根据用户反馈",
+                    "start": 1,
+                    "end": 7
+                  },
+                  {
+                    "role": "A1",
+                    "text": "海报",
+                    "start": 9,
+                    "end": 11
+                  }
+                ]
+              },
+              "matchedObjects": [
+                "原型"
+              ],
+              "conditions": [
+                {
+                  "label": "用户反馈或用户研究",
+                  "status": "met"
+                }
+              ],
+              "reason": "LTP 动作、对象和条件对齐"
+            },
+            "raw": {
+              "cws": [
+                "我",
+                "根据",
+                "用户",
+                "反馈",
+                "调整",
+                "海报",
+                "并",
+                "按",
+                "品牌",
+                "规范",
+                "修改",
+                "原型"
+              ],
+              "pos": [
+                "r",
+                "p",
+                "n",
+                "v",
+                "v",
+                "n",
+                "c",
+                "p",
+                "n",
+                "n",
+                "v",
+                "n"
+              ],
+              "ner": [],
+              "srl": [
+                {
+                  "index": 4,
+                  "predicate": "调整",
+                  "arguments": [
+                    [
+                      "A0",
+                      "我",
+                      0,
+                      0
+                    ],
+                    [
+                      "ARGM-MNR",
+                      "根据用户反馈",
+                      1,
+                      3
+                    ],
+                    [
+                      "A1",
+                      "海报",
+                      5,
+                      5
+                    ]
+                  ]
+                },
+                {
+                  "index": 10,
+                  "predicate": "修改",
+                  "arguments": [
+                    [
+                      "A0",
+                      "我",
+                      0,
+                      0
+                    ],
+                    [
+                      "ARGM-MNR",
+                      "按品牌规范",
+                      7,
+                      9
+                    ],
+                    [
+                      "A1",
+                      "原型",
+                      11,
+                      11
+                    ]
+                  ]
+                }
+              ],
+              "dep": {
+                "head": [
+                  5,
+                  5,
+                  4,
+                  2,
+                  0,
+                  5,
+                  11,
+                  11,
+                  10,
+                  8,
+                  5,
+                  11
+                ],
+                "label": [
+                  "SBV",
+                  "ADV",
+                  "SBV",
+                  "POB",
+                  "HED",
+                  "VOB",
+                  "ADV",
+                  "ADV",
+                  "ATT",
+                  "POB",
+                  "COO",
+                  "VOB"
+                ]
+              }
+            }
+          }
+        ],
+        "parseFailures": 0
+      },
+      "after": {
+        "supported": false,
+        "verdict": "证据待核对",
+        "reason": "LTP 待核对：LTP 当前动作缺少必要条件",
+        "evidenceText": "我根据用户反馈调整海报并按品牌规范修改原型",
+        "candidates": [
+          {
+            "text": "我根据用户反馈调整海报并按品牌规范修改原型",
+            "baselineDisposition": "retained",
+            "disposition": "needs-review",
+            "reasons": [
+              "LTP 当前动作缺少必要条件"
+            ],
+            "alignment": {
+              "action": {
+                "source": "srl",
+                "predicate": "修改",
+                "action": "修改",
+                "tokenStart": 10,
+                "tokenEnd": 10,
+                "start": 17,
+                "end": 19,
+                "actor": "self",
+                "arguments": [
+                  {
+                    "role": "A0",
+                    "text": "我",
+                    "start": 0,
+                    "end": 1
+                  },
+                  {
+                    "role": "ARGM-MNR",
+                    "text": "按品牌规范",
+                    "start": 12,
+                    "end": 17
+                  },
+                  {
+                    "role": "A1",
+                    "text": "原型",
+                    "start": 19,
+                    "end": 21
+                  }
+                ]
+              },
+              "matchedObjects": [
+                "原型"
+              ],
+              "conditions": [
+                {
+                  "label": "用户反馈或用户研究",
+                  "status": "missing"
+                }
+              ],
+              "reason": "LTP 当前动作缺少必要条件"
+            },
+            "raw": {
+              "cws": [
+                "我",
+                "根据",
+                "用户",
+                "反馈",
+                "调整",
+                "海报",
+                "并",
+                "按",
+                "品牌",
+                "规范",
+                "修改",
+                "原型"
+              ],
+              "pos": [
+                "r",
+                "p",
+                "n",
+                "v",
+                "v",
+                "n",
+                "c",
+                "p",
+                "n",
+                "n",
+                "v",
+                "n"
+              ],
+              "ner": [],
+              "srl": [
+                {
+                  "index": 4,
+                  "predicate": "调整",
+                  "arguments": [
+                    [
+                      "A0",
+                      "我",
+                      0,
+                      0
+                    ],
+                    [
+                      "ARGM-MNR",
+                      "根据用户反馈",
+                      1,
+                      3
+                    ],
+                    [
+                      "A1",
+                      "海报",
+                      5,
+                      5
+                    ]
+                  ]
+                },
+                {
+                  "index": 10,
+                  "predicate": "修改",
+                  "arguments": [
+                    [
+                      "A0",
+                      "我",
+                      0,
+                      0
+                    ],
+                    [
+                      "ARGM-MNR",
+                      "按品牌规范",
+                      7,
+                      9
+                    ],
+                    [
+                      "A1",
+                      "原型",
+                      11,
+                      11
+                    ]
+                  ]
+                }
+              ],
+              "dep": {
+                "head": [
+                  5,
+                  5,
+                  4,
+                  2,
+                  0,
+                  5,
+                  11,
+                  11,
+                  10,
+                  8,
+                  5,
+                  11
+                ],
+                "label": [
+                  "SBV",
+                  "ADV",
+                  "SBV",
+                  "POB",
+                  "HED",
+                  "VOB",
+                  "ADV",
+                  "ADV",
+                  "ATT",
+                  "POB",
+                  "COO",
+                  "VOB"
+                ]
+              }
+            }
+          }
+        ],
+        "parseFailures": 0
+      },
+      "baselineCorrect": false,
+      "beforeCorrect": false,
+      "afterCorrect": true,
+      "diagnosis": "角色映射修复负例误认",
+      "beforeRaw": {
+        "text": "我根据用户反馈调整海报并按品牌规范修改原型",
+        "tokens": [
+          {
+            "text": "我",
+            "pos": "r",
+            "start": 0,
+            "end": 1
+          },
+          {
+            "text": "根据",
+            "pos": "p",
+            "start": 1,
+            "end": 3
+          },
+          {
+            "text": "用户",
+            "pos": "n",
+            "start": 3,
+            "end": 5
+          },
+          {
+            "text": "反馈",
+            "pos": "v",
+            "start": 5,
+            "end": 7
+          },
+          {
+            "text": "调整",
+            "pos": "v",
+            "start": 7,
+            "end": 9
+          },
+          {
+            "text": "海报",
+            "pos": "n",
+            "start": 9,
+            "end": 11
+          },
+          {
+            "text": "并",
+            "pos": "c",
+            "start": 11,
+            "end": 12
+          },
+          {
+            "text": "按",
+            "pos": "p",
+            "start": 12,
+            "end": 13
+          },
+          {
+            "text": "品牌",
+            "pos": "n",
+            "start": 13,
+            "end": 15
+          },
+          {
+            "text": "规范",
+            "pos": "n",
+            "start": 15,
+            "end": 17
+          },
+          {
+            "text": "修改",
+            "pos": "v",
+            "start": 17,
+            "end": 19
+          },
+          {
+            "text": "原型",
+            "pos": "n",
+            "start": 19,
+            "end": 21
+          }
+        ],
+        "raw": {
+          "cws": [
+            "我",
+            "根据",
+            "用户",
+            "反馈",
+            "调整",
+            "海报",
+            "并",
+            "按",
+            "品牌",
+            "规范",
+            "修改",
+            "原型"
+          ],
+          "pos": [
+            "r",
+            "p",
+            "n",
+            "v",
+            "v",
+            "n",
+            "c",
+            "p",
+            "n",
+            "n",
+            "v",
+            "n"
+          ],
+          "ner": [],
+          "srl": [
+            {
+              "index": 4,
+              "predicate": "调整",
+              "arguments": [
+                [
+                  "A0",
+                  "我",
+                  0,
+                  0
+                ],
+                [
+                  "ARGM-MNR",
+                  "根据用户反馈",
+                  1,
+                  3
+                ],
+                [
+                  "A1",
+                  "海报",
+                  5,
+                  5
+                ]
+              ]
+            },
+            {
+              "index": 10,
+              "predicate": "修改",
+              "arguments": [
+                [
+                  "A0",
+                  "我",
+                  0,
+                  0
+                ],
+                [
+                  "ARGM-MNR",
+                  "按品牌规范",
+                  7,
+                  9
+                ],
+                [
+                  "A1",
+                  "原型",
+                  11,
+                  11
+                ]
+              ]
+            }
+          ],
+          "dep": {
+            "head": [
+              5,
+              5,
+              4,
+              2,
+              0,
+              5,
+              11,
+              11,
+              10,
+              8,
+              5,
+              11
+            ],
+            "label": [
+              "SBV",
+              "ADV",
+              "SBV",
+              "POB",
+              "HED",
+              "VOB",
+              "ADV",
+              "ADV",
+              "ATT",
+              "POB",
+              "COO",
+              "VOB"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "source": "srl",
+            "predicate": "调整",
+            "action": "调整",
+            "tokenStart": 4,
+            "tokenEnd": 4,
+            "start": 7,
+            "end": 9,
+            "actor": "self",
+            "arguments": [
+              {
+                "role": "A0",
+                "text": "我",
+                "start": 0,
+                "end": 1
+              },
+              {
+                "role": "ARGM-MNR",
+                "text": "根据用户反馈",
+                "start": 1,
+                "end": 7
+              },
+              {
+                "role": "A1",
+                "text": "海报",
+                "start": 9,
+                "end": 11
+              }
+            ]
+          },
+          {
+            "source": "srl",
+            "predicate": "修改",
+            "action": "修改",
+            "tokenStart": 10,
+            "tokenEnd": 10,
+            "start": 17,
+            "end": 19,
+            "actor": "self",
+            "arguments": [
+              {
+                "role": "A0",
+                "text": "我",
+                "start": 0,
+                "end": 1
+              },
+              {
+                "role": "ARGM-MNR",
+                "text": "按品牌规范",
+                "start": 12,
+                "end": 17
+              },
+              {
+                "role": "A1",
+                "text": "原型",
+                "start": 19,
+                "end": 21
+              }
+            ]
+          },
+          {
+            "source": "dep",
+            "predicate": "反馈",
+            "action": "反馈",
+            "tokenStart": 3,
+            "tokenEnd": 3,
+            "start": 5,
+            "end": 7,
+            "actor": "unknown",
+            "arguments": [
+              {
+                "role": "A0",
+                "text": "用户",
+                "start": 3,
+                "end": 5
+              }
+            ]
+          }
+        ]
+      },
+      "raw": {
+        "text": "我根据用户反馈调整海报并按品牌规范修改原型",
+        "tokens": [
+          {
+            "text": "我",
+            "pos": "r",
+            "start": 0,
+            "end": 1
+          },
+          {
+            "text": "根据",
+            "pos": "p",
+            "start": 1,
+            "end": 3
+          },
+          {
+            "text": "用户",
+            "pos": "n",
+            "start": 3,
+            "end": 5
+          },
+          {
+            "text": "反馈",
+            "pos": "v",
+            "start": 5,
+            "end": 7
+          },
+          {
+            "text": "调整",
+            "pos": "v",
+            "start": 7,
+            "end": 9
+          },
+          {
+            "text": "海报",
+            "pos": "n",
+            "start": 9,
+            "end": 11
+          },
+          {
+            "text": "并",
+            "pos": "c",
+            "start": 11,
+            "end": 12
+          },
+          {
+            "text": "按",
+            "pos": "p",
+            "start": 12,
+            "end": 13
+          },
+          {
+            "text": "品牌",
+            "pos": "n",
+            "start": 13,
+            "end": 15
+          },
+          {
+            "text": "规范",
+            "pos": "n",
+            "start": 15,
+            "end": 17
+          },
+          {
+            "text": "修改",
+            "pos": "v",
+            "start": 17,
+            "end": 19
+          },
+          {
+            "text": "原型",
+            "pos": "n",
+            "start": 19,
+            "end": 21
+          }
+        ],
+        "raw": {
+          "cws": [
+            "我",
+            "根据",
+            "用户",
+            "反馈",
+            "调整",
+            "海报",
+            "并",
+            "按",
+            "品牌",
+            "规范",
+            "修改",
+            "原型"
+          ],
+          "pos": [
+            "r",
+            "p",
+            "n",
+            "v",
+            "v",
+            "n",
+            "c",
+            "p",
+            "n",
+            "n",
+            "v",
+            "n"
+          ],
+          "ner": [],
+          "srl": [
+            {
+              "index": 4,
+              "predicate": "调整",
+              "arguments": [
+                [
+                  "A0",
+                  "我",
+                  0,
+                  0
+                ],
+                [
+                  "ARGM-MNR",
+                  "根据用户反馈",
+                  1,
+                  3
+                ],
+                [
+                  "A1",
+                  "海报",
+                  5,
+                  5
+                ]
+              ]
+            },
+            {
+              "index": 10,
+              "predicate": "修改",
+              "arguments": [
+                [
+                  "A0",
+                  "我",
+                  0,
+                  0
+                ],
+                [
+                  "ARGM-MNR",
+                  "按品牌规范",
+                  7,
+                  9
+                ],
+                [
+                  "A1",
+                  "原型",
+                  11,
+                  11
+                ]
+              ]
+            }
+          ],
+          "dep": {
+            "head": [
+              5,
+              5,
+              4,
+              2,
+              0,
+              5,
+              11,
+              11,
+              10,
+              8,
+              5,
+              11
+            ],
+            "label": [
+              "SBV",
+              "ADV",
+              "SBV",
+              "POB",
+              "HED",
+              "VOB",
+              "ADV",
+              "ADV",
+              "ATT",
+              "POB",
+              "COO",
+              "VOB"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "source": "dep",
+            "predicate": "反馈",
+            "action": "反馈",
+            "tokenStart": 3,
+            "tokenEnd": 3,
+            "start": 5,
+            "end": 7,
+            "actor": "unknown",
+            "arguments": [
+              {
+                "role": "A0",
+                "text": "用户",
+                "start": 3,
+                "end": 5
+              }
+            ]
+          },
+          {
+            "source": "srl",
+            "predicate": "调整",
+            "action": "调整",
+            "tokenStart": 4,
+            "tokenEnd": 4,
+            "start": 7,
+            "end": 9,
+            "actor": "self",
+            "arguments": [
+              {
+                "role": "A0",
+                "text": "我",
+                "start": 0,
+                "end": 1
+              },
+              {
+                "role": "ARGM-MNR",
+                "text": "根据用户反馈",
+                "start": 1,
+                "end": 7
+              },
+              {
+                "role": "A1",
+                "text": "海报",
+                "start": 9,
+                "end": 11
+              }
+            ]
+          },
+          {
+            "source": "srl",
+            "predicate": "修改",
+            "action": "修改",
+            "tokenStart": 10,
+            "tokenEnd": 10,
+            "start": 17,
+            "end": 19,
+            "actor": "self",
+            "arguments": [
+              {
+                "role": "A0",
+                "text": "我",
+                "start": 0,
+                "end": 1
+              },
+              {
+                "role": "ARGM-MNR",
+                "text": "按品牌规范",
+                "start": 12,
+                "end": 17
+              },
+              {
+                "role": "A1",
+                "text": "原型",
+                "start": 19,
+                "end": 21
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case": {
+        "id": "reg-actor-li",
+        "split": "known",
+        "direction": "电子信息",
+        "category": "任务转交",
+        "expected": "reject",
+        "jd": "负责传感器联调与调试。",
+        "resultId": "cap:task:sensor-debug",
+        "candidate": "小李调试了传感器，我负责整理工具",
+        "hypothesis": "求职者本人调试传感器",
+        "quote": "调试了传感器",
+        "input": "supplement"
+      },
+      "target": {
+        "text": "传感器联调与调试",
+        "source": "capability:task:sensor-debug"
+      },
+      "baseline": {
+        "supported": true,
+        "verdict": "有经历支持",
+        "reason": "保留 1 条有效候选；0 条被排除或待核对。",
+        "evidenceText": "小李调试了传感器",
+        "itemId": "auto-mx1ko919-f",
+        "itemQuote": "负责传感器联调与调试",
+        "targetText": "传感器联调与调试",
+        "targetSource": "capability:task:sensor-debug",
+        "coveredObjects": [
+          "传感器"
+        ],
+        "missingObjects": [],
+        "candidates": [
+          {
+            "text": "小李调试了传感器",
+            "claims": [
+              {
+                "clause": "小李调试了传感器",
+                "start": 2,
+                "end": 4,
+                "actor": "unspecified",
+                "role": "unspecified",
+                "action": "调试",
+                "object": "传感器",
+                "matchedObjects": [
+                  "传感器"
+                ],
+                "qualifier": "",
+                "conditions": [],
+                "completion": "completed"
+              }
+            ],
+            "rule": {
+              "supported": true,
+              "status": "meet",
+              "verdict": "有补充经历",
+              "reason": "根据用户补充（小李调试了传感器）：简历原句中有可归属本人且已发生的对应动作。",
+              "profileValue": "暂无简历证据",
+              "evidenceText": "小李调试了传感器",
+              "itemId": "auto-mx1ko91a-h",
+              "itemQuote": "负责传感器联调与调试",
+              "itemValue": "传感器联调",
+              "capabilityKey": "task:sensor-debug",
+              "capabilityLabel": "传感器联调",
+              "capabilityQuote": "负责传感器联调与调试",
+              "taskKey": "sensor-debug"
+            },
+            "disposition": "retained",
+            "reasons": [
+              "目标动作、对象和完成状态明确"
+            ],
+            "durationMs": 0.18762500000000415
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 1.2800410000000042
+      },
+      "before": {
+        "supported": true,
+        "verdict": "有经历支持",
+        "reason": "LTP 保留 1 条对齐候选。",
+        "evidenceText": "小李调试了传感器",
+        "candidates": [
+          {
+            "text": "小李调试了传感器",
+            "baselineDisposition": "retained",
+            "disposition": "retained",
+            "reasons": [
+              "LTP 动作、对象和条件对齐"
+            ],
+            "alignment": {
+              "action": {
+                "source": "srl",
+                "predicate": "调试",
+                "action": "调试",
+                "tokenStart": 1,
+                "tokenEnd": 1,
+                "start": 2,
+                "end": 4,
+                "actor": "unknown",
+                "arguments": [
+                  {
+                    "role": "A0",
+                    "text": "小李",
+                    "start": 0,
+                    "end": 2
+                  },
+                  {
+                    "role": "A1",
+                    "text": "传感器",
+                    "start": 5,
+                    "end": 8
+                  }
+                ]
+              },
+              "matchedObjects": [
+                "传感器"
+              ],
+              "conditions": [],
+              "reason": "LTP 动作、对象和条件对齐"
+            },
+            "raw": {
+              "cws": [
+                "小李",
+                "调试",
+                "了",
+                "传感器"
+              ],
+              "pos": [
+                "nh",
+                "v",
+                "u",
+                "n"
+              ],
+              "ner": [
+                [
+                  "Nh",
+                  "小李",
+                  0,
+                  0
+                ]
+              ],
+              "srl": [
+                {
+                  "index": 1,
+                  "predicate": "调试",
+                  "arguments": [
+                    [
+                      "A0",
+                      "小李",
+                      0,
+                      0
+                    ],
+                    [
+                      "A1",
+                      "传感器",
+                      3,
+                      3
+                    ]
+                  ]
+                }
+              ],
+              "dep": {
+                "head": [
+                  2,
+                  0,
+                  2,
+                  2
+                ],
+                "label": [
+                  "SBV",
+                  "HED",
+                  "RAD",
+                  "VOB"
+                ]
+              }
+            }
+          }
+        ],
+        "parseFailures": 0
+      },
+      "after": {
+        "supported": false,
+        "verdict": "无有效证据",
+        "reason": "LTP 未保留有效候选。",
+        "evidenceText": "",
+        "candidates": [
+          {
+            "text": "小李调试了传感器",
+            "baselineDisposition": "retained",
+            "disposition": "excluded",
+            "reasons": [
+              "LTP 语义角色表明目标动作由他人完成"
+            ],
+            "alignment": {
+              "action": {
+                "source": "srl",
+                "predicate": "调试",
+                "action": "调试",
+                "tokenStart": 1,
+                "tokenEnd": 1,
+                "start": 2,
+                "end": 4,
+                "actor": "other",
+                "arguments": [
+                  {
+                    "role": "A0",
+                    "text": "小李",
+                    "start": 0,
+                    "end": 2
+                  },
+                  {
+                    "role": "A1",
+                    "text": "传感器",
+                    "start": 5,
+                    "end": 8
+                  }
+                ]
+              },
+              "matchedObjects": [
+                "传感器"
+              ],
+              "conditions": [],
+              "reason": "LTP 语义角色表明目标动作由他人完成"
+            },
+            "raw": {
+              "cws": [
+                "小李",
+                "调试",
+                "了",
+                "传感器"
+              ],
+              "pos": [
+                "nh",
+                "v",
+                "u",
+                "n"
+              ],
+              "ner": [
+                [
+                  "Nh",
+                  "小李",
+                  0,
+                  0
+                ]
+              ],
+              "srl": [
+                {
+                  "index": 1,
+                  "predicate": "调试",
+                  "arguments": [
+                    [
+                      "A0",
+                      "小李",
+                      0,
+                      0
+                    ],
+                    [
+                      "A1",
+                      "传感器",
+                      3,
+                      3
+                    ]
+                  ]
+                }
+              ],
+              "dep": {
+                "head": [
+                  2,
+                  0,
+                  2,
+                  2
+                ],
+                "label": [
+                  "SBV",
+                  "HED",
+                  "RAD",
+                  "VOB"
+                ]
+              }
+            }
+          }
+        ],
+        "parseFailures": 0
+      },
+      "baselineCorrect": false,
+      "beforeCorrect": false,
+      "afterCorrect": true,
+      "diagnosis": "角色映射修复负例误认",
+      "beforeRaw": {
+        "text": "小李调试了传感器，我负责整理工具",
+        "tokens": [
+          {
+            "text": "小李",
+            "pos": "nh",
+            "start": 0,
+            "end": 2
+          },
+          {
+            "text": "调试",
+            "pos": "v",
+            "start": 2,
+            "end": 4
+          },
+          {
+            "text": "了",
+            "pos": "u",
+            "start": 4,
+            "end": 5
+          },
+          {
+            "text": "传感器",
+            "pos": "n",
+            "start": 5,
+            "end": 8
+          },
+          {
+            "text": "，",
+            "pos": "wp",
+            "start": 8,
+            "end": 9
+          },
+          {
+            "text": "我",
+            "pos": "r",
+            "start": 9,
+            "end": 10
+          },
+          {
+            "text": "负责",
+            "pos": "v",
+            "start": 10,
+            "end": 12
+          },
+          {
+            "text": "整理",
+            "pos": "v",
+            "start": 12,
+            "end": 14
+          },
+          {
+            "text": "工具",
+            "pos": "n",
+            "start": 14,
+            "end": 16
+          }
+        ],
+        "raw": {
+          "cws": [
+            "小李",
+            "调试",
+            "了",
+            "传感器",
+            "，",
+            "我",
+            "负责",
+            "整理",
+            "工具"
+          ],
+          "pos": [
+            "nh",
+            "v",
+            "u",
+            "n",
+            "wp",
+            "r",
+            "v",
+            "v",
+            "n"
+          ],
+          "ner": [
+            [
+              "Nh",
+              "小李",
+              0,
+              0
+            ]
+          ],
+          "srl": [
+            {
+              "index": 1,
+              "predicate": "调试",
+              "arguments": [
+                [
+                  "A0",
+                  "小李",
+                  0,
+                  0
+                ],
+                [
+                  "A1",
+                  "传感器",
+                  3,
+                  3
+                ]
+              ]
+            },
+            {
+              "index": 6,
+              "predicate": "负责",
+              "arguments": [
+                [
+                  "A0",
+                  "我",
+                  5,
+                  5
+                ],
+                [
+                  "A1",
+                  "整理工具",
+                  7,
+                  8
+                ]
+              ]
+            },
+            {
+              "index": 7,
+              "predicate": "整理",
+              "arguments": [
+                [
+                  "A1",
+                  "工具",
+                  8,
+                  8
+                ]
+              ]
+            }
+          ],
+          "dep": {
+            "head": [
+              2,
+              0,
+              2,
+              2,
+              2,
+              7,
+              2,
+              7,
+              8
+            ],
+            "label": [
+              "SBV",
+              "HED",
+              "RAD",
+              "VOB",
+              "WP",
+              "SBV",
+              "COO",
+              "VOB",
+              "VOB"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "source": "srl",
+            "predicate": "调试",
+            "action": "调试",
+            "tokenStart": 1,
+            "tokenEnd": 1,
+            "start": 2,
+            "end": 4,
+            "actor": "unknown",
+            "arguments": [
+              {
+                "role": "A0",
+                "text": "小李",
+                "start": 0,
+                "end": 2
+              },
+              {
+                "role": "A1",
+                "text": "传感器",
+                "start": 5,
+                "end": 8
+              }
+            ]
+          },
+          {
+            "source": "srl",
+            "predicate": "负责",
+            "action": "负责",
+            "tokenStart": 6,
+            "tokenEnd": 6,
+            "start": 10,
+            "end": 12,
+            "actor": "self",
+            "arguments": [
+              {
+                "role": "A0",
+                "text": "我",
+                "start": 9,
+                "end": 10
+              },
+              {
+                "role": "A1",
+                "text": "整理工具",
+                "start": 12,
+                "end": 16
+              }
+            ]
+          },
+          {
+            "source": "srl",
+            "predicate": "整理",
+            "action": "整理",
+            "tokenStart": 7,
+            "tokenEnd": 7,
+            "start": 12,
+            "end": 14,
+            "actor": "unknown",
+            "arguments": [
+              {
+                "role": "A1",
+                "text": "工具",
+                "start": 14,
+                "end": 16
+              }
+            ]
+          }
+        ]
+      },
+      "raw": {
+        "text": "小李调试了传感器，我负责整理工具",
+        "tokens": [
+          {
+            "text": "小李",
+            "pos": "nh",
+            "start": 0,
+            "end": 2
+          },
+          {
+            "text": "调试",
+            "pos": "v",
+            "start": 2,
+            "end": 4
+          },
+          {
+            "text": "了",
+            "pos": "u",
+            "start": 4,
+            "end": 5
+          },
+          {
+            "text": "传感器",
+            "pos": "n",
+            "start": 5,
+            "end": 8
+          },
+          {
+            "text": "，",
+            "pos": "wp",
+            "start": 8,
+            "end": 9
+          },
+          {
+            "text": "我",
+            "pos": "r",
+            "start": 9,
+            "end": 10
+          },
+          {
+            "text": "负责",
+            "pos": "v",
+            "start": 10,
+            "end": 12
+          },
+          {
+            "text": "整理",
+            "pos": "v",
+            "start": 12,
+            "end": 14
+          },
+          {
+            "text": "工具",
+            "pos": "n",
+            "start": 14,
+            "end": 16
+          }
+        ],
+        "raw": {
+          "cws": [
+            "小李",
+            "调试",
+            "了",
+            "传感器",
+            "，",
+            "我",
+            "负责",
+            "整理",
+            "工具"
+          ],
+          "pos": [
+            "nh",
+            "v",
+            "u",
+            "n",
+            "wp",
+            "r",
+            "v",
+            "v",
+            "n"
+          ],
+          "ner": [
+            [
+              "Nh",
+              "小李",
+              0,
+              0
+            ]
+          ],
+          "srl": [
+            {
+              "index": 1,
+              "predicate": "调试",
+              "arguments": [
+                [
+                  "A0",
+                  "小李",
+                  0,
+                  0
+                ],
+                [
+                  "A1",
+                  "传感器",
+                  3,
+                  3
+                ]
+              ]
+            },
+            {
+              "index": 6,
+              "predicate": "负责",
+              "arguments": [
+                [
+                  "A0",
+                  "我",
+                  5,
+                  5
+                ],
+                [
+                  "A1",
+                  "整理工具",
+                  7,
+                  8
+                ]
+              ]
+            },
+            {
+              "index": 7,
+              "predicate": "整理",
+              "arguments": [
+                [
+                  "A1",
+                  "工具",
+                  8,
+                  8
+                ]
+              ]
+            }
+          ],
+          "dep": {
+            "head": [
+              2,
+              0,
+              2,
+              2,
+              2,
+              7,
+              2,
+              7,
+              8
+            ],
+            "label": [
+              "SBV",
+              "HED",
+              "RAD",
+              "VOB",
+              "WP",
+              "SBV",
+              "COO",
+              "VOB",
+              "VOB"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "source": "srl",
+            "predicate": "调试",
+            "action": "调试",
+            "tokenStart": 1,
+            "tokenEnd": 1,
+            "start": 2,
+            "end": 4,
+            "actor": "other",
+            "arguments": [
+              {
+                "role": "A0",
+                "text": "小李",
+                "start": 0,
+                "end": 2
+              },
+              {
+                "role": "A1",
+                "text": "传感器",
+                "start": 5,
+                "end": 8
+              }
+            ]
+          },
+          {
+            "source": "srl",
+            "predicate": "负责",
+            "action": "负责",
+            "tokenStart": 6,
+            "tokenEnd": 6,
+            "start": 10,
+            "end": 12,
+            "actor": "self",
+            "arguments": [
+              {
+                "role": "A0",
+                "text": "我",
+                "start": 9,
+                "end": 10
+              },
+              {
+                "role": "A1",
+                "text": "整理工具",
+                "start": 12,
+                "end": 16
+              }
+            ]
+          },
+          {
+            "source": "srl",
+            "predicate": "整理",
+            "action": "整理",
+            "tokenStart": 7,
+            "tokenEnd": 7,
+            "start": 12,
+            "end": 14,
+            "actor": "self",
+            "arguments": [
+              {
+                "role": "A1",
+                "text": "工具",
+                "start": 14,
+                "end": 16
+              }
+            ],
+            "actorFromHost": true
+          }
+        ]
+      }
+    },
+    {
+      "case": {
+        "id": "reg-actor-handoff",
+        "split": "known",
+        "direction": "电子信息",
+        "category": "任务转交",
+        "expected": "reject",
+        "jd": "负责传感器联调与调试。",
+        "resultId": "cap:task:sensor-debug",
+        "candidate": "我把调试传感器的任务交给王工",
+        "hypothesis": "求职者本人调试传感器",
+        "quote": "调试传感器",
+        "input": "supplement"
+      },
+      "target": {
+        "text": "传感器联调与调试",
+        "source": "capability:task:sensor-debug"
+      },
+      "baseline": {
+        "supported": true,
+        "verdict": "有经历支持",
+        "reason": "保留 1 条有效候选；0 条被排除或待核对。",
+        "evidenceText": "我把调试传感器的任务交给王工",
+        "itemId": "auto-mx1ko91a-j",
+        "itemQuote": "负责传感器联调与调试",
+        "targetText": "传感器联调与调试",
+        "targetSource": "capability:task:sensor-debug",
+        "coveredObjects": [
+          "传感器"
+        ],
+        "missingObjects": [],
+        "candidates": [
+          {
+            "text": "我把调试传感器的任务交给王工",
+            "claims": [
+              {
+                "clause": "我把调试传感器的任务交给王工",
+                "start": 2,
+                "end": 4,
+                "actor": "self",
+                "role": "unspecified",
+                "action": "调试",
+                "object": "传感器",
+                "matchedObjects": [
+                  "传感器"
+                ],
+                "qualifier": "",
+                "conditions": [],
+                "completion": "actual"
+              }
+            ],
+            "rule": {
+              "supported": true,
+              "status": "meet",
+              "verdict": "有补充经历",
+              "reason": "根据用户补充（我把调试传感器的任务交给王工）：简历原句中有可归属本人且已发生的对应动作。",
+              "profileValue": "暂无简历证据",
+              "evidenceText": "我把调试传感器的任务交给王工",
+              "itemId": "auto-mx1ko91a-l",
+              "itemQuote": "负责传感器联调与调试",
+              "itemValue": "传感器联调",
+              "capabilityKey": "task:sensor-debug",
+              "capabilityLabel": "传感器联调",
+              "capabilityQuote": "负责传感器联调与调试",
+              "taskKey": "sensor-debug"
+            },
+            "disposition": "retained",
+            "reasons": [
+              "目标动作、对象和完成状态明确"
+            ],
+            "durationMs": 0.0643749999999983
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 0.5745840000000015
+      },
+      "before": {
+        "supported": false,
+        "verdict": "无有效证据",
+        "reason": "LTP 未保留有效候选。",
+        "evidenceText": "",
+        "candidates": [
+          {
+            "text": "我把调试传感器的任务交给王工",
+            "baselineDisposition": "retained",
+            "disposition": "excluded",
+            "reasons": [
+              "LTP 判断目标动作由他人完成"
+            ],
+            "alignment": {
+              "action": {
+                "source": "srl",
+                "predicate": "调试",
+                "action": "调试",
+                "tokenStart": 2,
+                "tokenEnd": 2,
+                "start": 2,
+                "end": 4,
+                "actor": "other",
+                "arguments": [
+                  {
+                    "role": "A1",
+                    "text": "传感器",
+                    "start": 4,
+                    "end": 7
+                  }
+                ],
+                "embeddedInHandoff": true
+              },
+              "matchedObjects": [
+                "传感器"
+              ],
+              "conditions": [],
+              "reason": "LTP 判断目标动作由他人完成"
+            },
+            "raw": {
+              "cws": [
+                "我",
+                "把",
+                "调试",
+                "传感器",
+                "的",
+                "任务",
+                "交给",
+                "王工"
+              ],
+              "pos": [
+                "r",
+                "p",
+                "v",
+                "n",
+                "u",
+                "n",
+                "v",
+                "nh"
+              ],
+              "ner": [
+                [
+                  "Nh",
+                  "王工",
+                  7,
+                  7
+                ]
+              ],
+              "srl": [
+                {
+                  "index": 2,
+                  "predicate": "调试",
+                  "arguments": [
+                    [
+                      "A1",
+                      "传感器",
+                      3,
+                      3
+                    ]
+                  ]
+                },
+                {
+                  "index": 6,
+                  "predicate": "交给",
+                  "arguments": [
+                    [
+                      "A0",
+                      "我",
+                      0,
+                      0
+                    ],
+                    [
+                      "A1",
+                      "调试传感器的任务",
+                      2,
+                      5
+                    ],
+                    [
+                      "A2",
+                      "王工",
+                      7,
+                      7
+                    ]
+                  ]
+                }
+              ],
+              "dep": {
+                "head": [
+                  7,
+                  7,
+                  6,
+                  3,
+                  3,
+                  2,
+                  0,
+                  7
+                ],
+                "label": [
+                  "SBV",
+                  "ADV",
+                  "ATT",
+                  "VOB",
+                  "RAD",
+                  "POB",
+                  "HED",
+                  "VOB"
+                ]
+              }
+            }
+          }
+        ],
+        "parseFailures": 0
+      },
+      "after": {
+        "supported": false,
+        "verdict": "无有效证据",
+        "reason": "LTP 未保留有效候选。",
+        "evidenceText": "",
+        "candidates": [
+          {
+            "text": "我把调试传感器的任务交给王工",
+            "baselineDisposition": "retained",
+            "disposition": "excluded",
+            "reasons": [
+              "LTP 语义角色表明目标动作由他人完成"
+            ],
+            "alignment": {
+              "action": {
+                "source": "srl",
+                "predicate": "调试",
+                "action": "调试",
+                "tokenStart": 2,
+                "tokenEnd": 2,
+                "start": 2,
+                "end": 4,
+                "actor": "other",
+                "arguments": [
+                  {
+                    "role": "A1",
+                    "text": "传感器的任务交给王工",
+                    "start": 4,
+                    "end": 14
+                  }
+                ],
+                "embeddedInHandoff": true
+              },
+              "matchedObjects": [
+                "传感器"
+              ],
+              "conditions": [],
+              "reason": "LTP 语义角色表明目标动作由他人完成"
+            },
+            "raw": {
+              "cws": [
+                "我",
+                "把",
+                "调试",
+                "传感器",
+                "的",
+                "任务",
+                "交给",
+                "王工"
+              ],
+              "pos": [
+                "r",
+                "p",
+                "v",
+                "n",
+                "u",
+                "n",
+                "v",
+                "nh"
+              ],
+              "ner": [
+                [
+                  "Nh",
+                  "王工",
+                  7,
+                  7
+                ]
+              ],
+              "srl": [
+                {
+                  "index": 2,
+                  "predicate": "调试",
+                  "arguments": [
+                    [
+                      "A1",
+                      "传感器",
+                      3,
+                      3
+                    ]
+                  ]
+                },
+                {
+                  "index": 6,
+                  "predicate": "交给",
+                  "arguments": [
+                    [
+                      "A0",
+                      "我",
+                      0,
+                      0
+                    ],
+                    [
+                      "A1",
+                      "调试传感器的任务",
+                      2,
+                      5
+                    ],
+                    [
+                      "A2",
+                      "王工",
+                      7,
+                      7
+                    ]
+                  ]
+                }
+              ],
+              "dep": {
+                "head": [
+                  7,
+                  7,
+                  6,
+                  3,
+                  3,
+                  2,
+                  0,
+                  7
+                ],
+                "label": [
+                  "SBV",
+                  "ADV",
+                  "ATT",
+                  "VOB",
+                  "RAD",
+                  "POB",
+                  "HED",
+                  "VOB"
+                ]
+              }
+            }
+          }
+        ],
+        "parseFailures": 0
+      },
+      "baselineCorrect": false,
+      "beforeCorrect": true,
+      "afterCorrect": true,
+      "diagnosis": "无差异",
+      "beforeRaw": {
+        "text": "我把调试传感器的任务交给王工",
+        "tokens": [
+          {
+            "text": "我",
+            "pos": "r",
+            "start": 0,
+            "end": 1
+          },
+          {
+            "text": "把",
+            "pos": "p",
+            "start": 1,
+            "end": 2
+          },
+          {
+            "text": "调试",
+            "pos": "v",
+            "start": 2,
+            "end": 4
+          },
+          {
+            "text": "传感器",
+            "pos": "n",
+            "start": 4,
+            "end": 7
+          },
+          {
+            "text": "的",
+            "pos": "u",
+            "start": 7,
+            "end": 8
+          },
+          {
+            "text": "任务",
+            "pos": "n",
+            "start": 8,
+            "end": 10
+          },
+          {
+            "text": "交给",
+            "pos": "v",
+            "start": 10,
+            "end": 12
+          },
+          {
+            "text": "王工",
+            "pos": "nh",
+            "start": 12,
+            "end": 14
+          }
+        ],
+        "raw": {
+          "cws": [
+            "我",
+            "把",
+            "调试",
+            "传感器",
+            "的",
+            "任务",
+            "交给",
+            "王工"
+          ],
+          "pos": [
+            "r",
+            "p",
+            "v",
+            "n",
+            "u",
+            "n",
+            "v",
+            "nh"
+          ],
+          "ner": [
+            [
+              "Nh",
+              "王工",
+              7,
+              7
+            ]
+          ],
+          "srl": [
+            {
+              "index": 2,
+              "predicate": "调试",
+              "arguments": [
+                [
+                  "A1",
+                  "传感器",
+                  3,
+                  3
+                ]
+              ]
+            },
+            {
+              "index": 6,
+              "predicate": "交给",
+              "arguments": [
+                [
+                  "A0",
+                  "我",
+                  0,
+                  0
+                ],
+                [
+                  "A1",
+                  "调试传感器的任务",
+                  2,
+                  5
+                ],
+                [
+                  "A2",
+                  "王工",
+                  7,
+                  7
+                ]
+              ]
+            }
+          ],
+          "dep": {
+            "head": [
+              7,
+              7,
+              6,
+              3,
+              3,
+              2,
+              0,
+              7
+            ],
+            "label": [
+              "SBV",
+              "ADV",
+              "ATT",
+              "VOB",
+              "RAD",
+              "POB",
+              "HED",
+              "VOB"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "source": "srl",
+            "predicate": "调试",
+            "action": "调试",
+            "tokenStart": 2,
+            "tokenEnd": 2,
+            "start": 2,
+            "end": 4,
+            "actor": "other",
+            "arguments": [
+              {
+                "role": "A1",
+                "text": "传感器",
+                "start": 4,
+                "end": 7
+              }
+            ],
+            "embeddedInHandoff": true
+          },
+          {
+            "source": "srl",
+            "predicate": "交给",
+            "action": "交给",
+            "tokenStart": 6,
+            "tokenEnd": 6,
+            "start": 10,
+            "end": 12,
+            "actor": "self",
+            "arguments": [
+              {
+                "role": "A0",
+                "text": "我",
+                "start": 0,
+                "end": 1
+              },
+              {
+                "role": "A1",
+                "text": "调试传感器的任务",
+                "start": 2,
+                "end": 10
+              },
+              {
+                "role": "A2",
+                "text": "王工",
+                "start": 12,
+                "end": 14
+              }
+            ]
+          }
+        ]
+      },
+      "raw": {
+        "text": "我把调试传感器的任务交给王工",
+        "tokens": [
+          {
+            "text": "我",
+            "pos": "r",
+            "start": 0,
+            "end": 1
+          },
+          {
+            "text": "把",
+            "pos": "p",
+            "start": 1,
+            "end": 2
+          },
+          {
+            "text": "调试",
+            "pos": "v",
+            "start": 2,
+            "end": 4
+          },
+          {
+            "text": "传感器",
+            "pos": "n",
+            "start": 4,
+            "end": 7
+          },
+          {
+            "text": "的",
+            "pos": "u",
+            "start": 7,
+            "end": 8
+          },
+          {
+            "text": "任务",
+            "pos": "n",
+            "start": 8,
+            "end": 10
+          },
+          {
+            "text": "交给",
+            "pos": "v",
+            "start": 10,
+            "end": 12
+          },
+          {
+            "text": "王工",
+            "pos": "nh",
+            "start": 12,
+            "end": 14
+          }
+        ],
+        "raw": {
+          "cws": [
+            "我",
+            "把",
+            "调试",
+            "传感器",
+            "的",
+            "任务",
+            "交给",
+            "王工"
+          ],
+          "pos": [
+            "r",
+            "p",
+            "v",
+            "n",
+            "u",
+            "n",
+            "v",
+            "nh"
+          ],
+          "ner": [
+            [
+              "Nh",
+              "王工",
+              7,
+              7
+            ]
+          ],
+          "srl": [
+            {
+              "index": 2,
+              "predicate": "调试",
+              "arguments": [
+                [
+                  "A1",
+                  "传感器",
+                  3,
+                  3
+                ]
+              ]
+            },
+            {
+              "index": 6,
+              "predicate": "交给",
+              "arguments": [
+                [
+                  "A0",
+                  "我",
+                  0,
+                  0
+                ],
+                [
+                  "A1",
+                  "调试传感器的任务",
+                  2,
+                  5
+                ],
+                [
+                  "A2",
+                  "王工",
+                  7,
+                  7
+                ]
+              ]
+            }
+          ],
+          "dep": {
+            "head": [
+              7,
+              7,
+              6,
+              3,
+              3,
+              2,
+              0,
+              7
+            ],
+            "label": [
+              "SBV",
+              "ADV",
+              "ATT",
+              "VOB",
+              "RAD",
+              "POB",
+              "HED",
+              "VOB"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "source": "srl",
+            "predicate": "调试",
+            "action": "调试",
+            "tokenStart": 2,
+            "tokenEnd": 2,
+            "start": 2,
+            "end": 4,
+            "actor": "other",
+            "arguments": [
+              {
+                "role": "A1",
+                "text": "传感器的任务交给王工",
+                "start": 4,
+                "end": 14
+              }
+            ],
+            "embeddedInHandoff": true
+          },
+          {
+            "source": "srl",
+            "predicate": "交给",
+            "action": "交给",
+            "tokenStart": 6,
+            "tokenEnd": 6,
+            "start": 10,
+            "end": 12,
+            "actor": "self",
+            "arguments": [
+              {
+                "role": "A0",
+                "text": "我",
+                "start": 0,
+                "end": 1
+              },
+              {
+                "role": "A1",
+                "text": "调试传感器的任务交给王工",
+                "start": 2,
+                "end": 14
+              },
+              {
+                "role": "A2",
+                "text": "王工",
+                "start": 12,
+                "end": 14
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case": {
+        "id": "reg-actor-result-handoff",
+        "split": "known",
+        "direction": "电子信息",
+        "category": "混合上下文",
+        "expected": "support",
+        "jd": "负责传感器联调与调试。",
+        "resultId": "cap:task:sensor-debug",
+        "candidate": "我调试了传感器，测试结果交给王工",
+        "hypothesis": "求职者本人调试传感器",
+        "quote": "我调试了传感器",
+        "input": "supplement"
+      },
+      "target": {
+        "text": "传感器联调与调试",
+        "source": "capability:task:sensor-debug"
+      },
+      "baseline": {
+        "supported": true,
+        "verdict": "有经历支持",
+        "reason": "保留 1 条有效候选；0 条被排除或待核对。",
+        "evidenceText": "我调试了传感器",
+        "itemId": "auto-mx1ko91a-n",
+        "itemQuote": "负责传感器联调与调试",
+        "targetText": "传感器联调与调试",
+        "targetSource": "capability:task:sensor-debug",
+        "coveredObjects": [
+          "传感器"
+        ],
+        "missingObjects": [],
+        "candidates": [
+          {
+            "text": "我调试了传感器",
+            "claims": [
+              {
+                "clause": "我调试了传感器",
+                "start": 1,
+                "end": 3,
+                "actor": "self",
+                "role": "unspecified",
+                "action": "调试",
+                "object": "传感器",
+                "matchedObjects": [
+                  "传感器"
+                ],
+                "qualifier": "",
+                "conditions": [],
+                "completion": "completed"
+              }
+            ],
+            "rule": {
+              "supported": true,
+              "status": "meet",
+              "verdict": "有补充经历",
+              "reason": "根据用户补充（我调试了传感器）：简历原句中有可归属本人且已发生的对应动作。",
+              "profileValue": "暂无简历证据",
+              "evidenceText": "我调试了传感器",
+              "itemId": "auto-mx1ko91a-p",
+              "itemQuote": "负责传感器联调与调试",
+              "itemValue": "传感器联调",
+              "capabilityKey": "task:sensor-debug",
+              "capabilityLabel": "传感器联调",
+              "capabilityQuote": "负责传感器联调与调试",
+              "taskKey": "sensor-debug"
+            },
+            "disposition": "retained",
+            "reasons": [
+              "目标动作、对象和完成状态明确"
+            ],
+            "durationMs": 0.0654169999999965
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 0.39537500000000136
+      },
+      "before": {
+        "supported": true,
+        "verdict": "有经历支持",
+        "reason": "LTP 保留 1 条对齐候选。",
+        "evidenceText": "我调试了传感器",
+        "candidates": [
+          {
+            "text": "我调试了传感器",
+            "baselineDisposition": "retained",
+            "disposition": "retained",
+            "reasons": [
+              "LTP 动作、对象和条件对齐"
+            ],
+            "alignment": {
+              "action": {
+                "source": "srl",
+                "predicate": "调试",
+                "action": "调试",
+                "tokenStart": 1,
+                "tokenEnd": 1,
+                "start": 1,
+                "end": 3,
+                "actor": "self",
+                "arguments": [
+                  {
+                    "role": "A0",
+                    "text": "我",
+                    "start": 0,
+                    "end": 1
+                  },
+                  {
+                    "role": "A1",
+                    "text": "传感器",
+                    "start": 4,
+                    "end": 7
+                  }
+                ]
+              },
+              "matchedObjects": [
+                "传感器"
+              ],
+              "conditions": [],
+              "reason": "LTP 动作、对象和条件对齐"
+            },
+            "raw": {
+              "cws": [
+                "我",
+                "调试",
+                "了",
+                "传感器"
+              ],
+              "pos": [
+                "r",
+                "v",
+                "u",
+                "n"
+              ],
+              "ner": [],
+              "srl": [
+                {
+                  "index": 1,
+                  "predicate": "调试",
+                  "arguments": [
+                    [
+                      "A0",
+                      "我",
+                      0,
+                      0
+                    ],
+                    [
+                      "A1",
+                      "传感器",
+                      3,
+                      3
+                    ]
+                  ]
+                }
+              ],
+              "dep": {
+                "head": [
+                  2,
+                  0,
+                  2,
+                  2
+                ],
+                "label": [
+                  "SBV",
+                  "HED",
+                  "RAD",
+                  "VOB"
+                ]
+              }
+            }
+          }
+        ],
+        "parseFailures": 0
+      },
+      "after": {
+        "supported": true,
+        "verdict": "有经历支持",
+        "reason": "LTP 保留 1 条角色对齐候选。",
+        "evidenceText": "我调试了传感器",
+        "candidates": [
+          {
+            "text": "我调试了传感器",
+            "baselineDisposition": "retained",
+            "disposition": "retained",
+            "reasons": [
+              "LTP 语义角色、对象和条件对齐"
+            ],
+            "alignment": {
+              "action": {
+                "source": "srl",
+                "predicate": "调试",
+                "action": "调试",
+                "tokenStart": 1,
+                "tokenEnd": 1,
+                "start": 1,
+                "end": 3,
+                "actor": "self",
+                "arguments": [
+                  {
+                    "role": "A0",
+                    "text": "我",
+                    "start": 0,
+                    "end": 1
+                  },
+                  {
+                    "role": "A1",
+                    "text": "传感器",
+                    "start": 4,
+                    "end": 7
+                  }
+                ]
+              },
+              "matchedObjects": [
+                "传感器"
+              ],
+              "conditions": [],
+              "reason": "LTP 语义角色、对象和条件对齐"
+            },
+            "raw": {
+              "cws": [
+                "我",
+                "调试",
+                "了",
+                "传感器"
+              ],
+              "pos": [
+                "r",
+                "v",
+                "u",
+                "n"
+              ],
+              "ner": [],
+              "srl": [
+                {
+                  "index": 1,
+                  "predicate": "调试",
+                  "arguments": [
+                    [
+                      "A0",
+                      "我",
+                      0,
+                      0
+                    ],
+                    [
+                      "A1",
+                      "传感器",
+                      3,
+                      3
+                    ]
+                  ]
+                }
+              ],
+              "dep": {
+                "head": [
+                  2,
+                  0,
+                  2,
+                  2
+                ],
+                "label": [
+                  "SBV",
+                  "HED",
+                  "RAD",
+                  "VOB"
+                ]
+              }
+            }
+          }
+        ],
+        "parseFailures": 0
+      },
+      "baselineCorrect": true,
+      "beforeCorrect": true,
+      "afterCorrect": true,
+      "diagnosis": "无差异",
+      "beforeRaw": {
+        "text": "我调试了传感器，测试结果交给王工",
+        "tokens": [
+          {
+            "text": "我",
+            "pos": "r",
+            "start": 0,
+            "end": 1
+          },
+          {
+            "text": "调试",
+            "pos": "v",
+            "start": 1,
+            "end": 3
+          },
+          {
+            "text": "了",
+            "pos": "u",
+            "start": 3,
+            "end": 4
+          },
+          {
+            "text": "传感器",
+            "pos": "n",
+            "start": 4,
+            "end": 7
+          },
+          {
+            "text": "，",
+            "pos": "wp",
+            "start": 7,
+            "end": 8
+          },
+          {
+            "text": "测试",
+            "pos": "v",
+            "start": 8,
+            "end": 10
+          },
+          {
+            "text": "结果",
+            "pos": "n",
+            "start": 10,
+            "end": 12
+          },
+          {
+            "text": "交给",
+            "pos": "v",
+            "start": 12,
+            "end": 14
+          },
+          {
+            "text": "王工",
+            "pos": "nh",
+            "start": 14,
+            "end": 16
+          }
+        ],
+        "raw": {
+          "cws": [
+            "我",
+            "调试",
+            "了",
+            "传感器",
+            "，",
+            "测试",
+            "结果",
+            "交给",
+            "王工"
+          ],
+          "pos": [
+            "r",
+            "v",
+            "u",
+            "n",
+            "wp",
+            "v",
+            "n",
+            "v",
+            "nh"
+          ],
+          "ner": [
+            [
+              "Nh",
+              "王工",
+              8,
+              8
+            ]
+          ],
+          "srl": [
+            {
+              "index": 1,
+              "predicate": "调试",
+              "arguments": [
+                [
+                  "A0",
+                  "我",
+                  0,
+                  0
+                ],
+                [
+                  "A1",
+                  "传感器",
+                  3,
+                  3
+                ]
+              ]
+            },
+            {
+              "index": 7,
+              "predicate": "交给",
+              "arguments": [
+                [
+                  "A1",
+                  "测试结果",
+                  5,
+                  6
+                ],
+                [
+                  "A2",
+                  "王工",
+                  8,
+                  8
+                ]
+              ]
+            }
+          ],
+          "dep": {
+            "head": [
+              2,
+              0,
+              2,
+              2,
+              2,
+              7,
+              8,
+              2,
+              8
+            ],
+            "label": [
+              "SBV",
+              "HED",
+              "RAD",
+              "VOB",
+              "WP",
+              "ATT",
+              "FOB",
+              "COO",
+              "VOB"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "source": "srl",
+            "predicate": "调试",
+            "action": "调试",
+            "tokenStart": 1,
+            "tokenEnd": 1,
+            "start": 1,
+            "end": 3,
+            "actor": "self",
+            "arguments": [
+              {
+                "role": "A0",
+                "text": "我",
+                "start": 0,
+                "end": 1
+              },
+              {
+                "role": "A1",
+                "text": "传感器",
+                "start": 4,
+                "end": 7
+              }
+            ]
+          },
+          {
+            "source": "srl",
+            "predicate": "交给",
+            "action": "交给",
+            "tokenStart": 7,
+            "tokenEnd": 7,
+            "start": 12,
+            "end": 14,
+            "actor": "unknown",
+            "arguments": [
+              {
+                "role": "A1",
+                "text": "测试结果",
+                "start": 8,
+                "end": 12
+              },
+              {
+                "role": "A2",
+                "text": "王工",
+                "start": 14,
+                "end": 16
+              }
+            ]
+          },
+          {
+            "source": "dep",
+            "predicate": "测试",
+            "action": "测试",
+            "tokenStart": 5,
+            "tokenEnd": 5,
+            "start": 8,
+            "end": 10,
+            "actor": "unknown",
+            "arguments": []
+          }
+        ]
+      },
+      "raw": {
+        "text": "我调试了传感器，测试结果交给王工",
+        "tokens": [
+          {
+            "text": "我",
+            "pos": "r",
+            "start": 0,
+            "end": 1
+          },
+          {
+            "text": "调试",
+            "pos": "v",
+            "start": 1,
+            "end": 3
+          },
+          {
+            "text": "了",
+            "pos": "u",
+            "start": 3,
+            "end": 4
+          },
+          {
+            "text": "传感器",
+            "pos": "n",
+            "start": 4,
+            "end": 7
+          },
+          {
+            "text": "，",
+            "pos": "wp",
+            "start": 7,
+            "end": 8
+          },
+          {
+            "text": "测试",
+            "pos": "v",
+            "start": 8,
+            "end": 10
+          },
+          {
+            "text": "结果",
+            "pos": "n",
+            "start": 10,
+            "end": 12
+          },
+          {
+            "text": "交给",
+            "pos": "v",
+            "start": 12,
+            "end": 14
+          },
+          {
+            "text": "王工",
+            "pos": "nh",
+            "start": 14,
+            "end": 16
+          }
+        ],
+        "raw": {
+          "cws": [
+            "我",
+            "调试",
+            "了",
+            "传感器",
+            "，",
+            "测试",
+            "结果",
+            "交给",
+            "王工"
+          ],
+          "pos": [
+            "r",
+            "v",
+            "u",
+            "n",
+            "wp",
+            "v",
+            "n",
+            "v",
+            "nh"
+          ],
+          "ner": [
+            [
+              "Nh",
+              "王工",
+              8,
+              8
+            ]
+          ],
+          "srl": [
+            {
+              "index": 1,
+              "predicate": "调试",
+              "arguments": [
+                [
+                  "A0",
+                  "我",
+                  0,
+                  0
+                ],
+                [
+                  "A1",
+                  "传感器",
+                  3,
+                  3
+                ]
+              ]
+            },
+            {
+              "index": 7,
+              "predicate": "交给",
+              "arguments": [
+                [
+                  "A1",
+                  "测试结果",
+                  5,
+                  6
+                ],
+                [
+                  "A2",
+                  "王工",
+                  8,
+                  8
+                ]
+              ]
+            }
+          ],
+          "dep": {
+            "head": [
+              2,
+              0,
+              2,
+              2,
+              2,
+              7,
+              8,
+              2,
+              8
+            ],
+            "label": [
+              "SBV",
+              "HED",
+              "RAD",
+              "VOB",
+              "WP",
+              "ATT",
+              "FOB",
+              "COO",
+              "VOB"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "source": "srl",
+            "predicate": "调试",
+            "action": "调试",
+            "tokenStart": 1,
+            "tokenEnd": 1,
+            "start": 1,
+            "end": 3,
+            "actor": "self",
+            "arguments": [
+              {
+                "role": "A0",
+                "text": "我",
+                "start": 0,
+                "end": 1
+              },
+              {
+                "role": "A1",
+                "text": "传感器",
+                "start": 4,
+                "end": 7
+              }
+            ]
+          },
+          {
+            "source": "dep",
+            "predicate": "测试",
+            "action": "测试",
+            "tokenStart": 5,
+            "tokenEnd": 5,
+            "start": 8,
+            "end": 10,
+            "actor": "unknown",
+            "arguments": [
+              {
+                "role": "A1",
+                "text": "结果",
+                "start": 10,
+                "end": 12
+              },
+              {
+                "role": "A1",
+                "text": "测试结果交给王工",
+                "start": 8,
+                "end": 16
+              },
+              {
+                "role": "A2",
+                "text": "王工",
+                "start": 14,
+                "end": 16
+              }
+            ]
+          },
+          {
+            "source": "srl",
+            "predicate": "交给",
+            "action": "交给",
+            "tokenStart": 7,
+            "tokenEnd": 7,
+            "start": 12,
+            "end": 14,
+            "actor": "unknown",
+            "arguments": [
+              {
+                "role": "A1",
+                "text": "测试结果交给王工",
+                "start": 8,
+                "end": 16
+              },
+              {
+                "role": "A2",
+                "text": "王工",
+                "start": 14,
+                "end": 16
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case": {
+        "id": "reg-actor-no-subject",
+        "split": "known",
+        "direction": "电子信息",
+        "category": "省略主语",
+        "expected": "support",
+        "jd": "负责传感器联调与调试。",
+        "resultId": "cap:task:sensor-debug",
+        "candidate": "调试温度传感器并修复采样跳变",
+        "hypothesis": "求职者本人调试温度传感器",
+        "quote": "调试温度传感器",
+        "input": "supplement"
+      },
+      "target": {
+        "text": "传感器联调与调试",
+        "source": "capability:task:sensor-debug"
+      },
+      "baseline": {
+        "supported": true,
+        "verdict": "有经历支持",
+        "reason": "保留 1 条有效候选；0 条被排除或待核对。",
+        "evidenceText": "调试温度传感器并修复采样跳变",
+        "itemId": "auto-mx1ko91b-r",
+        "itemQuote": "负责传感器联调与调试",
+        "targetText": "传感器联调与调试",
+        "targetSource": "capability:task:sensor-debug",
+        "coveredObjects": [
+          "温度传感器"
+        ],
+        "missingObjects": [],
+        "candidates": [
+          {
+            "text": "调试温度传感器并修复采样跳变",
+            "claims": [
+              {
+                "clause": "调试温度传感器并修复采样跳变",
+                "start": 0,
+                "end": 2,
+                "actor": "unspecified",
+                "role": "unspecified",
+                "action": "调试",
+                "object": "温度传感器",
+                "matchedObjects": [
+                  "温度传感器"
+                ],
+                "qualifier": "",
+                "conditions": [],
+                "completion": "actual"
+              }
+            ],
+            "rule": {
+              "supported": true,
+              "status": "meet",
+              "verdict": "有补充经历",
+              "reason": "根据用户补充（调试温度传感器并修复采样跳变）：简历原句中有可归属本人且已发生的对应动作。",
+              "profileValue": "暂无简历证据",
+              "evidenceText": "调试温度传感器并修复采样跳变",
+              "itemId": "auto-mx1ko91b-t",
+              "itemQuote": "负责传感器联调与调试",
+              "itemValue": "传感器联调",
+              "capabilityKey": "task:sensor-debug",
+              "capabilityLabel": "传感器联调",
+              "capabilityQuote": "负责传感器联调与调试",
+              "taskKey": "sensor-debug"
+            },
+            "disposition": "retained",
+            "reasons": [
+              "目标动作、对象和完成状态明确"
+            ],
+            "durationMs": 0.04912500000000364
+          }
+        ],
+        "modelCalls": 0,
+        "durationMs": 0.18633300000000474
+      },
+      "before": {
+        "supported": true,
+        "verdict": "有经历支持",
+        "reason": "LTP 保留 1 条对齐候选。",
+        "evidenceText": "调试温度传感器并修复采样跳变",
+        "candidates": [
+          {
+            "text": "调试温度传感器并修复采样跳变",
+            "baselineDisposition": "retained",
+            "disposition": "retained",
+            "reasons": [
+              "LTP 动作、对象和条件对齐"
+            ],
+            "alignment": {
+              "action": {
+                "source": "srl",
+                "predicate": "调试",
+                "action": "调试",
+                "tokenStart": 0,
+                "tokenEnd": 0,
+                "start": 0,
+                "end": 2,
+                "actor": "unknown",
+                "arguments": [
+                  {
+                    "role": "A1",
+                    "text": "温度传感器",
+                    "start": 2,
+                    "end": 7
+                  }
+                ]
+              },
+              "matchedObjects": [
+                "温度传感器"
+              ],
+              "conditions": [],
+              "reason": "LTP 动作、对象和条件对齐"
+            },
+            "raw": {
+              "cws": [
+                "调试",
+                "温度",
+                "传感器",
+                "并",
+                "修复",
+                "采样",
+                "跳变"
+              ],
+              "pos": [
+                "v",
+                "n",
+                "n",
+                "c",
+                "v",
+                "v",
+                "v"
+              ],
+              "ner": [],
+              "srl": [
+                {
+                  "index": 0,
+                  "predicate": "调试",
+                  "arguments": [
+                    [
+                      "A1",
+                      "温度传感器",
+                      1,
+                      2
+                    ]
+                  ]
+                }
+              ],
+              "dep": {
+                "head": [
+                  0,
+                  3,
+                  1,
+                  5,
+                  1,
+                  5,
+                  5
+                ],
+                "label": [
+                  "HED",
+                  "ATT",
+                  "VOB",
+                  "ADV",
+                  "COO",
+                  "VOB",
+                  "VOB"
+                ]
+              }
+            }
+          }
+        ],
+        "parseFailures": 0
+      },
+      "after": {
+        "supported": true,
+        "verdict": "有经历支持",
+        "reason": "LTP 保留 1 条角色对齐候选。",
+        "evidenceText": "调试温度传感器并修复采样跳变",
+        "candidates": [
+          {
+            "text": "调试温度传感器并修复采样跳变",
+            "baselineDisposition": "retained",
+            "disposition": "retained",
+            "reasons": [
+              "LTP 语义角色、对象和条件对齐"
+            ],
+            "alignment": {
+              "action": {
+                "source": "srl",
+                "predicate": "调试",
+                "action": "调试",
+                "tokenStart": 0,
+                "tokenEnd": 0,
+                "start": 0,
+                "end": 2,
+                "actor": "unknown",
+                "arguments": [
+                  {
+                    "role": "A1",
+                    "text": "温度传感器",
+                    "start": 2,
+                    "end": 7
+                  }
+                ]
+              },
+              "matchedObjects": [
+                "温度传感器"
+              ],
+              "conditions": [],
+              "reason": "LTP 语义角色、对象和条件对齐"
+            },
+            "raw": {
+              "cws": [
+                "调试",
+                "温度",
+                "传感器",
+                "并",
+                "修复",
+                "采样",
+                "跳变"
+              ],
+              "pos": [
+                "v",
+                "n",
+                "n",
+                "c",
+                "v",
+                "v",
+                "v"
+              ],
+              "ner": [],
+              "srl": [
+                {
+                  "index": 0,
+                  "predicate": "调试",
+                  "arguments": [
+                    [
+                      "A1",
+                      "温度传感器",
+                      1,
+                      2
+                    ]
+                  ]
+                }
+              ],
+              "dep": {
+                "head": [
+                  0,
+                  3,
+                  1,
+                  5,
+                  1,
+                  5,
+                  5
+                ],
+                "label": [
+                  "HED",
+                  "ATT",
+                  "VOB",
+                  "ADV",
+                  "COO",
+                  "VOB",
+                  "VOB"
+                ]
+              }
+            }
+          }
+        ],
+        "parseFailures": 0
+      },
+      "baselineCorrect": true,
+      "beforeCorrect": true,
+      "afterCorrect": true,
+      "diagnosis": "无差异",
+      "beforeRaw": {
+        "text": "调试温度传感器并修复采样跳变",
+        "tokens": [
+          {
+            "text": "调试",
+            "pos": "v",
+            "start": 0,
+            "end": 2
+          },
+          {
+            "text": "温度",
+            "pos": "n",
+            "start": 2,
+            "end": 4
+          },
+          {
+            "text": "传感器",
+            "pos": "n",
+            "start": 4,
+            "end": 7
+          },
+          {
+            "text": "并",
+            "pos": "c",
+            "start": 7,
+            "end": 8
+          },
+          {
+            "text": "修复",
+            "pos": "v",
+            "start": 8,
+            "end": 10
+          },
+          {
+            "text": "采样",
+            "pos": "v",
+            "start": 10,
+            "end": 12
+          },
+          {
+            "text": "跳变",
+            "pos": "v",
+            "start": 12,
+            "end": 14
+          }
+        ],
+        "raw": {
+          "cws": [
+            "调试",
+            "温度",
+            "传感器",
+            "并",
+            "修复",
+            "采样",
+            "跳变"
+          ],
+          "pos": [
+            "v",
+            "n",
+            "n",
+            "c",
+            "v",
+            "v",
+            "v"
+          ],
+          "ner": [],
+          "srl": [
+            {
+              "index": 0,
+              "predicate": "调试",
+              "arguments": [
+                [
+                  "A1",
+                  "温度传感器",
+                  1,
+                  2
+                ]
+              ]
+            }
+          ],
+          "dep": {
+            "head": [
+              0,
+              3,
+              1,
+              5,
+              1,
+              5,
+              5
+            ],
+            "label": [
+              "HED",
+              "ATT",
+              "VOB",
+              "ADV",
+              "COO",
+              "VOB",
+              "VOB"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "source": "srl",
+            "predicate": "调试",
+            "action": "调试",
+            "tokenStart": 0,
+            "tokenEnd": 0,
+            "start": 0,
+            "end": 2,
+            "actor": "unknown",
+            "arguments": [
+              {
+                "role": "A1",
+                "text": "温度传感器",
+                "start": 2,
+                "end": 7
+              }
+            ]
+          },
+          {
+            "source": "dep",
+            "predicate": "修复",
+            "action": "修复",
+            "tokenStart": 4,
+            "tokenEnd": 4,
+            "start": 8,
+            "end": 10,
+            "actor": "unknown",
+            "arguments": [
+              {
+                "role": "A1",
+                "text": "采样",
+                "start": 10,
+                "end": 12
+              },
+              {
+                "role": "A1",
+                "text": "跳变",
+                "start": 12,
+                "end": 14
+              },
+              {
+                "role": "ARGM",
+                "text": "并",
+                "start": 7,
+                "end": 8
+              }
+            ]
+          },
+          {
+            "source": "dep",
+            "predicate": "采样",
+            "action": "采样",
+            "tokenStart": 5,
+            "tokenEnd": 5,
+            "start": 10,
+            "end": 12,
+            "actor": "unknown",
+            "arguments": []
+          },
+          {
+            "source": "dep",
+            "predicate": "跳变",
+            "action": "跳变",
+            "tokenStart": 6,
+            "tokenEnd": 6,
+            "start": 12,
+            "end": 14,
+            "actor": "unknown",
+            "arguments": []
+          }
+        ]
+      },
+      "raw": {
+        "text": "调试温度传感器并修复采样跳变",
+        "tokens": [
+          {
+            "text": "调试",
+            "pos": "v",
+            "start": 0,
+            "end": 2
+          },
+          {
+            "text": "温度",
+            "pos": "n",
+            "start": 2,
+            "end": 4
+          },
+          {
+            "text": "传感器",
+            "pos": "n",
+            "start": 4,
+            "end": 7
+          },
+          {
+            "text": "并",
+            "pos": "c",
+            "start": 7,
+            "end": 8
+          },
+          {
+            "text": "修复",
+            "pos": "v",
+            "start": 8,
+            "end": 10
+          },
+          {
+            "text": "采样",
+            "pos": "v",
+            "start": 10,
+            "end": 12
+          },
+          {
+            "text": "跳变",
+            "pos": "v",
+            "start": 12,
+            "end": 14
+          }
+        ],
+        "raw": {
+          "cws": [
+            "调试",
+            "温度",
+            "传感器",
+            "并",
+            "修复",
+            "采样",
+            "跳变"
+          ],
+          "pos": [
+            "v",
+            "n",
+            "n",
+            "c",
+            "v",
+            "v",
+            "v"
+          ],
+          "ner": [],
+          "srl": [
+            {
+              "index": 0,
+              "predicate": "调试",
+              "arguments": [
+                [
+                  "A1",
+                  "温度传感器",
+                  1,
+                  2
+                ]
+              ]
+            }
+          ],
+          "dep": {
+            "head": [
+              0,
+              3,
+              1,
+              5,
+              1,
+              5,
+              5
+            ],
+            "label": [
+              "HED",
+              "ATT",
+              "VOB",
+              "ADV",
+              "COO",
+              "VOB",
+              "VOB"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "source": "srl",
+            "predicate": "调试",
+            "action": "调试",
+            "tokenStart": 0,
+            "tokenEnd": 0,
+            "start": 0,
+            "end": 2,
+            "actor": "unknown",
+            "arguments": [
+              {
+                "role": "A1",
+                "text": "温度传感器",
+                "start": 2,
+                "end": 7
+              }
+            ]
+          },
+          {
+            "source": "dep",
+            "predicate": "修复",
+            "action": "修复",
+            "tokenStart": 4,
+            "tokenEnd": 4,
+            "start": 8,
+            "end": 10,
+            "actor": "unknown",
+            "arguments": [
+              {
+                "role": "A1",
+                "text": "采样跳变",
+                "start": 10,
+                "end": 14
+              },
+              {
+                "role": "A1",
+                "text": "跳变",
+                "start": 12,
+                "end": 14
+              },
+              {
+                "role": "ARGM",
+                "text": "并",
+                "start": 7,
+                "end": 8
+              },
+              {
+                "role": "A1",
+                "text": "温度传感器",
+                "start": 2,
+                "end": 7
+              }
+            ]
+          },
+          {
+            "source": "dep",
+            "predicate": "采样",
+            "action": "采样",
+            "tokenStart": 5,
+            "tokenEnd": 5,
+            "start": 10,
+            "end": 12,
+            "actor": "unknown",
+            "arguments": []
+          },
+          {
+            "source": "dep",
+            "predicate": "跳变",
+            "action": "跳变",
+            "tokenStart": 6,
+            "tokenEnd": 6,
+            "start": 12,
+            "end": 14,
+            "actor": "unknown",
+            "arguments": []
+          }
+        ]
+      }
+    }
+  ]
+}

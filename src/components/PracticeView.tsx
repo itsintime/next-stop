@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import type { ExtractedItem, GradeReport, Job, PracticeRecord, Question } from '../types';
-import type { Recommendation } from '../recommend';
+import type { PracticeBasis } from '../../mode/practice-basis';
+import { formatSupplement } from '../../mode/resume-supplement';
 import { gradeSql } from '../grading/client';
 import { formatDate } from '../utils';
 import {
@@ -20,7 +21,7 @@ interface PracticeViewProps {
   job: Job;
   question: Question;
   item: ExtractedItem;
-  recommendation: Recommendation;
+  basis: PracticeBasis;
   lastRecord: PracticeRecord | undefined;
   onBack: () => void;
   onGrade: (questionId: Question['id'], outcome: GradeReport['outcome'], sql: string) => void;
@@ -75,7 +76,7 @@ export function PracticeView({
   job,
   question,
   item,
-  recommendation,
+  basis,
   lastRecord,
   onBack,
   onGrade,
@@ -89,7 +90,7 @@ export function PracticeView({
   const publicEvents = question.publicDataset.events;
   const publicSignups = question.publicDataset.signups;
   const expectedRows = question.expected[question.publicDataset.id] ?? [];
-  const isBroad = recommendation.kind === 'broad' || item.sqlType === 'broad';
+  const isBroad = item.sqlType === 'broad';
   const visibleResults = useMemo(() => report?.results ?? [], [report]);
 
   const submit = async () => {
@@ -153,19 +154,34 @@ export function PracticeView({
               <IconQuote size={15} />
               <span>{isBroad ? '宽泛 SQL 要求 · 基础自测' : '推荐依据'}</span>
             </div>
-            <blockquote>{recommendation.basis?.requirement || item.quote || item.value}</blockquote>
+            <blockquote>{basis.jdQuote || item.quote || item.value}</blockquote>
             <dl className="practice-basis">
               <div>
                 <dt>简历证据</dt>
-                <dd>{recommendation.basis?.answer ?? '未填写'}</dd>
+                <dd>
+                  {basis.evidence.resumeText ? (
+                    <span className="scenario-evidence-line">
+                      <span className="tag tag-resume">简历原文</span>
+                      <span>{basis.evidence.resumeText}</span>
+                    </span>
+                  ) : (
+                    <span>暂无简历证据</span>
+                  )}
+                  {basis.evidence.supplement ? (
+                    <span className="scenario-evidence-line">
+                      <span className="tag tag-user">用户补充</span>
+                      <span>{formatSupplement(basis.evidence.supplement)}</span>
+                    </span>
+                  ) : null}
+                </dd>
               </div>
               <div>
                 <dt>练的是什么</dt>
-                <dd>{recommendation.basis?.practice ?? `题 ${question.id} · ${question.typeLabel}`}</dd>
+                <dd>{`题 ${question.id} · ${question.typeLabel}（原创练习题，模拟校园活动数据场景）`}</dd>
               </div>
               <div>
                 <dt>为什么推荐</dt>
-                <dd>{recommendation.basis?.why ?? item.detail ?? '这道题覆盖岗位中的 SQL 任务。'}</dd>
+                <dd>{basis.reason || item.detail || '这道题覆盖岗位中的 SQL 任务。'}</dd>
               </div>
             </dl>
             <p>

@@ -9,24 +9,24 @@ import type {
   Phase,
   PracticeRecord,
   Profile,
-  Question,
   QuestionId,
   SelfLevel,
 } from './types';
-import { createSampleJobs } from './data/samples';
+import { createDemoJob, DEMO_RESUME_TEXT } from './data/samples';
 import { QUESTIONS } from './data/questions';
-import { extractItems } from './extract/extract';
-import { recommendForJob } from './recommend';
-import { scenarioForCapability } from '../mode/practice-bank';
 import { practiceKey, uid } from './utils';
+import { createJobDraft, hasDraftContent, isDraftForJob, type JobDraft } from './job-draft';
 import { LandingView } from './components/LandingView';
 import { InputView } from './components/InputView';
 import { JobView } from './components/JobView';
 import { FavoritesView } from './components/FavoritesView';
 import { ResumeDialog } from './components/ResumeDialog';
+import { Modal } from './components/Modal';
 import { readSavedResume, saveResume, type ConfirmedResume } from '../mode/resume-import';
-import { evaluateMatchSession, findMatchResultForItem, matchInputKey, saveSessionSupplement } from '../mode/match-session';
-import type { SupplementKind } from '../mode/resume-supplement';
+import { loadSessionSupplements, matchInputKey, saveSessionSupplement } from '../mode/match-session';
+import { analyzeJob, practiceForSelection, prepareAnalysisJob, type JobAnalysis } from '../mode/job-analysis';
+import type { PracticeRef } from '../mode/practice-basis';
+import { validateSupplement, type ResumeSupplement, type SupplementKind, type SupplementMap } from '../mode/resume-supplement';
 import { Inspector } from './components/Inspector';
 import { PracticeView } from './components/PracticeView';
 import { ScenarioView } from './components/ScenarioView';
@@ -143,26 +143,17 @@ function loadPersisted(): PersistedState {
   }
 }
 
-function extractSafely(rawText: string): { items: ExtractedItem[]; error?: string } {
-  try {
-    return { items: extractItems(rawText) };
-  } catch (error) {
-    return {
-      items: [],
-      error: `提取失败：${error instanceof Error ? error.message : String(error)}`,
-    };
-  }
-}
-
 interface ToastState {
   id: number;
   message: string;
 }
 
-interface InputSeed {
-  key: string;
-  job: Job | null;
-  editing: boolean;
+interface DemoSession {
+  job: Job;
+  resume: ConfirmedResume | null;
+  supplements: SupplementMap;
+  favorite?: FavoriteEntry;
+  practice: Record<string, PracticeRecord>;
 }
 
 interface InspectorState {
@@ -174,29 +165,58 @@ interface InspectorState {
 
 interface PracticeContext {
   jobId: string;
-  questionId: QuestionId;
-  itemId: string;
-}
-
-interface ScenarioContext {
-  jobId: string;
-  itemId: string;
+  resultId: string;
+  practice: PracticeRef;
 }
 
 export default function App() {
   const [state, setState] = useState<PersistedState>(loadPersisted);
   const [view, setView] = useState<Phase>('landing');
   const [resume, setResume] = useState<ConfirmedResume | null>(readSavedResume);
+  const [demo, setDemo] = useState<DemoSession | null>(null);
   const [resumeOpen, setResumeOpen] = useState(false);
   const [adminOpen, setAdminOpen] = useState(false);
-  const [, setSupplementRevision] = useState(0);
-  const evaluateResume = (job: Job) => evaluateMatchSession(job, resume?.text ?? '');
+  const [supplementRevision, setSupplementRevision] = useState(0);
   const openResume = () => setResumeOpen(true);
-  const [inputSeed, setInputSeed] = useState<InputSeed | null>(null);
+  const [draft, setDraft] = useState<JobDraft | null>(null);
+  const [demoDraft, setDemoDraft] = useState<JobDraft | null>(null);
+  const [newInputConfirm, setNewInputConfirm] = useState(false);
   const [inspector, setInspector] = useState<InspectorState | null>(null);
   const [practiceContext, setPracticeContext] = useState<PracticeContext | null>(null);
-  const [scenarioContext, setScenarioContext] = useState<ScenarioContext | null>(null);
   const [toast, setToast] = useState<ToastState | null>(null);
+  const currentJob = useMemo(
+    () => state.jobs.find((job) => job.id === state.currentJobId) ?? null,
+    [state.currentJobId, state.jobs],
+  );
+  const activeJob = demo?.job ?? currentJob;
+  const activeDraft = demo ? demoDraft : draft;
+  const activeResume = demo ? demo.resume : resume;
+  const activeResumeText = activeResume?.text ?? '';
+  const activeSupplements = useMemo(
+    () => demo ? demo.supplements : activeJob ? loadSessionSupplements(activeJob, activeResumeText) : {},
+    [demo, activeJob, activeResumeText, supplementRevision],
+  );
+  const activeAnalysis = useMemo(
+    () => activeJob ? analyzeJob({ job: activeJob, resumeText: activeResumeText, supplements: activeSupplements }) : null,
+    [activeJob, activeResumeText, activeSupplements],
+  );
+  const activeJobs = demo ? [demo.job] : state.jobs;
+  const activeFavorites = demo
+    ? demo.favorite ? { [demo.job.id]: demo.favorite } : {}
+    : state.favorites;
+  const activePractice = demo?.practice ?? state.practice;
+  const favoriteAnalyses = useMemo(() => {
+    const analyses: Record<string, JobAnalysis> = {};
+    for (const job of activeJobs) {
+      if (!activeFavorites[job.id]) continue;
+      analyses[job.id] = analyzeJob({ job, resumeText: activeResumeText, supplements: activeSupplements });
+    }
+    return analyses;
+  }, [activeJobs, activeFavorites, activeResumeText, activeSupplements]);
+  const favoritesCount = useMemo(
+    () => Object.keys(activeFavorites).filter((jobId) => activeJobs.some((job) => job.id === jobId)).length,
+    [activeFavorites, activeJobs],
+  );
 
   useEffect(() => {
     try {
@@ -214,69 +234,121 @@ export default function App() {
 
   const showToast = (message: string) => setToast({ id: Date.now(), message });
 
-  const currentJob = useMemo(
-    () => state.jobs.find((job) => job.id === state.currentJobId) ?? null,
-    [state.currentJobId, state.jobs],
-  );
-  const favoritesCount = useMemo(
-    () =>
-      Object.keys(state.favorites).filter((jobId) => state.jobs.some((job) => job.id === jobId)).length,
-    [state.favorites, state.jobs],
-  );
-
   const goHome = () => {
+    setNewInputConfirm(false);
+    if (demo) setDemoDraft(null);
+    setDemo(null);
     setView('landing');
     setInspector(null);
     setPracticeContext(null);
-    setScenarioContext(null);
-    setInputSeed(null);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const openNewInput = () => {
-    setInputSeed({ key: `new-${Date.now()}`, job: null, editing: false });
+  const startNewInput = () => {
+    setDemo(null);
+    setDemoDraft(null);
+    setDraft(createJobDraft({
+      id: uid('job'),
+      name: '',
+      link: '',
+      rawText: '',
+      extraction: 'pending',
+      items: [],
+    }, false));
+    setNewInputConfirm(false);
     setView('input');
     setInspector(null);
     setPracticeContext(null);
-    setScenarioContext(null);
     window.scrollTo({ top: 0 });
   };
 
-  const openSample = () => {
-    const sample = createSampleJobs()[0];
-    setInputSeed({
-      key: `sample-${Date.now()}`,
-      job: sample ? { ...sample, id: uid('job'), items: sample.items.map((item) => ({ ...item })) } : null,
-      editing: false,
+  const openNewInput = () => {
+    if (draft && hasDraftContent(draft.job)) {
+      setNewInputConfirm(true);
+      return;
+    }
+    startNewInput();
+  };
+
+  const openDemo = () => {
+    setNewInputConfirm(false);
+    setDemo({
+      job: createDemoJob(),
+      resume: { name: '示例简历 · 林同学', text: DEMO_RESUME_TEXT },
+      supplements: {},
+      practice: {},
     });
-    setView('input');
+    setDemoDraft(null);
+    setView('analysis');
     setInspector(null);
     setPracticeContext(null);
-    setScenarioContext(null);
     window.scrollTo({ top: 0 });
   };
 
   const openEditCurrent = () => {
-    if (!currentJob) return;
-    setInputSeed({
-      key: `edit-${currentJob.id}-${Date.now()}`,
-      job: currentJob,
-      editing: true,
-    });
+    if (!activeJob) return;
+    if (demo) {
+      if (demoDraft?.job.id === activeJob.id) {
+        setView('input');
+        return;
+      }
+      setDemoDraft(createJobDraft(activeJob, true));
+    } else {
+      if (isDraftForJob(draft, activeJob.id)) {
+        setView('input');
+        return;
+      }
+      if (draft) {
+        showToast('请先保存或放弃当前草稿，再编辑其他岗位。');
+        return;
+      }
+      setDraft(createJobDraft(activeJob, true));
+    }
     setView('input');
     setInspector(null);
     setPracticeContext(null);
-    setScenarioContext(null);
+    window.scrollTo({ top: 0 });
+  };
+
+  const continueDraft = () => {
+    if (!draft) return;
+    setNewInputConfirm(false);
+    setDemo(null);
+    setDemoDraft(null);
+    setView('input');
+    setInspector(null);
+    setPracticeContext(null);
+    window.scrollTo({ top: 0 });
+  };
+
+  const updateActiveDraft = (patch: Partial<Job>) => {
+    const update = (prev: JobDraft | null) => prev ? {
+      ...prev,
+      job: { ...prev.job, ...patch },
+    } : prev;
+    if (demo) {
+      setDemoDraft(update);
+    } else {
+      setDraft(update);
+    }
+  };
+
+  const discardActiveDraft = () => {
+    setNewInputConfirm(false);
+    if (demo) {
+      setDemoDraft(null);
+      setDemo(null);
+    } else {
+      setDraft(null);
+    }
+    setView('landing');
+    setInspector(null);
+    setPracticeContext(null);
     window.scrollTo({ top: 0 });
   };
 
   const backFromInput = () => {
-    setInputSeed(null);
-    if (currentJob) {
-      setView('analysis');
-    } else {
-      setView('landing');
-    }
+    setView(demo ? 'analysis' : 'landing');
     window.scrollTo({ top: 0 });
   };
 
@@ -284,46 +356,60 @@ export default function App() {
     setView('favorites');
     setInspector(null);
     setPracticeContext(null);
-    setScenarioContext(null);
+    
     window.scrollTo({ top: 0 });
   };
 
   const openJob = (jobId: string) => {
+    setDemo(null);
     setState((prev) => ({ ...prev, currentJobId: jobId }));
     setView('analysis');
     setInspector(null);
     setPracticeContext(null);
-    setScenarioContext(null);
+    
     window.scrollTo({ top: 0 });
   };
 
   const openCurrent = () => {
-    if (!currentJob) return;
+    if (!activeJob) return;
     setView('analysis');
     setInspector(null);
     setPracticeContext(null);
-    setScenarioContext(null);
+    
     window.scrollTo({ top: 0 });
   };
 
   const handleAnalyze = (draft: Job) => {
+    if (demo) {
+      const nextJob = { ...prepareAnalysisJob(draft), id: demo.job.id };
+      const analysis = analyzeJob({ job: nextJob, resumeText: activeResumeText, supplements: demo.supplements });
+      setDemo((prev) => prev ? { ...prev, job: nextJob } : prev);
+      setDemoDraft(null);
+      setView('analysis');
+      setInspector(null);
+      setPracticeContext(null);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      showToast(`示例已更新：${analysis.evaluation.headline}`);
+      return;
+    }
     const existing = state.jobs.find((job) => job.id === draft.id);
     const rawChanged = existing ? existing.rawText !== draft.rawText : true;
-    const extraction = !existing || rawChanged ? extractSafely(draft.rawText) : null;
-    const items = extraction ? extraction.items : existing?.items ?? [];
-    const nextJob: Job = {
-      ...draft,
-      items,
-      extraction: extraction
-        ? extraction.error
-          ? 'failed'
-          : 'ok'
-        : existing?.extraction ?? 'pending',
-      extractionError: extraction ? extraction.error : existing?.extractionError,
-      needsReverify: false,
-      isSample: Boolean(draft.isSample),
-    };
-    const evaluation = evaluateResume(nextJob);
+    const nextJob: Job =
+      !existing || rawChanged
+        ? { ...prepareAnalysisJob(draft), needsReverify: false }
+        : {
+            ...existing,
+            name: draft.name,
+            link: draft.link,
+            rawText: draft.rawText,
+            isSample: draft.isSample ?? existing.isSample,
+            needsReverify: false,
+          };
+    const analysis = analyzeJob({
+      job: nextJob,
+      resumeText: activeResumeText,
+      supplements: loadSessionSupplements(nextJob, activeResumeText),
+    });
     const lostManual =
       existing && rawChanged ? existing.items.filter((item) => item.manual).length : 0;
 
@@ -337,11 +423,10 @@ export default function App() {
         currentJobId: nextJob.id,
       };
     });
-    setInputSeed(null);
+    setDraft((prev) => prev && prev.job.id === draft.id ? null : prev);
     setView('analysis');
     setInspector(null);
     setPracticeContext(null);
-    setScenarioContext(null);
     window.scrollTo({ top: 0, behavior: 'smooth' });
 
     if (nextJob.extraction === 'failed') {
@@ -349,68 +434,59 @@ export default function App() {
     } else if (lostManual > 0) {
       showToast(`JD 原文已更新并重新提取；${lostManual} 项旧的手动更正未保留。`);
     } else {
-      showToast(`分析完成：${evaluation.headline}`);
+      showToast(`分析完成：${analysis.evaluation.headline}`);
     }
   };
 
-  const handleUpdateItem = (jobId: string, itemId: string, patch: Partial<ExtractedItem>) => {
+  const updateActiveJob = (jobId: string, update: (job: Job) => Job) => {
+    if (demo) {
+      setDemo((prev) => prev && prev.job.id === jobId ? { ...prev, job: update(prev.job) } : prev);
+      return;
+    }
     setState((prev) => ({
       ...prev,
-      jobs: prev.jobs.map((job) =>
-        job.id === jobId
-          ? {
-              ...job,
-              items: job.items.map((item) => (item.id === itemId ? { ...item, ...patch } : item)),
-            }
-          : job,
-      ),
+      jobs: prev.jobs.map((job) => job.id === jobId ? update(job) : job),
+    }));
+  };
+
+  const handleUpdateItem = (jobId: string, itemId: string, patch: Partial<ExtractedItem>) => {
+    updateActiveJob(jobId, (job) => ({
+      ...job,
+      items: job.items.map((item) => item.id === itemId ? { ...item, ...patch } : item),
     }));
   };
 
   const handleAddItem = (jobId: string, item: ExtractedItem) => {
-    setState((prev) => ({
-      ...prev,
-      jobs: prev.jobs.map((job) =>
-        job.id === jobId ? { ...job, items: [...job.items, item] } : job,
-      ),
-    }));
+    updateActiveJob(jobId, (job) => ({ ...job, items: [...job.items, item] }));
   };
 
   const handleDeleteItem = (jobId: string, itemId: string) => {
-    setState((prev) => ({
-      ...prev,
-      jobs: prev.jobs.map((job) =>
-        job.id === jobId ? { ...job, items: job.items.filter((item) => item.id !== itemId) } : job,
-      ),
-    }));
+    updateActiveJob(jobId, (job) => ({ ...job, items: job.items.filter((item) => item.id !== itemId) }));
     showToast('已删除该项。');
   };
 
   const handleReextract = (jobId: string, mode: 'keep' | 'overwrite') => {
-    const job = state.jobs.find((entry) => entry.id === jobId);
+    const job = activeJobs.find((entry) => entry.id === jobId);
     if (!job) return;
-    const result = extractSafely(job.rawText);
-    if (result.error) {
-      setState((prev) => ({
-        ...prev,
-        jobs: prev.jobs.map((entry) =>
-          entry.id === jobId
-            ? { ...entry, extraction: 'failed', extractionError: result.error, needsReverify: false }
-            : entry,
-        ),
+    const prepared = prepareAnalysisJob(job);
+    if (prepared.extraction !== 'ok') {
+      updateActiveJob(jobId, (entry) => ({
+        ...entry,
+        extraction: 'failed',
+        extractionError: prepared.extractionError,
+        needsReverify: false,
       }));
       showToast('重新提取失败，原文和已有字段已保留。');
       return;
     }
     const manualItems = job.items.filter((item) => item.manual);
-    const items = mode === 'keep' ? [...manualItems, ...result.items] : result.items;
-    setState((prev) => ({
-      ...prev,
-      jobs: prev.jobs.map((entry) =>
-        entry.id === jobId
-          ? { ...entry, items, extraction: 'ok', extractionError: undefined, needsReverify: false }
-          : entry,
-      ),
+    const items = mode === 'keep' ? [...manualItems, ...prepared.items] : prepared.items;
+    updateActiveJob(jobId, (entry) => ({
+      ...entry,
+      items,
+      extraction: 'ok',
+      extractionError: undefined,
+      needsReverify: false,
     }));
     showToast(
       mode === 'keep' && manualItems.length > 0
@@ -420,6 +496,13 @@ export default function App() {
   };
 
   const handleFavorite = (jobId: string) => {
+    if (demo) {
+      setDemo((prev) => prev && prev.job.id === jobId && !prev.favorite
+        ? { ...prev, favorite: { note: '', savedAt: new Date().toISOString() } }
+        : prev);
+      showToast('已收藏示例岗位；示例收藏不会影响你的真实收藏。');
+      return;
+    }
     setState((prev) => {
       if (prev.favorites[jobId]) return prev;
       return {
@@ -434,6 +517,16 @@ export default function App() {
   };
 
   const handleUnfavorite = (jobId: string) => {
+    if (demo) {
+      setDemo((prev) => {
+        if (!prev || prev.job.id !== jobId) return prev;
+        const next = { ...prev };
+        delete next.favorite;
+        return next;
+      });
+      showToast('已取消示例收藏。');
+      return;
+    }
     setState((prev) => {
       const next = { ...prev.favorites };
       delete next[jobId];
@@ -443,6 +536,12 @@ export default function App() {
   };
 
   const handleFavoriteNote = (jobId: string, note: string) => {
+    if (demo) {
+      setDemo((prev) => prev && prev.job.id === jobId && prev.favorite
+        ? { ...prev, favorite: { ...prev.favorite, note } }
+        : prev);
+      return;
+    }
     setState((prev) => {
       const favorite = prev.favorites[jobId];
       if (!favorite) return prev;
@@ -454,12 +553,18 @@ export default function App() {
   };
 
   const handleSupplementSave = (resultId: string, kind: SupplementKind, value: string) => {
-    if (!currentJob) return;
-    const ok = saveSessionSupplement(currentJob, resume?.text ?? '', resultId, {
-      kind,
-      value: value.trim(),
-      updatedAt: new Date().toISOString(),
-    });
+    if (!activeJob) return;
+    const supplement: ResumeSupplement = { kind, value: value.trim(), updatedAt: new Date().toISOString() };
+    if (validateSupplement(kind, supplement.value)) {
+      showToast('请检查补充信息格式。');
+      return;
+    }
+    if (demo) {
+      setDemo((prev) => prev ? { ...prev, supplements: { ...prev.supplements, [resultId]: supplement } } : prev);
+      showToast('已保存示例补充，当前行和统计已重新计算。');
+      return;
+    }
+    const ok = saveSessionSupplement(activeJob, activeResumeText, resultId, supplement);
     if (ok) {
       setSupplementRevision((version) => version + 1);
       showToast('已保存补充信息，当前行和统计已重新计算。');
@@ -469,8 +574,18 @@ export default function App() {
   };
 
   const handleSupplementDelete = (resultId: string) => {
-    if (!currentJob) return;
-    const ok = saveSessionSupplement(currentJob, resume?.text ?? '', resultId, null);
+    if (!activeJob) return;
+    if (demo) {
+      setDemo((prev) => {
+        if (!prev) return prev;
+        const supplements = { ...prev.supplements };
+        delete supplements[resultId];
+        return { ...prev, supplements };
+      });
+      showToast('已删除示例补充，判断已恢复为示例简历证据。');
+      return;
+    }
+    const ok = saveSessionSupplement(activeJob, activeResumeText, resultId, null);
     if (ok) {
       setSupplementRevision((version) => version + 1);
       showToast('已删除补充信息，判断已恢复为简历证据。');
@@ -479,38 +594,14 @@ export default function App() {
     }
   };
 
-  const handleStartPractice = (questionId: QuestionId, itemId: string) => {
-    if (!currentJob) return;
-    const recommendation = recommendForJob(
-      currentJob,
-      state.profile,
-      evaluateResume(currentJob),
-    );
-    const item = currentJob.items.find((entry) => entry.id === itemId) ?? recommendation.sqlItem;
-    if (!item) {
-      showToast('这个岗位暂无对应练习。');
+  const handleStartPractice = (resultId: string, practice: PracticeRef) => {
+    if (!activeJob || !activeAnalysis) return;
+    const selected = practiceForSelection(activeAnalysis, resultId, practice);
+    if (!selected) {
+      showToast('找不到这项练习，请回到岗位页重新选择。');
       return;
     }
-    setPracticeContext({ jobId: currentJob.id, questionId, itemId: item.id });
-    setScenarioContext(null);
-    setInspector(null);
-    window.scrollTo({ top: 0 });
-  };
-
-  const handleStartScenario = (itemId: string) => {
-    if (!currentJob) return;
-    const item = currentJob.items.find((entry) => entry.id === itemId);
-    if (!item) {
-      showToast('找不到这项任务的原文依据。');
-      return;
-    }
-    const key = item.taskKey ? `task:${item.taskKey}` : '';
-    if (!scenarioForCapability(key, item.value)) {
-      showToast('这项任务暂无对应场景题。');
-      return;
-    }
-    setScenarioContext({ jobId: currentJob.id, itemId: item.id });
-    setPracticeContext(null);
+    setPracticeContext({ jobId: activeJob.id, resultId, practice });
     setInspector(null);
     window.scrollTo({ top: 0 });
   };
@@ -521,74 +612,60 @@ export default function App() {
     outcome: GradeReport['outcome'],
     sql: string,
   ) => {
-    setState((prev) => {
-      const key = practiceKey(jobId, questionId);
-      const previous = prev.practice[key];
-      const status: PracticeRecord['status'] =
-        outcome === 'passed' ? 'passed' : previous?.status === 'passed' ? 'passed' : 'attempted';
-      const record: PracticeRecord = {
-        jobId,
-        questionId,
-        status,
-        attempts: (previous?.attempts ?? 0) + 1,
-        lastSql: sql,
-        lastOutcome:
-          outcome === 'passed'
-            ? 'passed'
-            : outcome === 'mismatch'
-              ? 'mismatch'
-              : outcome === 'timeout'
-                ? 'timeout'
-                : 'error',
-        updatedAt: new Date().toISOString(),
-      };
-      return { ...prev, practice: { ...prev.practice, [key]: record } };
-    });
+    const key = practiceKey(jobId, questionId);
+    const previous = activePractice[key];
+    const status: PracticeRecord['status'] =
+      outcome === 'passed' ? 'passed' : previous?.status === 'passed' ? 'passed' : 'attempted';
+    const record: PracticeRecord = {
+      jobId,
+      questionId,
+      status,
+      attempts: (previous?.attempts ?? 0) + 1,
+      lastSql: sql,
+      lastOutcome:
+        outcome === 'passed'
+          ? 'passed'
+          : outcome === 'mismatch'
+            ? 'mismatch'
+            : outcome === 'timeout'
+              ? 'timeout'
+              : 'error',
+      updatedAt: new Date().toISOString(),
+    };
+    if (demo) {
+      setDemo((prev) => prev ? { ...prev, practice: { ...prev.practice, [key]: record } } : prev);
+      return;
+    }
+    setState((prev) => ({
+      ...prev,
+      practice: { ...prev.practice, [key]: record },
+    }));
   };
 
-  const inspectJob = inspector ? state.jobs.find((job) => job.id === inspector.jobId) ?? null : null;
+  const inspectJob = inspector ? activeJobs.find((job) => job.id === inspector.jobId) ?? null : null;
   const practiceJob = practiceContext
-    ? state.jobs.find((job) => job.id === practiceContext.jobId) ?? null
+    ? activeJobs.find((job) => job.id === practiceContext.jobId) ?? null
     : null;
-  const practiceQuestion: Question | null = practiceContext ? QUESTIONS[practiceContext.questionId] : null;
+  const practiceAnalysis =
+    practiceContext && activeAnalysis && activeJob?.id === practiceContext.jobId
+      ? activeAnalysis
+      : null;
+  const practiceBound =
+    practiceContext && practiceAnalysis
+      ? practiceForSelection(practiceAnalysis, practiceContext.resultId, practiceContext.practice)
+      : null;
+  const practiceQuestion =
+    practiceBound?.basis.practice.kind === 'sql'
+      ? QUESTIONS[practiceBound.basis.practice.id]
+      : null;
   const practiceItem =
-    practiceJob && practiceContext
-      ? practiceJob.items.find((item) => item.id === practiceContext.itemId) ??
-        recommendForJob(
-          practiceJob,
-          state.profile,
-          evaluateResume(practiceJob),
-        ).sqlItem
+    practiceJob && practiceBound
+      ? practiceJob.items.find((item) => item.id === practiceBound.basis.itemId)
       : undefined;
   const practiceRecord =
     practiceContext && practiceQuestion
-      ? state.practice[practiceKey(practiceContext.jobId, practiceQuestion.id)]
+      ? activePractice[practiceKey(practiceContext.jobId, practiceQuestion.id)]
       : undefined;
-  const practiceRecommendation =
-    practiceJob
-      ? recommendForJob(
-          practiceJob,
-          state.profile,
-          evaluateResume(practiceJob),
-        )
-      : null;
-  const scenarioJob = scenarioContext
-    ? state.jobs.find((job) => job.id === scenarioContext.jobId) ?? null
-    : null;
-  const scenarioItem = scenarioJob && scenarioContext
-    ? scenarioJob.items.find((item) => item.id === scenarioContext.itemId) ?? null
-    : null;
-  const scenarioDefinition = scenarioItem
-    ? scenarioForCapability(
-        scenarioItem.taskKey ? `task:${scenarioItem.taskKey}` : '',
-        scenarioItem.value,
-      )
-    : null;
-  const scenarioEvaluation = scenarioJob ? evaluateResume(scenarioJob) : null;
-  const scenarioResult =
-    scenarioEvaluation && scenarioContext
-      ? findMatchResultForItem(scenarioEvaluation, scenarioContext.itemId)
-      : null;
 
   if (IS_DEV && adminOpen) {
     return <AdminWorkbench onBack={() => setAdminOpen(false)} />;
@@ -602,7 +679,7 @@ export default function App() {
           <span className="brand-title">JD 匹配与 SQL 自测</span>
         </button>
         <nav className="header-nav" aria-label="主导航">
-          {currentJob ? (
+          {activeJob ? (
             <button className="header-nav-btn" onClick={openCurrent} aria-current={view === 'analysis' ? 'page' : undefined}>
               当前岗位
             </button>
@@ -627,53 +704,54 @@ export default function App() {
       {view === 'landing' ? (
         <LandingView
           savedJob={currentJob}
+          draft={draft && hasDraftContent(draft.job) ? draft : null}
           favoritesCount={favoritesCount}
           onPaste={openNewInput}
-          onLoadSample={openSample}
+          onOpenDemo={openDemo}
           onContinue={openCurrent}
+          onContinueDraft={continueDraft}
           onOpenFavorites={openFavorites}
           onEditProfile={openResume}
-          resumeName={resume?.name}
+          resumeName={activeResume?.name}
         />
       ) : null}
 
-      {view === 'input' && inputSeed ? (
+      {view === 'input' && activeDraft ? (
         <InputView
-          key={inputSeed.key}
-          initialJob={inputSeed.job}
-          editing={inputSeed.editing}
+          key={activeDraft.key}
+          draft={activeDraft}
           onBack={backFromInput}
+          onDraftChange={updateActiveDraft}
+          onDiscard={discardActiveDraft}
           onAnalyze={handleAnalyze}
           onEditResume={openResume}
-          resumeName={resume?.name}
+          resumeName={activeResume?.name}
           showToast={showToast}
         />
       ) : null}
 
-      {view === 'analysis' && currentJob && !practiceContext && !scenarioContext ? (
+      {view === 'analysis' && activeJob && activeAnalysis && !practiceContext ? (
         <JobView
-          key={matchInputKey(currentJob, resume?.text ?? '')}
-          job={currentJob}
-          jobs={state.jobs}
-          profile={state.profile}
-          favorite={state.favorites[currentJob.id]}
-          practice={state.practice}
+          key={matchInputKey(activeJob, activeResumeText)}
+          analysis={activeAnalysis}
+          jobs={activeJobs}
+          isDemo={Boolean(demo)}
+          favorite={activeFavorites[activeJob.id]}
+          practice={activePractice}
           onBack={goHome}
-          onSwitchJob={openJob}
+          onSwitchJob={demo ? openCurrent : openJob}
           onNewJob={openNewInput}
           onEditJob={openEditCurrent}
           onEditProfile={openResume}
-          resumeName={resume?.name}
-          evaluation={evaluateResume(currentJob)}
+          resumeName={activeResume?.name}
           onOpenInspector={(itemId, mode) =>
-            setInspector({ jobId: currentJob.id, itemId, mode })
+            setInspector({ jobId: activeJob.id, itemId, mode })
           }
-          onAddItem={() => setInspector({ jobId: currentJob.id, itemId: null, mode: 'edit', add: true })}
-          onFavorite={() => handleFavorite(currentJob.id)}
-          onUnfavorite={() => handleUnfavorite(currentJob.id)}
-          onFavoriteNote={(note) => handleFavoriteNote(currentJob.id, note)}
+          onAddItem={() => setInspector({ jobId: activeJob.id, itemId: null, mode: 'edit', add: true })}
+          onFavorite={() => handleFavorite(activeJob.id)}
+          onUnfavorite={() => handleUnfavorite(activeJob.id)}
+          onFavoriteNote={(note) => handleFavoriteNote(activeJob.id, note)}
           onStartPractice={handleStartPractice}
-          onStartScenario={handleStartScenario}
           onSupplementSave={handleSupplementSave}
           onSupplementDelete={handleSupplementDelete}
         />
@@ -682,25 +760,20 @@ export default function App() {
       {view === 'analysis' &&
       practiceContext &&
       practiceJob &&
+      practiceAnalysis &&
+      practiceBound &&
+      practiceBound.basis.practice.kind === 'sql' &&
       practiceQuestion &&
       practiceItem ? (
         <PracticeView
-          key={`${practiceJob.id}:${practiceQuestion.id}`}
+          key={`${practiceJob.id}:${practiceQuestion.id}:${practiceContext.resultId}`}
           job={practiceJob}
           question={practiceQuestion}
           item={practiceItem}
-          recommendation={
-            practiceRecommendation ??
-            recommendForJob(
-              practiceJob,
-              state.profile,
-              evaluateResume(practiceJob),
-            )
-          }
+          basis={practiceBound.basis}
           lastRecord={practiceRecord}
           onBack={() => {
             setPracticeContext(null);
-            setScenarioContext(null);
             window.scrollTo({ top: 0, behavior: 'smooth' });
           }}
           onGrade={(questionId, outcome, sql) => handleGrade(practiceJob.id, questionId, outcome, sql)}
@@ -709,18 +782,19 @@ export default function App() {
       ) : null}
 
       {view === 'analysis' &&
-      scenarioContext &&
-      scenarioJob &&
-      scenarioItem &&
-      scenarioDefinition ? (
+      practiceContext &&
+      practiceJob &&
+      practiceAnalysis &&
+      practiceBound &&
+      practiceBound.basis.practice.kind === 'scenario' &&
+      practiceBound.scenario ? (
         <ScenarioView
-          key={`${scenarioJob.id}:${scenarioDefinition.id}:${scenarioContext.itemId}`}
-          job={scenarioJob}
-          item={scenarioItem}
-          scenario={scenarioDefinition}
-          result={scenarioResult}
+          key={`${practiceJob.id}:${practiceBound.scenario.id}:${practiceContext.resultId}`}
+          job={practiceJob}
+          scenario={practiceBound.scenario}
+          basis={practiceBound.basis}
           onBack={() => {
-            setScenarioContext(null);
+            setPracticeContext(null);
             window.scrollTo({ top: 0, behavior: 'smooth' });
           }}
         />
@@ -728,22 +802,48 @@ export default function App() {
 
       {view === 'favorites' ? (
         <FavoritesView
-          jobs={state.jobs}
-          favorites={state.favorites}
-          profile={state.profile}
-          practice={state.practice}
+          jobs={activeJobs}
+          favorites={activeFavorites}
+          analyses={favoriteAnalyses}
+          practice={activePractice}
           onBack={goHome}
-          onOpenJob={openJob}
+          onOpenJob={demo ? openCurrent : openJob}
           onRemoveFavorite={handleUnfavorite}
           onNote={handleFavoriteNote}
           onPaste={openNewInput}
           onEditProfile={openResume}
-          evaluateResume={evaluateResume}
         />
       ) : null}
 
+      {newInputConfirm && draft ? (
+        <Modal
+          title="放弃当前草稿并新建？"
+          onClose={() => setNewInputConfirm(false)}
+          footer={
+            <>
+              <button className="btn btn-primary" onClick={continueDraft}>
+                继续编辑草稿
+              </button>
+              <button className="btn btn-danger" onClick={startNewInput}>
+                放弃草稿并新建
+              </button>
+            </>
+          }
+        >
+          <p className="modal-text">
+            继续新建会放弃当前未提交的「{draft.job.name.trim() || '未命名岗位'}」草稿。你也可以先继续编辑这份草稿。
+          </p>
+        </Modal>
+      ) : null}
+
       {resumeOpen ? (
-        <ResumeDialog current={resume} onClose={() => setResumeOpen(false)} onSave={(next) => {
+        <ResumeDialog current={activeResume} onClose={() => setResumeOpen(false)} onSave={(next) => {
+          if (demo) {
+            setDemo((prev) => prev ? { ...prev, resume: next } : prev);
+            setResumeOpen(false);
+            showToast(next ? '示例简历已更新。' : '已清除示例简历。');
+            return;
+          }
           const saved = saveResume(next);
           setResume(next);
           setResumeOpen(false);
@@ -751,7 +851,7 @@ export default function App() {
         }} />
       ) : null}
 
-      {inspector && inspectJob && view === 'analysis' && !practiceContext && !scenarioContext ? (
+      {inspector && inspectJob && view === 'analysis' && !practiceContext ? (
         <Inspector
           key={`${inspectJob.id}:${inspector.itemId ?? 'raw'}:${inspector.mode}:${inspector.add ? 'add' : 'view'}`}
           job={inspectJob}

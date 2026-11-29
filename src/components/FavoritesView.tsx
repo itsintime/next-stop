@@ -1,13 +1,12 @@
-import type { CapabilityAnswer, FavoriteEntry, Job, PracticeRecord, Profile } from '../types';
-import { recommendForJob } from '../recommend';
+import type { FavoriteEntry, Job, PracticeRecord } from '../types';
+import type { JobAnalysis } from '../../mode/job-analysis';
 import { formatDate, getPractice, practiceLabel } from '../utils';
 import { IconArrowLeft, IconArrowRight, IconEdit, IconFlag, IconSpark, IconX } from './Icons';
 
 interface FavoritesViewProps {
   jobs: Job[];
   favorites: Record<string, FavoriteEntry>;
-  profile: Profile;
-  evaluateResume: (job: Job) => import('../types').FitEvaluation;
+  analyses: Record<string, JobAnalysis>;
   practice: Record<string, PracticeRecord>;
   onBack: () => void;
   onOpenJob: (jobId: string) => void;
@@ -20,8 +19,7 @@ interface FavoritesViewProps {
 export function FavoritesView({
   jobs,
   favorites,
-  profile,
-  evaluateResume,
+  analyses,
   practice,
   onBack,
   onOpenJob,
@@ -79,8 +77,9 @@ export function FavoritesView({
           </div>
           <div className="favorites-grid">
             {entries.map(({ job, favorite }) => {
-              const evaluation = evaluateResume(job);
-              const recommendation = recommendForJob(job, profile, evaluation);
+              const analysis = analyses[job.id];
+              if (!analysis) return null;
+              const { evaluation, recommendation } = analysis;
               const record = recommendation.questionId
                 ? getPractice(practice, job.id, recommendation.questionId)
                 : undefined;

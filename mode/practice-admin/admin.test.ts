@@ -1,20 +1,26 @@
 import assert from 'node:assert/strict';
 import {
+  ADMIN_DEMO_PASSWORD,
   DEMO_CSV,
   TEMPLATE_CSV,
   buildExport,
   commitImport,
+  createTaskDraft,
   installSampleTasks,
+  isAdminAuthenticated,
   loadAdminState,
   previewImport,
   runTrial,
   SAMPLE_TASKS,
   saveAdminState,
   setAdminQuestionStatus,
+  signInAdmin,
+  signOutAdmin,
   type AdminQuestion,
   type ExportBaseline,
 } from './index';
 import { APPROVED_SCENARIOS } from '../practice-bank';
+import { analyzeJob } from '../job-analysis';
 
 const store = new Map<string, string>();
 Object.defineProperty(globalThis, 'localStorage', {
@@ -26,12 +32,75 @@ Object.defineProperty(globalThis, 'localStorage', {
   },
 });
 
+const sessionStore = new Map<string, string>();
+Object.defineProperty(globalThis, 'sessionStorage', {
+  configurable: true,
+  value: {
+    getItem: (key: string) => sessionStore.get(key) ?? null,
+    setItem: (key: string, value: string) => sessionStore.set(key, String(value)),
+    removeItem: (key: string) => sessionStore.delete(key),
+  },
+});
+
+assert.equal(isAdminAuthenticated(), false, '默认未登录');
+assert.equal(signInAdmin('wrong').ok, false);
+assert.equal(isAdminAuthenticated(), false);
+assert.equal(signInAdmin(ADMIN_DEMO_PASSWORD).ok, true);
+assert.equal(isAdminAuthenticated(), true, '登录状态写入当前标签页');
+signOutAdmin();
+assert.equal(isAdminAuthenticated(), false, '退出后清除当前标签页登录状态');
+assert.equal(signInAdmin(ADMIN_DEMO_PASSWORD).ok, true);
+
 let state = loadAdminState();
 assert.deepEqual(state, { version: 1, tasks: [], questions: [] });
 state = installSampleTasks(state).state;
 assert.ok(state.tasks.some((task) => task.id === 'task:firmware-offline'));
 assert.equal(saveAdminState(state), true);
 assert.equal(loadAdminState().tasks.length, 1, '任务草稿刷新后应保留');
+assert.ok(state.tasks.find((task) => task.id === 'task:firmware-offline')?.evidence?.patterns?.length);
+
+const noRuleDraft = createTaskDraft(state, {
+  id: 'task:new-no-rule',
+  name: '新无规则任务',
+  directions: '测试',
+  patterns: '新任务写法',
+  evidenceObjects: '',
+  evidenceActions: '',
+  source: '测试',
+});
+assert.ok(noRuleDraft.task);
+assert.equal(noRuleDraft.task?.evidence, undefined, '证据条件可留空');
+const evidenceDraft = createTaskDraft(noRuleDraft.state, {
+  id: 'task:new-with-evidence',
+  name: '新证据任务',
+  directions: '测试',
+  patterns: '证据任务写法',
+  evidenceObjects: '传感器',
+  evidenceActions: '调试',
+  source: '测试',
+});
+assert.deepEqual(evidenceDraft.task?.evidence?.objects, ['传感器']);
+assert.deepEqual(evidenceDraft.task?.evidence?.actions, ['调试']);
+const invalidEvidence = createTaskDraft(state, {
+  id: 'task:bad-evidence',
+  name: '坏证据任务',
+  directions: '测试',
+  patterns: '坏写法',
+  evidenceObjects: '传感器',
+  evidenceActions: '([',
+  source: '测试',
+});
+assert.match(invalidEvidence.error ?? '', /简历证据式无效/);
+const partialEvidence = createTaskDraft(state, {
+  id: 'task:partial-evidence',
+  name: '半套证据任务',
+  directions: '测试',
+  patterns: '半套写法',
+  evidenceObjects: '传感器',
+  evidenceActions: '',
+  source: '测试',
+});
+assert.match(partialEvidence.error ?? '', /对象和动作需同时填写/);
 
 const template = previewImport(state, TEMPLATE_CSV);
 assert.equal(template.validCount, 2);
@@ -71,8 +140,53 @@ const toolOnly = runTrial(state, { jd: '熟悉 C 语言。', resume: '', scope: 
 assert.equal(toolOnly.recognized.length, 0);
 assert.equal(toolOnly.none, true);
 
+const firmwareJd = '负责排查固件升级后设备间歇性掉线。';
+const officialFirmware = runTrial(state, { jd: firmwareJd, resume: '', scope: 'official' });
+assert.equal(officialFirmware.none, true, '正式题库未收录草稿固件题');
+assert.equal(officialFirmware.recommendation.scenarioId, undefined);
+const draftFirmware = runTrial(state, { jd: firmwareJd, resume: '', scope: 'draft' });
+assert.equal(draftFirmware.none, false);
+assert.equal(draftFirmware.recommendation.scenarioId, 'firmware-offline-sample');
+assert.equal(
+  draftFirmware.recognized.find((task) => task.id === 'task:firmware-offline')?.scenarioTitle,
+  '固件升级掉线排查',
+);
+const firmwareResume = '项目经历\n参与设备固件升级后的掉线排查，收集串口日志并按批次复现问题。';
+const draftFirmwareEvidence = runTrial(state, { jd: firmwareJd, resume: firmwareResume, scope: 'draft' });
+const firmwareRecognized = draftFirmwareEvidence.recognized.find((task) => task.id === 'task:firmware-offline');
+assert.equal(firmwareRecognized?.evidenceVerdict, '有经历支持');
+assert.match(firmwareRecognized?.evidenceText ?? '', /固件升级/);
+assert.equal(draftFirmwareEvidence.recommendation.scenarioId, 'firmware-offline-sample');
+
+const metricJd = '负责监控支付转化率并排查异常波动。负责需求优先级排序和排期取舍。';
+const metricResume = '统招本科在读，预计 2027 年毕业。';
+const officialMetric = runTrial(state, { jd: metricJd, resume: metricResume, scope: 'official' });
+const frontMetric = analyzeJob({
+  job: { id: 'front', name: '前台岗位', rawText: metricJd, isSample: false },
+  resumeText: metricResume,
+});
+assert.equal(
+  officialMetric.recommendationTitle,
+  frontMetric.recommendation.scenario?.title ?? frontMetric.recommendation.label,
+  '前台与工作台正式模式推荐一致',
+);
+assert.equal(officialMetric.requirement, frontMetric.recommendation.basis?.requirement ?? '');
+assert.equal(officialMetric.none, false);
+assert.deepEqual(
+  officialMetric.recognized.map((task) => task.label).sort(),
+  frontMetric.evaluation.capabilities
+    .filter((capability) => capability.role === 'task' || capability.role === 'sql')
+    .map((capability) => capability.label)
+    .sort(),
+);
+
 const firmware = state.questions.find((question) => question.id === 'firmware-offline-sample');
 assert.ok(firmware);
+const withdrawnTrial = runTrial(
+  setAdminQuestionStatus(state, firmware.id, 'withdrawn'),
+  { jd: firmwareJd, resume: '', scope: 'draft' },
+);
+assert.equal(withdrawnTrial.none, true, '撤回的草稿题不进入试跑');
 state = setAdminQuestionStatus(state, firmware.id, 'approved');
 saveAdminState(state);
 const exported = buildExport(state);
@@ -95,6 +209,18 @@ assert.deepEqual(
 assert.deepEqual(
   exportedBank.tasks.map((task) => task.id),
   ['task:sensor-debug', 'task:firmware-offline'],
+);
+assert.ok(
+  exportedBank.tasks.find((task) => task.id === 'task:sensor-debug')?.evidence?.objects?.length,
+  '已发布任务证据对象应保留',
+);
+assert.ok(
+  exportedBank.tasks.find((task) => task.id === 'task:sensor-debug')?.evidence?.actions?.length,
+  '已发布任务证据动作应保留',
+);
+assert.ok(
+  exportedBank.tasks.find((task) => task.id === 'task:firmware-offline')?.evidence?.patterns?.length,
+  '新增任务旧式证据配置应随题导出',
 );
 assert.ok(
   exportedBank.tasks
@@ -190,6 +316,19 @@ assert.match(taskConflict.error ?? '', /task:sensor-debug/);
 assert.match(taskConflict.error ?? '', /JD 识别写法/);
 assert.equal(taskConflict.json, '', '任务冲突时不生成可下载内容');
 
+const evidenceConflictTask = {
+  ...SAMPLE_TASKS[0],
+  evidence: { patterns: ['只匹配不同的证据动作'] },
+};
+const evidenceConflict = buildExport({
+  version: 1,
+  tasks: [evidenceConflictTask],
+  questions: [linkedSensorQuestion],
+});
+assert.ok(evidenceConflict.error);
+assert.match(evidenceConflict.error ?? '', /简历证据条件/);
+assert.equal(evidenceConflict.json, '');
+
 const alignedTask = buildExport({
   version: 1,
   tasks: [{ ...SAMPLE_TASKS[0] }],
@@ -211,6 +350,30 @@ const removedLocalTask = buildExport({
 assert.equal(removedLocalTask.error, undefined, '移除冲突本地配置后可正常导出');
 assert.equal(removedLocalTask.taskCount, 1);
 assert.equal(removedLocalTask.totalCount, 2);
+
+const legacyQuestion: AdminQuestion = {
+  ...firmware,
+  id: 'legacy-question',
+  taskTags: ['task:legacy'],
+  status: 'approved',
+};
+const legacyExport = buildExport(
+  { version: 1, tasks: [], questions: [legacyQuestion] },
+  {
+    scenarios: [],
+    tasks: [
+      {
+        id: 'task:legacy',
+        name: '旧任务',
+        directions: ['测试'],
+        patterns: ['旧任务写法'],
+        source: '旧题库',
+      },
+    ],
+  },
+);
+assert.equal(legacyExport.error, undefined, '旧题库无证据配置仍可加载');
+assert.equal((JSON.parse(legacyExport.json) as ExportedBank).tasks[0].evidence, undefined);
 
 const unreferencedDivergentTask = buildExport({
   version: 1,
@@ -258,3 +421,5 @@ assert.deepEqual(
 console.log('PASS: 工作台任务、导入预览、草稿持久化、试跑与审核导出');
 console.log('PASS: 导出以正式题库为基线、按 ID 合并、冲突拦截与任务依赖复用');
 console.log('PASS: 同 ID 本地任务与正式配置冲突拦截、正常复用与未引用草稿隔离');
+console.log('PASS: 工作台演示密码登录、标签页会话与退出登录');
+console.log('PASS: 任务证据配置维护、草稿试跑证据、导出证据合并与旧题库兼容');

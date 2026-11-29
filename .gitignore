@@ -9,3 +9,8 @@ dist/
 .env.*
 !.env.example
 screenshots/
+.models/
+.venv-ltp/
+.ltp-models/
+mode/evidence-verifier/results/*.tmp.json
+mode/evidence-ltp/results/*.tmp.json

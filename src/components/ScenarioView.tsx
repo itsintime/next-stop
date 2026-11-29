@@ -1,21 +1,21 @@
 import { useState } from 'react';
-import type { ExtractedItem, FitResult, Job, Scenario } from '../types';
+import type { Job, Scenario } from '../types';
+import type { PracticeBasis } from '../../mode/practice-basis';
 import { formatSupplement } from '../../mode/resume-supplement';
 import { IconAlert, IconArrowLeft, IconCheck, IconQuote, IconSpark } from './Icons';
 
 interface ScenarioViewProps {
   job: Job;
-  item: ExtractedItem;
   scenario: Scenario;
-  result: FitResult | null;
+  basis: PracticeBasis;
   onBack: () => void;
 }
 
-export function ScenarioView({ job, item, scenario, result, onBack }: ScenarioViewProps) {
+export function ScenarioView({ job, scenario, basis, onBack }: ScenarioViewProps) {
   const [answer, setAnswer] = useState('');
   const [showEvaluation, setShowEvaluation] = useState(false);
   const [showReference, setShowReference] = useState(false);
-  const hasResumeEvidence = Boolean(result && result.profileValue !== '暂无简历证据');
+  const hasResumeEvidence = Boolean(basis.evidence.resumeText);
 
   return (
     <main className="page scenario-page">
@@ -80,44 +80,36 @@ export function ScenarioView({ job, item, scenario, result, onBack }: ScenarioVi
               <IconQuote size={15} />
               <span>对应 JD 原句</span>
             </div>
-            {result ? (
-              <>
-                <blockquote>{result.quote || result.requirement}</blockquote>
-                <dl className="practice-basis">
-                  <div>
-                    <dt>对应能力</dt>
-                    <dd>{result.label}</dd>
-                  </div>
-                  <div>
-                    <dt>简历证据</dt>
-                    <dd>
-                      {hasResumeEvidence ? (
-                        <span className="scenario-evidence-line">
-                          <span className="tag tag-resume">简历原文</span>
-                          <span>{result.profileValue}</span>
-                        </span>
-                      ) : (
-                        <span>暂无简历证据</span>
-                      )}
-                      {result.supplement ? (
-                        <span className="scenario-evidence-line">
-                          <span className="tag tag-user">用户补充</span>
-                          <span>{formatSupplement(result.supplement)}</span>
-                        </span>
-                      ) : null}
-                    </dd>
-                  </div>
-                  <div>
-                    <dt>为什么推荐</dt>
-                    <dd>{result.reason}</dd>
-                  </div>
-                </dl>
-              </>
-            ) : (
-              <div className="scenario-missing" role="status">
-                无法确认这条要求对应的匹配行，请返回岗位页重新选择练习。
+            <blockquote>{basis.jdQuote}</blockquote>
+            <dl className="practice-basis">
+              <div>
+                <dt>对应能力</dt>
+                <dd>{basis.label}</dd>
               </div>
-            )}
+              <div>
+                <dt>简历证据</dt>
+                <dd>
+                  {hasResumeEvidence ? (
+                    <span className="scenario-evidence-line">
+                      <span className="tag tag-resume">简历原文</span>
+                      <span>{basis.evidence.resumeText}</span>
+                    </span>
+                  ) : (
+                    <span>暂无简历证据</span>
+                  )}
+                  {basis.evidence.supplement ? (
+                    <span className="scenario-evidence-line">
+                      <span className="tag tag-user">用户补充</span>
+                      <span>{formatSupplement(basis.evidence.supplement)}</span>
+                    </span>
+                  ) : null}
+                </dd>
+              </div>
+              <div>
+                <dt>为什么推荐</dt>
+                <dd>{basis.reason}</dd>
+              </div>
+            </dl>
           </section>
 
           {showEvaluation ? (
